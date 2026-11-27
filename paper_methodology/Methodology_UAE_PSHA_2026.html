@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>UAE PSHA 2026 - Methodology and Results</title>
+<style>
+body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.45;max-width:860px;margin:30px auto;color:#000;background:#fff}
+h1{font-size:15pt} h2{font-size:13pt;margin-top:22px} h3{font-size:12pt;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:6px 0 2px;font-size:9.5pt}
+th,td{border-top:1px solid #000;border-bottom:1px solid #000;padding:3px 5px;text-align:left;vertical-align:top}
+th{font-weight:bold;background:#f2f2f2}
+.cap{font-size:10pt;margin:14px 0 2px} .tnote{font-size:9pt;color:#333;margin:2px 0 10px}
+.eq{text-align:center;margin:8px 0;font-style:italic}
+.box{border-left:4px solid #2c6fbb;background:#eef4fb;padding:6px 10px;margin:8px 0;font-size:10.5pt}
+.refs p{font-size:10pt;padding-left:2em;text-indent:-2em;margin:3px 0}
+.figp{margin:12px 0 0}
+</style></head><body>
+
+<p style="font-size:16pt;font-weight:bold;line-height:1.3">Testing the published seismic source models of the United Arab Emirates: a data-weighted probabilistic seismic hazard assessment and ASCE 7-16 risk-targeted design parameters</p>
+<p>[Author names]<br>[Affiliations]<br>[Corresponding author e-mail]</p>
+
+<h2>Abstract</h2>
+<p><b>Problem.</b> Published probabilistic seismic hazard assessments (PSHA) for the United Arab Emirates (UAE) disagree substantially. The disagreement arises mainly because each study represents the seismic sources differently and weights its alternatives by expert judgement.</p>
+<p><b>Approach.</b> We collect the published representations into one logic tree:
+<ul>
+  <li>four alternative crustal models: area zones; area zones with line faults (including the Dibba and Oman Range Frontal faults); faults with smoothed seismicity; and adaptive smoothed seismicity;</li>
+  <li>three alternative representations of the Makran subduction zone: 3-D interface, line fault and area zone.</li>
+</ul>
+Instead of judgement, the weights come from likelihood tests of each model against a homogenised, declustered catalogue of 3,185 earthquakes (1900–2026). Adaptive smoothed seismicity receives the highest weight (0.32) and the area zones the lowest (0.20). Hazard is computed with the OpenQuake engine for all 2,160 logic-tree branches, using NGA-Sub ground-motion models for the Makran.</p>
+<p><b>Results.</b>
+<ul>
+  <li><b>Hazard levels:</b> on rock, the mean 475-year PGA ranges from 0.025 g (Abu Dhabi) to 0.094 g (Ras Al Khaimah), and the 2475-year PGA from 0.039 to 0.200 g.</li>
+  <li><b>Effect of weighting:</b> re-weighting the same branches as earlier studies did changes the 2475-year PGA by 13–64 %. Random weights around the tested values change it by only ±5–16 %.</li>
+  <li><b>Dominant uncertainty:</b> the crustal ground-motion model (a factor of 2.5).</li>
+  <li><b>Design parameters:</b> the ASCE 7-16 risk-targeted S<sub>S</sub> and S<sub>1</sub> are 0.12–0.49 g and 0.05–0.15 g at the eight main cities, reaching 0.63 g and 0.19 g in the northeast. On Site Class D, most cities fall into Seismic Design Category C and Ras Al Khaimah into D.</li>
+</ul></p>
+
+<p><b>Keywords:</b> probabilistic seismic hazard; United Arab Emirates; logic-tree weights; earthquake forecast testing; Makran subduction zone; risk-targeted ground motion; ASCE 7-16; Dubai Building Code</p>
+
+<h1>1. Introduction</h1>
+<p>The UAE has one of the highest construction rates in the world, including some of the tallest buildings ever built. The country lies on the stable Arabian platform, but within a few hundred kilometres of two of the most active plate-boundary regions of the Middle East: the Zagros fold-and-thrust belt and the Makran subduction zone. Earthquakes there are regularly felt in the UAE, and smaller events occur within the Oman Mountains in the north-east of the country. Since 2021 the Dubai Building Code requires seismic loads according to ASCE 7-16 (ASCE 2017). This requires reliable values of the mapped spectral accelerations S<sub>S</sub> and S<sub>1</sub>.</p>
+<p><b>Disagreement between earlier studies.</b> More than ten PSHA studies have been published for the UAE (e.g. Abdalla and Al-Homoud 2004; Sigbjornsson and Elnashai 2006; Aldama-Bustos et al. 2009; Sawires et al. 2020; Barakat et al. 2024). Their results differ widely: for Dubai, published 475-year PGA values on rock range from about 0.05 g to 0.16 g (Sawires et al. 2020, Table 2). Much of this scatter comes from the seismic source model:
+<ul>
+  <li>how the regional seismicity is divided into zones;</li>
+  <li>whether faults and smoothed seismicity are used;</li>
+  <li>how the Makran subduction zone is represented.</li>
+</ul>
+The most recent studies treat some of these choices as epistemic uncertainty in a logic tree (Sawires et al. 2020; Barakat et al. 2024), but their logic-tree weights are subjective (Table 1). The final hazard therefore still depends on an untested judgement.</p>
+<p><b>Testing models against data.</b> In other regions, competing seismicity models are routinely tested against observed earthquakes within the Collaboratory for the Study of Earthquake Predictability (CSEP; Schorlemmer et al. 2007; Zechar et al. 2010). Such tests were used to support the weighting of recent national and regional hazard models (Meletti et al. 2021; Danciu et al. 2021; Gerstenberger et al. 2024), and ensemble modelling offers a consistent way to treat the resulting uncertainty (Marzocchi et al. 2015). Neither approach, as far as we are aware, has been applied in the UAE. Nor have risk-targeted ground motions (Luco et al. 2007), the basis of the ASCE 7-16 design maps, been derived for the UAE.</p>
+<p><b>Aims.</b> This study:
+<ol>
+  <li>implements the published UAE source representations as competing alternatives in one OpenQuake logic tree;</li>
+  <li>weights them by likelihood tests against the earthquake catalogue;</li>
+  <li>quantifies how much the hazard depends on the representation and its weight;</li>
+  <li>provides hazard for 10 %, 5 % and 2 % probability of exceedance in 50 years, and the ASCE 7-16 risk-targeted design parameters for all emirates.</li>
+</ol>
+Section 2 summarises the seismotectonic setting, Section 3 describes the data and the method, Section 4 presents the results, and Sections 5 and 6 discuss them and draw conclusions.</p>
+
+<h1>2. Seismotectonic setting</h1>
+<p>The Arabian plate moves north-north-east relative to Eurasia at about 20–25 mm/yr (Vernant et al. 2004). Near the UAE this convergence is taken up by three systems (Fig. 1):</p>
+<ul>
+  <li><b>Zagros fold-and-thrust belt (west of about 57°E).</b> Continental collision is absorbed by distributed thrust and fold deformation. This produces the highest rate of shallow earthquakes in the region (Fig. 2), mostly of magnitude 5–6 with occasional events above 7, at 100–400 km from the UAE coast.</li>
+  <li><b>Makran (east of about 58°E).</b> The oceanic crust of the Gulf of Oman subducts beneath Eurasia along the Makran subduction zone. Its eastern part produced the 1945 M<sub>w</sub> 8.1 earthquake and tsunami. Its western part, closest to the UAE, has no great earthquake in the instrumental record, but geological evidence suggests that it can also rupture.</li>
+  <li><b>Zendan–Minab–Palami fault system.</b> This transfers the deformation between the two.</li>
+</ul>
+<p><b>Intermediate-depth earthquakes</b> (35–70 km) occur beneath the Zagros and the Makran. <b>Within the UAE,</b> moderate seismicity is associated with the Oman Mountains, including the Dibba fault zone and the frontal faults of the mountain range near Ras Al Khaimah, Fujairah and Al Ain. Elsewhere in the UAE, the Arabian platform is almost aseismic. The source models of Section 3 represent all these systems.</p>
+<h1>3. Data and Methodology</h1>
+<h2>3.1 The idea of the study</h2>
+<p>Several probabilistic seismic hazard assessments (PSHA) have been published for the United Arab Emirates (UAE), and they give different ground-motion values for the same cities. Most of the difference comes from two choices:
+<ul>
+  <li>how the earthquake sources are drawn (area zones, faults or smoothed seismicity, and how the Makran subduction zone is represented);</li>
+  <li>how much weight each alternative receives in the logic tree.</li>
+</ul>
+In every earlier study these weights were set by expert judgement (Table 1).</p>
+<p>This study does not add one more source model. Instead it:
+<ol>
+  <li>collects the published representations as competing alternatives in one logic tree;</li>
+  <li>assigns their weights by testing each one against the observed earthquakes;</li>
+  <li>measures how much the hazard depends on the weighting;</li>
+  <li>expresses the result as risk-targeted design ground motions.</li>
+</ol>
+The same principle of testing models against data underlies the recent hazard models of Italy (Meletti et al. 2021), Europe (Danciu et al. 2021) and New Zealand (Gerstenberger et al. 2024). The statistical tests follow the Collaboratory for the Study of Earthquake Predictability (CSEP; Schorlemmer et al. 2007; Zechar et al. 2010).</p>
+<div class="box"><b>In simple terms:</b> Earlier studies each chose one way of describing the earthquake sources and decided by opinion how much to trust it. Here all the published ways are kept side by side, and the earthquake record decides how much each one counts.</div>
+<p class="cap"><b>Table 1.</b> Source representation and weighting in previous UAE studies and in this study.</p>
+<table>
+<tr><th>Study</th><th>Crustal sources</th><th>Makran subduction zone</th><th>Weighting</th></tr>
+<tr><td>Aldama-Bustos et al. (2009)</td><td>Area zones</td><td>Interface source; full or segmented rupture; characteristic MFD</td><td>Expert judgement</td></tr>
+<tr><td>Sawires et al. (2020)</td><td>Two area-zone models + smoothed seismicity</td><td>Area zone Sh-08</td><td>Subjective 0.4 / 0.4 / 0.2</td></tr>
+<tr><td>Barakat et al. (2024)</td><td>Area zones + line faults</td><td>Line fault, 13 mm/yr, Mmax 8.55</td><td>Subjective 0.6 / 0.4</td></tr>
+<tr><td><b>This study</b></td><td><b>All of the above as alternatives</b></td><td><b>3-D interface, line fault and area zone as alternatives</b></td><td><b>Tested against the catalogue</b></td></tr>
+</table>
+<p class="figp"><img src="Fig1_sources.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 1.</b> (a) Seismic sources used in this study: the shallow (Sh) and intermediate-depth (IN) zones of Sawires et al. (2019), redrawn from their published coordinates; 40 active faults of the GEM Global Active Faults database (EMME); and the Dibba and Oman Range Frontal faults of Barakat et al. (2024). (b) The three alternative representations of the Makran subduction zone and their weights.</p>
+<h2>3.2 Earthquake catalogue</h2>
+<p>The earthquake catalogue (Table 2) was compiled from the USGS ComCat database. Magnitudes were converted to moment magnitude (M<sub>w</sub>) with relations derived for the Iranian plateau. Aftershocks and foreshocks were removed (declustering), because PSHA assumes that mainshocks occur randomly in time.</p>
+<p>A catalogue is only "complete" above a certain magnitude for each period: small earthquakes were not recorded in the early 20th century. The completeness periods (Table 2, Fig. 3a) were estimated with the method of Stepp (1971) and checked against the number of events per decade. The resulting frequency–magnitude distribution of the shallow crust (Fig. 3b) follows the Gutenberg–Richter law with b ≈ 1.0.</p>
+<p class="cap"><b>Table 2.</b> Summary of the earthquake catalogue.</p>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Source</td><td>USGS ComCat, including the ISC-GEM supplement</td></tr>
+<tr><td>Region / period</td><td>46–68°E, 18–34°N; 1900–2026</td></tr>
+<tr><td>Magnitude homogenisation</td><td>m<sub>b</sub> → M<sub>w</sub>: Shahvar et al. (2013); M<sub>S</sub> → M<sub>w</sub>: Scordilis (2006)</td></tr>
+<tr><td>Declustering</td><td>Gardner and Knopoff (1974) windows</td></tr>
+<tr><td>Mainshocks, M<sub>w</sub> ≥ 4.0</td><td>3185 (shallow h ≤ 35 km: 2799; 35–70 km: 332; > 70 km: 54)</td></tr>
+<tr><td>Largest events</td><td>12 events with M<sub>w</sub> ≥ 7.0, incl. the 1945 Makran M<sub>w</sub> 8.1</td></tr>
+<tr><td>Completeness (M<sub>w</sub>: year)</td><td>4.5: 1995; 5.0: 1975; 5.5: 1960; 6.0: 1920; 6.5: 1900</td></tr>
+</table>
+<p class="figp"><img src="Fig2_seismicity.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 2.</b> Declustered seismicity (M<sub>w</sub> ≥ 4.0, 1900–2026) by focal depth, with the source zones of Sawires et al. (2019).</p>
+<p class="figp"><img src="Fig3_completeness_GR.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 3.</b> (a) Magnitude–time distribution of the shallow catalogue with the adopted completeness periods (red steps). (b) Completeness-corrected annual rates of earthquakes above each magnitude and the fitted Gutenberg–Richter relation.</p>
+<h2>3.3 Seismic sources</h2>
+<h3>3.3.1 Area zones and their recurrence parameters</h3>
+<p>The area zones are those of Sawires et al. (2019) (Fig. 1a, Table 3):
+<ul>
+  <li>ten shallow zones (Sh-01 to Sh-10);</li>
+  <li>two intermediate-depth zones (IN-01, IN-02).</li>
+</ul>
+Earthquakes in each zone follow a Gutenberg–Richter relation, log<sub>10</sub>N(M) = a − bM, between M<sub>w</sub> 4.0 and M<sub>max</sub>.</p>
+<p>Sawires et al. (2019) give the activity of each zone as ν, the number of earthquakes with M<sub>w</sub> ≥ 4.0 per year. The OpenQuake engine instead needs the a-value, log<sub>10</sub> of the number of events with M ≥ 0. Entering ν directly as a, as in some earlier implementations, changes the rates by orders of magnitude. The a-values used here are therefore computed so that the model reproduces ν exactly:</p>
+<p class="eq">a = log<sub>10</sub>[ ν / (1 − 10<sup>−b(M<sub>max</sub> − 4)</sup>) ] + 4b &nbsp;&nbsp;&nbsp;&nbsp;(1)</p>
+<p>The earthquakes are placed at the median focal depth (h<sub>50</sub>) and extend down to h<sub>90</sub> (Table 3).</p>
+<div class="box"><b>In simple terms:</b> Table 3 lists the published Gutenberg–Richter parameters of each zone and the a-value that OpenQuake needs to reproduce them.</div>
+<p class="cap"><b>Table 3.</b> Recurrence parameters of the area zones (ν, b, M<sub>max</sub>, h<sub>50</sub>, h<sub>90</sub> from Sawires et al. 2019, Table 2) and the a-values used in this study.</p>
+<table>
+<tr><th>Zone</th><th>Seismotectonic unit</th><th>ν (M<sub>w</sub> ≥ 4)/yr</th><th>b</th><th>M<sub>max</sub> (Sawires)</th><th>M<sub>max</sub> (crustal models)</th><th>h<sub>50</sub> (km)</th><th>h<sub>90</sub> (km)</th><th>a (Eq. 1)</th></tr>
+<tr><td>Sh-01</td><td>Arabian Gulf</td><td>2.59</td><td>0.87</td><td>6.00</td><td>6.00</td><td>17.2</td><td>24.0</td><td>3.901</td></tr>
+<tr><td>Sh-02</td><td>Zagros Foredeep and Mountain Front</td><td>8.83</td><td>0.86</td><td>6.85</td><td>6.85</td><td>17.7</td><td>32.2</td><td>4.388</td></tr>
+<tr><td>Sh-03</td><td>Zagros Simple Fold Belt</td><td>8.24</td><td>0.73</td><td>6.85</td><td>6.85</td><td>20.0</td><td>30.0</td><td>3.840</td></tr>
+<tr><td>Sh-04</td><td>High Zagros Thrust Belt</td><td>6.94</td><td>1.00</td><td>6.65</td><td>6.65</td><td>18.0</td><td>30.0</td><td>4.842</td></tr>
+<tr><td>Sh-05</td><td>Zagros–Makran Transition</td><td>3.42</td><td>0.82</td><td>7.40</td><td>7.40</td><td>14.0</td><td>25.0</td><td>3.815</td></tr>
+<tr><td>Sh-06</td><td>Nayband–Gowk fault zone</td><td>1.17</td><td>0.82</td><td>6.35</td><td>6.35</td><td>19.1</td><td>29.2</td><td>3.353</td></tr>
+<tr><td>Sh-07</td><td>Western Makran</td><td>1.93</td><td>0.83</td><td>6.20</td><td>6.20</td><td>17.4</td><td>35.0</td><td>3.612</td></tr>
+<tr><td>Sh-08</td><td>Eastern Makran</td><td>3.14</td><td>0.76</td><td>8.10</td><td>6.5*</td><td>24.0</td><td>35.0</td><td>3.537</td></tr>
+<tr><td>Sh-09</td><td>Dibba fault and Oman Mountains</td><td>0.81</td><td>0.84</td><td>6.20</td><td>6.20</td><td>15.1</td><td>25.0</td><td>3.275</td></tr>
+<tr><td>Sh-10</td><td>Owen–Murray Fracture Zone</td><td>4.82</td><td>1.11</td><td>5.90</td><td>5.90</td><td>16.9</td><td>29.0</td><td>5.126</td></tr>
+<tr><td>IN-01</td><td>Zagros intermediate depth</td><td>12.00</td><td>1.03</td><td>6.80</td><td>6.80</td><td>46.0</td><td>58.0</td><td>5.200</td></tr>
+<tr><td>IN-02</td><td>Makran intermediate depth</td><td>2.49</td><td>0.86</td><td>7.70</td><td>7.70</td><td>49.4</td><td>62.4</td><td>3.836</td></tr>
+</table>
+<p class="tnote">* In the crustal models Sh-08 stops at M<sub>w</sub> 6.5; larger Makran earthquakes are represented by the subduction source (Section 3.3.5). IN-01 and IN-02 enter every branch of the logic tree.</p>
+<h3>3.3.2 Smoothed seismicity</h3>
+<p>Smoothed-seismicity models need no zone boundaries. Each recorded earthquake is "spread" over its surroundings with a kernel function, so that future earthquakes are expected where past ones occurred (Fig. 4). Two kernels are used:
+<ul>
+  <li><b>Fixed Gaussian kernel</b> (Frankel 1995): every event is spread over the same distance c.</li>
+  <li><b>Adaptive kernel</b> (Helmstetter et al. 2007): the spreading distance of each event is the distance to its n-th nearest neighbour. Clustered seismicity stays sharp and isolated events are spread widely.</li>
+</ul></p>
+<p><b>Settings.</b>
+<ul>
+  <li><b>Input data:</b> the declustered shallow events with M<sub>w</sub> ≥ 5.0 since 1975, on a 0.2° grid.</li>
+  <li><b>Parameter choice:</b> c and n were selected by forecasting the 2001–2010 events from the 1975–2000 events, which gave c = 75 km and n = 3. The test period of Section 3.4 was therefore not used for this choice.</li>
+  <li><b>Recurrence per cell:</b> the b-value, M<sub>max</sub> and depth of each cell are those of the Sawires zone in which it lies.</li>
+</ul></p>
+<p class="figp"><img src="Fig4_smoothed_seismicity.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 4.</b> Annual rate of M<sub>w</sub> ≥ 5.0 earthquakes per 0.2° cell in (a) the fixed-kernel background of model B and (b) the adaptive-kernel model C.</p>
+<h3>3.3.3 Fault (line) sources</h3>
+<p>Faults are modelled as planes with a known trace, dip and depth range.
+<ul>
+  <li><b>Selection.</b> Forty faults of the GEM Global Active Faults database (EMME traces and slip rates; Styron and Pagani 2020) lie within the study region and are long enough to produce M<sub>w</sub> ≥ 6.6. They are listed in Appendix A.</li>
+  <li><b>Recurrence.</b> The yearly earthquake activity of each fault is calculated from its slip rate. The seismic moment released per year is Ṁ<sub>0</sub> = χ μ A s, where μ = 3×10<sup>10</sup> Pa, A is the fault area and s the slip rate. This moment is distributed over M<sub>w</sub> 6.5 to M<sub>max</sub>.</li>
+  <li><b>Coupling.</b> Not all slip is released in earthquakes. The seismic coupling χ was therefore chosen so that the faults together reproduce the observed rate of M<sub>w</sub> ≥ 6.5 outside the Makran (9 events in 1900–2026), which gives χ = 0.58.</li>
+</ul></p>
+<p><b>UAE faults from Barakat et al. (2024).</b> Barakat et al. (2024) characterised the line faults of the region (Table 4). Their Dibba and Oman Range Frontal faults lie inside the UAE and are not in the GEM database. They are therefore added with Barakat's parameters (Table 5). The other faults of Table 4 lie in Iran, where the same structures are already represented by the GEM/EMME faults.</p>
+<div class="box"><b>In simple terms:</b> A fault source says "earthquakes happen on this fault, as often as its slip rate allows". Slip rates are measured geologically, so faults add information about large earthquakes that the short catalogue may have missed.</div>
+<p class="cap"><b>Table 4.</b> Line-fault parameters of Barakat et al. (2024, Table 2) and their use in this study.</p>
+<table>
+<tr><th>Fault</th><th>M<sub>max</sub> min / mean / max</th><th>Slip rate (mm/yr)</th><th>Mechanism</th><th>Use in this study</th></tr>
+<tr><td>Borazjan</td><td>6.69 / 7.05 / 7.31</td><td>3.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Dezful Embayment</td><td>6.74 / 7.04 / 7.24</td><td>2.5</td><td>Reverse</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Dibba</td><td>6.64 / 6.99 / 7.24</td><td>0.3</td><td>Strike-slip</td><td>Used directly (models B, D)</td></tr>
+<tr><td>E-Neh</td><td>6.82 / 7.18 / 7.45</td><td>2.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>W-Neh</td><td>6.82 / 7.18 / 7.45</td><td>2.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Gowk-Nayband</td><td>6.94 / 7.29 / 7.54</td><td>5.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>High Zagros Fault East</td><td>7.39 / 7.64 / 7.79</td><td>5.0</td><td>Reverse</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Kuh-Banan</td><td>6.82 / 7.13 / 7.34</td><td>2.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Main Recent</td><td>7.39 / 7.64 / 7.79</td><td>14.0</td><td>Reverse</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Makran Interface</td><td>8.30 / 8.55 / 8.80</td><td>13.0</td><td>Subduction</td><td>Used directly (Makran M2)</td></tr>
+<tr><td>Nosratabad</td><td>6.94 / 7.29 / 7.54</td><td>13.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Oman Range Frontal</td><td>6.59 / 6.85 / 7.01</td><td>0.5</td><td>Strike-slip</td><td>Used directly (models B, D)</td></tr>
+<tr><td>Zagros Foredeep</td><td>6.90 / 7.22 / 7.45</td><td>0.5</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Zagros Foredeep South</td><td>6.98 / 7.31 / 7.56</td><td>4.0</td><td>Reverse</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Zagros Mountain Front</td><td>6.98 / 7.30 / 7.54</td><td>2.5</td><td>Reverse</td><td>Structure represented by GEM/EMME faults</td></tr>
+<tr><td>Zendan-Minab</td><td>7.04 / 7.46 / 7.79</td><td>5.0</td><td>Strike-slip</td><td>Structure represented by GEM/EMME faults</td></tr>
+</table>
+<p class="cap"><b>Table 5.</b> Parameters of the two UAE faults added from Barakat et al. (2024). Traces digitised from Barakat et al. (2024, Fig. 2c).</p>
+<table>
+<tr><th>Fault</th><th>Trace length (km)</th><th>Slip rate (mm/yr)</th><th>M<sub>max</sub></th><th>Depth (km)</th><th>Geometry</th><th>Recurrence</th><th>Return period of M<sub>w</sub> ≥ 6.5 (yr)</th></tr>
+<tr><td>Dibba</td><td>293</td><td>0.3</td><td>6.99</td><td>0–20</td><td>Vertical, strike-slip</td><td>Youngs–Coppersmith, full slip rate</td><td>331</td></tr>
+<tr><td>Oman Range Frontal</td><td>403</td><td>0.5</td><td>6.85</td><td>0–20</td><td>Vertical, strike-slip</td><td>Youngs–Coppersmith, full slip rate</td><td>111</td></tr>
+</table>
+<h3>3.3.4 Four alternative crustal source models</h3>
+<p>The zones, smoothed seismicity and faults are combined into four alternative models of the shallow crust (Table 6). Each represents a school of practice used in earlier studies. Only one of them is "true" in any branch of the logic tree.</p>
+<p class="cap"><b>Table 6.</b> The four alternative crustal source models. Weights from Section 3.4.</p>
+<table>
+<tr><th>Model</th><th>Type</th><th>Distributed seismicity</th><th>Faults</th><th>Weight</th></tr>
+<tr><td>A</td><td>Area zones</td><td>Sawires zones Sh-01–Sh-10 (Table 3), Sh-08 capped at M<sub>w</sub> 6.5</td><td>–</td><td>0.199</td></tr>
+<tr><td>B</td><td>Faults + smoothed background</td><td>Gaussian kernel (c = 75 km), M<sub>max</sub> 6.5</td><td>42 faults carry M<sub>w</sub> ≥ 6.5</td><td>0.266</td></tr>
+<tr><td>C</td><td>Adaptive smoothed seismicity</td><td>Power-law kernel, bandwidth = distance to 3rd neighbour; M<sub>max</sub>, b, depth of host zone</td><td>–</td><td>0.318</td></tr>
+<tr><td>D</td><td>Area zones + faults</td><td>Sawires zones capped at M<sub>w</sub> 6.5</td><td>42 faults carry M<sub>w</sub> ≥ 6.5</td><td>0.217</td></tr>
+</table>
+<h3>3.3.5 Makran subduction zone</h3>
+<p>The Makran megathrust can produce great earthquakes, such as the 1945 M<sub>w</sub> 8.1 event, and is the main source of long-period ground motion in the UAE. Earlier studies represented it in three different ways. All three are kept as alternatives (Fig. 1b, Table 7):</p>
+<ul>
+  <li><b>M1 – 3-D interface</b> (as Aldama-Bustos et al. 2009, updated).
+    <ul>
+      <li><b>Geometry:</b> the curved plate interface between 15 and 60 km depth (EMME14/GEM geometry).</li>
+      <li><b>Recurrence:</b> from the GPS convergence rate (20 mm/yr west and 30 mm/yr east of 60.7°E) times a seismic coupling of 0.05, 0.15 or 0.30.</li>
+      <li><b>Segmentation:</b> the interface either breaks in separate western and eastern segments (M<sub>max</sub> 8.3) or along its full length (M<sub>max</sub> 8.9).</li>
+    </ul></li>
+  <li><b>M2 – line fault</b> (as Barakat et al. 2024): a planar fault along the deformation front, 13 mm/yr, M<sub>max</sub> 8.55, with the same coupling values.</li>
+  <li><b>M3 – area zone</b> (as Sawires et al. 2019): zone Sh-08 with its catalogue-based Gutenberg–Richter relation up to M<sub>w</sub> 8.1.</li>
+</ul>
+<p>M1 and M2 use the characteristic-earthquake distribution of Youngs and Coppersmith (1985). All three use the same subduction ground-motion models, so they differ only in how the source is described. Fig. 5 compares their magnitude–frequency distributions with the single observed large event.</p>
+<p class="cap"><b>Table 7.</b> Makran alternatives: recurrence and weights. Return periods are for the whole interface (W and E listed separately for the segmented case).</p>
+<table>
+<tr><th>Representation</th><th>Segment</th><th>Coupling</th><th>M<sub>max</sub></th><th>Return period M<sub>w</sub> ≥ 6.5 (yr)</th><th>Return period M<sub>w</sub> ≥ 8.0 (yr)</th><th>Weight</th></tr>
+<tr><td>M1 3-D, segmented</td><td>W</td><td>0.05</td><td>8.3</td><td>165</td><td>740</td><td>0.097</td></tr>
+<tr><td>M1 3-D, segmented</td><td>E</td><td>0.05</td><td>8.3</td><td>77</td><td>344</td><td>(with W)</td></tr>
+<tr><td>M1 3-D, full margin</td><td>WE</td><td>0.05</td><td>8.9</td><td>165</td><td>960</td><td>0.093</td></tr>
+<tr><td>M1 3-D, segmented</td><td>W</td><td>0.15</td><td>8.3</td><td>55</td><td>247</td><td>0.003</td></tr>
+<tr><td>M1 3-D, segmented</td><td>E</td><td>0.15</td><td>8.3</td><td>26</td><td>115</td><td>(with W)</td></tr>
+<tr><td>M1 3-D, full margin</td><td>WE</td><td>0.15</td><td>8.9</td><td>55</td><td>320</td><td>0.080</td></tr>
+<tr><td>M1 3-D, segmented</td><td>W</td><td>0.3</td><td>8.3</td><td>27</td><td>123</td><td>0.000</td></tr>
+<tr><td>M1 3-D, segmented</td><td>E</td><td>0.3</td><td>8.3</td><td>13</td><td>57</td><td>(with W)</td></tr>
+<tr><td>M1 3-D, full margin</td><td>WE</td><td>0.3</td><td>8.9</td><td>28</td><td>160</td><td>0.012</td></tr>
+<tr><td>M2 line fault</td><td>WE</td><td>0.05</td><td>8.55</td><td>369</td><td>1388</td><td>0.137</td></tr>
+<tr><td>M2 line fault</td><td>WE</td><td>0.15</td><td>8.55</td><td>123</td><td>463</td><td>0.274</td></tr>
+<tr><td>M2 line fault</td><td>WE</td><td>0.3</td><td>8.55</td><td>61</td><td>231</td><td>0.147</td></tr>
+<tr><td>M3 area zone</td><td>E</td><td></td><td>8.1</td><td>27</td><td>2173</td><td>0.156</td></tr>
+</table>
+<p class="figp"><img src="Fig7_makran_MFD.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 5.</b> Annual rate of Makran earthquakes above each magnitude for the alternative representations and coupling values, compared with the observed rate (one M<sub>w</sub> ≥ 6.5 event in 1900–2026; bar: 95 % Poisson interval).</p>
+<h3>3.3.6 Intermediate-depth sources</h3>
+<p>The intermediate-depth zones IN-01 (Zagros) and IN-02 (Makran) of Sawires et al. (2019) (Table 3) are included in every branch. They describe different earthquakes from the shallow sources, not an alternative to them, so they are not weighted against them.</p>
+<h2>3.4 Logic-tree weights from the earthquake record</h2>
+<h3>3.4.1 Crustal source models</h3>
+<p>Each crustal model forecasts how many earthquakes should occur in each 0.2° cell. Two tests compare these forecasts with what actually happened:</p>
+<ul>
+  <li><b>T1 – forecast of the recent past.</b> The models are built with data up to 2010 only and must forecast the 2011–2026 earthquakes with M<sub>w</sub> ≥ 5.0 (108 events).</li>
+  <li><b>T2 – large earthquakes.</b> The models must explain where and how often the 41 earthquakes with M<sub>w</sub> ≥ 6.0 of 1920–2026 occurred. These large events are independent of the smoothing data.</li>
+</ul>
+<p>The score of each test is the Poisson log-likelihood L: the probability that the model gives to the observed earthquakes. The higher it is, the better. The scores are converted into weights through the information gain per earthquake relative to model A (Kagan and Knopoff 1987; Marzocchi et al. 2012):</p>
+<p class="eq">IG<sub>k</sub> = (L<sub>k</sub><sup>T1</sup> − L<sub>A</sub><sup>T1</sup>)/N<sub>T1</sub> + (L<sub>k</sub><sup>T2</sup> − L<sub>A</sub><sup>T2</sup>)/N<sub>T2</sub>; &nbsp;&nbsp; w<sub>k</sub> = exp(IG<sub>k</sub>) / Σ<sub>j</sub> exp(IG<sub>j</sub>) &nbsp;&nbsp;&nbsp;&nbsp;(2)</p>
+<div class="box"><b>In simple terms:</b> Each model is asked to "predict" earthquakes it has not seen. The model that predicts them better gets a larger weight. Because the gain is averaged per earthquake, no model is given all the weight on limited data.</div>
+<p class="cap"><b>Table 8.</b> Results of the statistical tests and resulting weights of the crustal models.</p>
+<table>
+<tr><th>Model</th><th>T1 observed / forecast</th><th>T1 log-likelihood</th><th>T2 observed / forecast</th><th>T2 log-likelihood</th><th>Information gain per event vs A</th><th>Weight</th></tr>
+<tr><td>A</td><td>108 / 88.2</td><td>-375.6</td><td>41 / 61.0</td><td>-185.0</td><td>0.000</td><td><b>0.199</b></td></tr>
+<tr><td>B</td><td>108 / 76.4</td><td>-359.9</td><td>41 / 56.7</td><td>-179.0</td><td>0.292</td><td><b>0.266</b></td></tr>
+<tr><td>C</td><td>108 / 77.0</td><td>-354.6</td><td>41 / 63.0</td><td>-173.8</td><td>0.468</td><td><b>0.318</b></td></tr>
+<tr><td>D</td><td>108 / 87.5</td><td>-375.4</td><td>41 / 56.0</td><td>-181.6</td><td>0.085</td><td><b>0.217</b></td></tr>
+</table>
+<p class="figp"><img src="Fig6_model_tests.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 6.</b> (a) Observed and forecast numbers of earthquakes in tests T1 and T2; (b) information gain per earthquake relative to model A; (c) resulting weights compared with equal weights.</p>
+<h3>3.4.2 Makran representations</h3>
+<p>The three Makran representations start with equal prior weights. Within M1, the segmentation priors are 0.6/0.4 (segmented/full) and the coupling priors are 0.3/0.4/0.3. Each branch's weight is then multiplied by the Poisson probability of the observed number of M<sub>w</sub> ≥ 6.5 interface earthquakes since 1900, counted separately west and east of 60.7°E. Branches below 0.1 % are removed (Table 7).</p>
+<p>Only one such earthquake (1945) is on record, so these weights are indicative. Their effect on the hazard is checked explicitly in Section 3.7.</p>
+<h2>3.5 Ground-motion models</h2>
+<p>Ground-motion prediction equations (GMPEs) estimate the shaking at a site for a given earthquake. A different set is used for each type of earthquake (Table 9):
+<ul>
+  <li><b>Crustal earthquakes:</b> three models.
+    <ul>
+      <li>Zafarani et al. (2018), derived from Iranian records.</li>
+      <li>Abrahamson et al. (2014), a global NGA-West2 model.</li>
+      <li>Kotha et al. (2020), with three branches for the decay of shaking over long distances. This decay matters for the UAE, which lies 100–300 km from the main Iranian sources.</li>
+    </ul></li>
+  <li><b>Makran interface and intraslab earthquakes:</b> the recent NGA-Sub models, developed specifically for subduction zones. Earlier UAE studies used older or crustal models for these earthquakes.</li>
+</ul></p>
+<p class="cap"><b>Table 9.</b> Ground-motion logic tree.</p>
+<table>
+<tr><th>Tectonic region</th><th>Model</th><th>Type</th><th>Weight</th></tr>
+<tr><td>Active shallow crust</td><td>Zafarani et al. (2018)</td><td>Iran-specific</td><td>0.33</td></tr>
+<tr><td></td><td>Abrahamson et al. (2014)</td><td>NGA-West2, global</td><td>0.33</td></tr>
+<tr><td></td><td>Kotha et al. (2020), c<sub>3</sub> −1.28σ / 0 / +1.28σ</td><td>Backbone with three attenuation branches</td><td>0.068 / 0.204 / 0.068</td></tr>
+<tr><td>Subduction interface</td><td>Parker et al. (2020)</td><td>NGA-Sub</td><td>0.34</td></tr>
+<tr><td></td><td>Kuehn et al. (2020)</td><td>NGA-Sub</td><td>0.33</td></tr>
+<tr><td></td><td>Abrahamson and Gülerce (2020)</td><td>NGA-Sub</td><td>0.33</td></tr>
+<tr><td>Subduction intraslab</td><td>Zhao et al. (2006); Parker et al. (2020); Kuehn et al. (2020); Abrahamson and Gülerce (2020)</td><td>Japan / NGA-Sub</td><td>0.25 each</td></tr>
+</table>
+<h2>3.6 Logic tree and hazard calculation</h2>
+<p>Fig. 7 shows the complete logic tree. Every path through it is one complete hazard model; there are 2,160 paths in total. All paths are calculated with the OpenQuake engine (Pagani et al. 2014) using the settings of Table 10. Hazard is computed:
+<ul>
+  <li>on a 2,810-site grid over the UAE, using the site conditions (V<sub>S30</sub>) of the GEM 2026 site model, for hazard maps;</li>
+  <li>for eight cities on rock: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah and Al Ain. For these the hazard curve of every path is stored for the analyses below.</li>
+</ul></p>
+<p>All calculations were checked to include every source group of the logic tree. In OpenQuake 3.26.2, jobs with many sites otherwise follow a calculation path that omitted three of the 14 source groups of this model. The UAE grid was therefore computed in ten blocks of 281 sites with the complete path. Grid values at the city locations reproduce the city calculation to within 1 %.</p>
+<p class="figp"><img src="Fig5_logic_tree.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 7.</b> Logic tree of the study. Weights of the crustal models come from the tests of Section 3.4.1; weights of the Makran representations from the likelihood of the observed large earthquakes (Section 3.4.2).</p>
+<p class="cap"><b>Table 10.</b> Hazard calculation settings.</p>
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Software</td><td>OpenQuake engine 3.26.2, classical PSHA, full enumeration</td></tr>
+<tr><td>End branches</td><td>4 crustal models × 9 Makran branches × 60 GMPE combinations = 2,160</td></tr>
+<tr><td>Intensity measures</td><td>PGA; SA at 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0 s</td></tr>
+<tr><td>Return periods</td><td>72, 224, 475, 975, 2475 yr (50, 20, 10, 5, 2 % in 50 yr)</td></tr>
+<tr><td>Integration distance</td><td>300 km (crustal, intraslab); 500 km (interface)</td></tr>
+<tr><td>GMPE truncation</td><td>3σ</td></tr>
+<tr><td>Discretisation</td><td>Rupture mesh 5 km; complex fault 10 km; area sources 10 km; MFD bin 0.1</td></tr>
+<tr><td>Sites</td><td>2,810-site UAE grid with V<sub>S30</sub> of the GEM 2026 site model; 8 cities on rock (V<sub>S30</sub> 760 m/s)</td></tr>
+<tr><td>Outputs</td><td>Mean and 16/50/84 % hazard curves, maps, uniform hazard spectra; all branch curves at the 8 cities</td></tr>
+</table>
+<h2>3.7 How much do the weights matter?</h2>
+<p>The weights do not change the hazard of each path; they only decide how the paths are averaged. Different weightings can therefore be compared from the same calculation, without re-running the model. Three analyses are planned:</p>
+<ol>
+  <li><b>Weighting scenarios.</b> The same paths are averaged with the weights implied by earlier studies (Table 11). The differences then come from the weighting alone, not from different catalogues, software or ground-motion models.</li>
+  <li><b>Ensemble of weights.</b> 5,000 random weight sets are drawn around the tested weights (Dirichlet distribution; Marzocchi et al. 2015). The 5–95 % range of the resulting hazard shows how robust the result is.</li>
+  <li><b>Sensitivity (tornado) analysis.</b> Each choice (crustal model, Makran representation, ground-motion model) is varied on its own to rank which decision affects the hazard most.</li>
+</ol>
+<p class="cap"><b>Table 11.</b> Weighting scenarios applied to the same logic-tree paths.</p>
+<table>
+<tr><th>Scenario</th><th>Crustal models</th><th>Makran</th><th>Represents</th></tr>
+<tr><td>S1 This study</td><td>Test-based (Table 8)</td><td>Likelihood-based (Table 7)</td><td>Data-driven reference</td></tr>
+<tr><td>S2 Sawires-type</td><td>A 0.5, C 0.5</td><td>Area zone 1.0</td><td>Zones + smoothed seismicity</td></tr>
+<tr><td>S3 Barakat-type</td><td>A 0.6, D 0.4</td><td>Line fault 1.0</td><td>Area + line faults</td></tr>
+<tr><td>S4 Aldama-Bustos-type</td><td>A 1.0</td><td>3-D interface 1.0</td><td>Zones + interface</td></tr>
+<tr><td>S5 Equal weights</td><td>0.25 each</td><td>1/3 each</td><td>No preference</td></tr>
+<tr><td>S6 Fault-dominant</td><td>A 0.1, B 0.4, C 0.1, D 0.4</td><td>3-D 0.5, line 0.3, area 0.2</td><td>Upper-bound fault influence</td></tr>
+</table>
+<h2>3.8 Risk-targeted design ground motions</h2>
+<p>Design codes traditionally use the ground motion with a fixed return period (e.g. 2475 years). Two sites with the same 2475-year value can, however, have different probabilities of building collapse, because their hazard curves have different slopes. ASCE 7-16, which the Dubai Building Code follows for seismic loads, therefore uses risk-targeted ground motions (Luco et al. 2007). These are the ground motions that give every site the same collapse probability of 1 % in 50 years:</p>
+<p class="eq">P<sub>c</sub>(50 yr) = 1 − exp[ −50 ∫ Φ( ln(x/θ) / β ) |dλ(x)/dx| dx ] = 1 % &nbsp;&nbsp;&nbsp;&nbsp;(3)</p>
+<p>In Eq. (3):
+<ul>
+  <li>λ(x) is the yearly rate at which ground motion x is exceeded (the hazard curve);</li>
+  <li>Φ(·) is a generic building fragility with dispersion β = 0.6;</li>
+  <li>θ is set so that the collapse probability at the design motion is 10 %.</li>
+</ul>
+The risk-targeted motions (RTGM) are multiplied by the maximum-direction factors of ASCE 7-16 (1.1 at short periods, 1.3 at 1 s) to give the risk-targeted maximum considered earthquake (MCE<sub>R</sub>) and the design parameters S<sub>S</sub>, S<sub>1</sub>, S<sub>DS</sub> and S<sub>D1</sub> for the eight cities.</p>
+<div class="box"><b>In simple terms:</b> Instead of "the shaking expected once in 2475 years", the design value becomes "the shaking that gives a standard building a 1 % chance of collapse in 50 years". This is the basis of the current US code and of the Dubai Building Code.</div>
+<h2>3.9 Expected contribution</h2>
+<p>The study is designed to answer three questions that earlier UAE assessments, each relying on a single weighting judgement, could not:</p>
+<ol>
+  <li>Which of the published ways of describing the earthquake sources agrees best with the observed earthquakes?</li>
+  <li>How much of the disagreement between published UAE hazard values comes from the choice of source description and its weight?</li>
+  <li>Which design ground motions follow when hazard is expressed as a uniform collapse risk rather than a uniform return period?</li>
+</ol>
+<h1>4. Results</h1>
+<h2>4.1 Seismic hazard for 10 %, 5 % and 2 % probability of exceedance in 50 years</h2>
+<p>Table 12 gives the mean ground motions on rock (V<sub>S30</sub> = 760 m/s) for the three hazard levels:
+<ul>
+  <li>10 % in 50 years (475-year return period);</li>
+  <li>5 % in 50 years (975 years);</li>
+  <li>2 % in 50 years (2475 years), the level of the maximum considered earthquake (MCE).</li>
+</ul>
+The 16th and 84th percentiles show the epistemic uncertainty of the logic tree. Fig. 8 shows the corresponding uniform hazard spectra.</p>
+<p><b>Spatial pattern.</b> The hazard increases from west to east and north:
+<ul>
+  <li><b>Lowest:</b> Abu Dhabi, with a 2475-year PGA of 0.039 g.</li>
+  <li><b>Highest:</b> Ras Al Khaimah (0.200 g) and Fujairah (0.169 g), the cities closest to the Zagros, the Zendan–Minab zone and the Dibba and Oman Range Frontal faults.</li>
+</ul></p>
+<p><b>Ratio between hazard levels.</b> The ratio of the 2475-year to the 475-year PGA is 1.6–2.1 at most cities. It reaches 2.3 at Fujairah and 2.5 at Al Ain, whose hazard is controlled by rare, nearby fault earthquakes (Dibba and Oman Range Frontal faults).</p>
+<p><b>Spectral shape.</b> All spectra peak at 0.1–0.2 s. At long periods (≥ 1 s) the spectra decay slowly; this part of the spectrum is controlled by distant large earthquakes in the Zagros and the Makran.</p>
+<p class="cap"><b>Table 12.</b> Mean ground motions on rock (V<sub>S30</sub> = 760 m/s) with 16th–84th percentiles in brackets.</p>
+<table>
+<tr><th>City</th><th>Hazard level</th><th>PGA (g)</th><th>SA(0.2 s) (g)</th><th>SA(1.0 s) (g)</th></tr>
+<tr><td>Abu Dhabi</td><td>10% in 50 yr<br>(475 yr)</td><td>0.025 (&lt;0.001–0.034)</td><td>0.068 (&lt;0.001–0.094)</td><td>0.024 (&lt;0.001–0.035)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.031 (0.002–0.040)</td><td>0.085 (0.005–0.111)</td><td>0.032 (0.004–0.043)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.039 (0.007–0.048)</td><td>0.107 (0.015–0.133)</td><td>0.045 (0.011–0.055)</td></tr>
+<tr><td>Al Ain</td><td>10% in 50 yr<br>(475 yr)</td><td>0.048 (0.002–0.081)</td><td>0.113 (0.005–0.199)</td><td>0.030 (0.004–0.062)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.074 (0.007–0.119)</td><td>0.175 (0.014–0.297)</td><td>0.048 (0.009–0.097)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.121 (0.017–0.177)</td><td>0.291 (0.034–0.469)</td><td>0.083 (0.020–0.151)</td></tr>
+<tr><td>Dubai</td><td>10% in 50 yr<br>(475 yr)</td><td>0.046 (0.002–0.063)</td><td>0.123 (0.004–0.170)</td><td>0.042 (0.003–0.057)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.058 (0.007–0.078)</td><td>0.155 (0.015–0.208)</td><td>0.054 (0.011–0.069)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.077 (0.017–0.101)</td><td>0.205 (0.038–0.270)</td><td>0.073 (0.025–0.087)</td></tr>
+<tr><td>Sharjah</td><td>10% in 50 yr<br>(475 yr)</td><td>0.055 (0.003–0.079)</td><td>0.146 (0.005–0.208)</td><td>0.046 (0.004–0.062)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.072 (0.008–0.099)</td><td>0.188 (0.017–0.262)</td><td>0.060 (0.013–0.075)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.100 (0.020–0.130)</td><td>0.259 (0.044–0.345)</td><td>0.082 (0.028–0.097)</td></tr>
+<tr><td>Ajman</td><td>10% in 50 yr<br>(475 yr)</td><td>0.062 (0.003–0.089)</td><td>0.161 (0.006–0.230)</td><td>0.048 (0.004–0.065)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.083 (0.009–0.114)</td><td>0.213 (0.018–0.294)</td><td>0.063 (0.014–0.079)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.119 (0.022–0.155)</td><td>0.302 (0.049–0.399)</td><td>0.087 (0.030–0.103)</td></tr>
+<tr><td>Umm Al Quwain</td><td>10% in 50 yr<br>(475 yr)</td><td>0.077 (0.003–0.110)</td><td>0.194 (0.006–0.279)</td><td>0.053 (0.005–0.071)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.106 (0.009–0.141)</td><td>0.264 (0.020–0.358)</td><td>0.070 (0.014–0.089)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.154 (0.028–0.198)</td><td>0.383 (0.053–0.491)</td><td>0.098 (0.032–0.119)</td></tr>
+<tr><td>Ras Al Khaimah</td><td>10% in 50 yr<br>(475 yr)</td><td>0.094 (0.005–0.130)</td><td>0.232 (0.010–0.317)</td><td>0.062 (0.007–0.080)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.132 (0.014–0.176)</td><td>0.322 (0.030–0.443)</td><td>0.084 (0.019–0.114)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.200 (0.042–0.265)</td><td>0.485 (0.080–0.674)</td><td>0.124 (0.044–0.179)</td></tr>
+<tr><td>Fujairah</td><td>10% in 50 yr<br>(475 yr)</td><td>0.073 (0.006–0.106)</td><td>0.174 (0.013–0.245)</td><td>0.048 (0.008–0.064)</td></tr>
+<tr><td></td><td>5% in 50 yr<br>(975 yr)</td><td>0.108 (0.016–0.147)</td><td>0.253 (0.034–0.341)</td><td>0.068 (0.018–0.092)</td></tr>
+<tr><td></td><td>2% in 50 yr<br>(2475 yr, MCE)</td><td>0.169 (0.041–0.225)</td><td>0.395 (0.087–0.521)</td><td>0.106 (0.043–0.144)</td></tr>
+</table>
+<p class="tnote">Percentiles below 0.001 g are shown as &lt;0.001 (branches with smoothed seismicity and the ASK14 model give very low hazard at some cities; see Section 4.3).</p>
+<p class="figp"><img src="FigR1_UHS_10_5_2pct.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 8.</b> Mean uniform hazard spectra on rock for 10 %, 5 % and 2 % probability of exceedance in 50 years.</p>
+<h2>4.2 Hazard maps of the UAE</h2>
+<p>Fig. 9 maps the mean PGA for the three hazard levels and the ASCE 7-16 parameters S<sub>S</sub> and S<sub>1</sub> (Section 4.4) over a 2,810-site grid on rock. Table 13 summarises the range of values within each emirate.</p>
+<p>The northern emirates show the highest values: Ras Al Khaimah, Fujairah, Sharjah and Umm Al Quwain. The western part of Abu Dhabi emirate is almost aseismic at these hazard levels. Within Abu Dhabi emirate the hazard varies strongly, from near zero in the west to higher values around Al Ain. A single value per emirate is therefore not adequate for design: the site-specific grid values (supplementary file R5) should be used.</p>
+<p class="figp"><img src="FigR4_maps_PGA_Ss_S1.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 9.</b> Mean PGA on rock for 10 %, 5 % and 2 % probability of exceedance in 50 years, and the ASCE 7-16 risk-targeted parameters S<sub>S</sub> and S<sub>1</sub>.</p>
+<p class="cap"><b>Table 13.</b> Range (minimum–maximum, g) of the mean hazard and design parameters within each emirate, rock.</p>
+<table>
+<tr><th>Emirate</th><th>Grid sites</th><th>PGA 10 %/50 yr</th><th>PGA 5 %/50 yr</th><th>PGA 2 %/50 yr</th><th>S<sub>S</sub></th><th>S<sub>1</sub></th></tr>
+<tr><td>Abu Dhabi</td><td>2227</td><td>0.001–0.062</td><td>0.002–0.098</td><td>0.005–0.167</td><td>0.011–0.392</td><td>0.002–0.133</td></tr>
+<tr><td>Dubai</td><td>144</td><td>0.033–0.066</td><td>0.042–0.100</td><td>0.055–0.161</td><td>0.157–0.381</td><td>0.072–0.128</td></tr>
+<tr><td>Sharjah</td><td>99</td><td>0.053–0.079</td><td>0.068–0.122</td><td>0.093–0.210</td><td>0.260–0.504</td><td>0.098–0.175</td></tr>
+<tr><td>Ajman</td><td>6</td><td>0.061–0.069</td><td>0.081–0.095</td><td>0.115–0.140</td><td>0.303–0.355</td><td>0.107–0.113</td></tr>
+<tr><td>Umm Al Quwain</td><td>28</td><td>0.073–0.087</td><td>0.101–0.122</td><td>0.148–0.182</td><td>0.373–0.441</td><td>0.118–0.140</td></tr>
+<tr><td>Ras Al Khaimah</td><td>117</td><td>0.063–0.125</td><td>0.092–0.172</td><td>0.141–0.256</td><td>0.336–0.628</td><td>0.112–0.187</td></tr>
+<tr><td>Fujairah</td><td>72</td><td>0.063–0.092</td><td>0.092–0.137</td><td>0.141–0.226</td><td>0.339–0.536</td><td>0.112–0.190</td></tr>
+</table>
+<h2>4.3 Influence of the source representation and the weights</h2>
+<p>Table 14 compares the 2475-year PGA obtained with the tested weights (S1) with the same logic-tree branches re-weighted as in earlier studies (S2–S6), and gives the 5–95 % range of the ensemble of 5,000 random weight sets.</p>
+<p><b>Weighting as in earlier studies.</b> Re-weighting the same branches as earlier studies did changes the 2475-year PGA by 14–65 % between the extreme scenarios. The difference is largest at Fujairah and Ras Al Khaimah, where faults and the Makran contribute most.
+<ul>
+  <li><b>Highest values:</b> the Aldama-Bustos-type weighting (area zones with the 3-D interface), at every city.</li>
+  <li><b>Lowest values:</b> the Barakat-type weighting, at most cities.</li>
+</ul>
+Much of the disagreement between published UAE results can therefore be traced to how the source alternatives were weighted.</p>
+<p><b>Robustness of the tested weights.</b> In contrast, random weight sets drawn around the tested weights change the result by only ±5–17 % (ensemble 5–95 % range). Once the weights are constrained by data, the hazard estimate is stable.</p>
+<p><b>Sensitivity ranking (tornado diagrams, Fig. 11):</b>
+<ol>
+  <li>The crustal ground-motion model has the largest influence. ASK14 predicts much faster decay of shaking with distance than the Iranian model of Zafarani et al. (2018); because most sources lie 100–300 km from the UAE, this choice changes the hazard by a factor of two to three.</li>
+  <li>The crustal source model is second.</li>
+  <li>The Makran branch is third at short periods. At 1.0 s it is the second-largest factor, because long-period hazard depends on how the Makran megathrust is represented.</li>
+</ol></p>
+<div class="box"><b>In simple terms:</b> How the published source models are weighted changes the answer by up to about 60 %, but the choice of ground-motion model changes it by a factor of 2.5. Future work in the UAE should therefore focus on recording strong ground motion to select the right attenuation model.</div>
+<p class="cap"><b>Table 14.</b> Mean 2475-year PGA (g) on rock for the weighting scenarios of Table 11 and the 5–95 % range of the weight ensemble.</p>
+<table>
+<tr><th>City</th><th>S1<br>tested (this study)</th><th>S2<br>Sawires-type</th><th>S3<br>Barakat-type</th><th>S4<br>Aldama-Bustos-type</th><th>S5<br>equal weights</th><th>S6<br>fault-dominant</th><th>Ensemble<br>5–95 %</th></tr>
+<tr><td>Abu Dhabi</td><td>0.039</td><td>0.038</td><td>0.037</td><td>0.042</td><td>0.038</td><td>0.038</td><td>0.036–0.040</td></tr>
+<tr><td>Al Ain</td><td>0.121</td><td>0.119</td><td>0.106</td><td>0.141</td><td>0.120</td><td>0.121</td><td>0.099–0.139</td></tr>
+<tr><td>Dubai</td><td>0.077</td><td>0.079</td><td>0.075</td><td>0.095</td><td>0.078</td><td>0.076</td><td>0.070–0.083</td></tr>
+<tr><td>Sharjah</td><td>0.100</td><td>0.104</td><td>0.094</td><td>0.121</td><td>0.100</td><td>0.096</td><td>0.089–0.107</td></tr>
+<tr><td>Ajman</td><td>0.119</td><td>0.124</td><td>0.107</td><td>0.141</td><td>0.118</td><td>0.113</td><td>0.106–0.128</td></tr>
+<tr><td>Umm Al Quwain</td><td>0.154</td><td>0.172</td><td>0.153</td><td>0.201</td><td>0.155</td><td>0.142</td><td>0.135–0.168</td></tr>
+<tr><td>Ras Al Khaimah</td><td>0.200</td><td>0.189</td><td>0.158</td><td>0.235</td><td>0.198</td><td>0.203</td><td>0.172–0.221</td></tr>
+<tr><td>Fujairah</td><td>0.169</td><td>0.150</td><td>0.124</td><td>0.204</td><td>0.166</td><td>0.172</td><td>0.146–0.188</td></tr>
+</table>
+<p class="figp"><img src="fig2_ensemble_range.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 10.</b> Range of the mean 2475-year hazard over 5,000 random weight sets (5–95 %, bars) compared with the test-based weights (stars).</p>
+<p class="figp"><img src="fig3_tornado_Dubai.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 11.</b> Sensitivity of the 2475-year PGA and SA(1.0 s) in Dubai to each logic-tree decision. Bars span the values obtained with each branch alone; the red line is the tested mean.</p>
+<p class="figp"><img src="fig3_tornado_RasAlKhaimah.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 12.</b> As Fig. 11, for Ras Al Khaimah.</p>
+<h2>4.4 Design parameters according to ASCE 7-16 and the Dubai Building Code</h2>
+<p>Table 15 gives the mapped spectral response parameters S<sub>S</sub> (0.2 s) and S<sub>1</sub> (1.0 s) required by ASCE 7-16 (Chapters 11 and 21), which the Dubai Building Code adopts for seismic loads. They are obtained in three steps:
+<ol>
+  <li>The 2475-year uniform-hazard ground motion (UHGM) is converted into the risk-targeted ground motion (RTGM) for 1 % collapse probability in 50 years.</li>
+  <li>The RTGM is multiplied by the maximum-direction factor (1.1 at 0.2 s, 1.3 at 1.0 s).</li>
+  <li>The deterministic limit of ASCE 7-16 (Section 21.2.2) is checked. It does not govern anywhere in the UAE, because its lower bounds (S<sub>S</sub> = 1.5 g, S<sub>1</sub> = 0.6 g) are far above the probabilistic values.</li>
+</ol>
+PGA<sub>M</sub> is the 2475-year geometric-mean PGA (MCE<sub>G</sub>, Section 21.5).</p>
+<p><b>Risk coefficients.</b> The risk coefficients C<sub>R</sub> = RTGM/UHGM are 0.89–0.98, so risk targeting lowers the design motions by 2–11 %. The reduction is largest at Al Ain and Fujairah, where the hazard curves are flattest.</p>
+<p><b>Values.</b> S<sub>S</sub> ranges from 0.115 g (Abu Dhabi) to 0.492 g (Ras Al Khaimah), and S<sub>1</sub> from 0.053 g to 0.152 g.</p>
+<p class="cap"><b>Table 15.</b> ASCE 7-16 risk-targeted MCE<sub>R</sub> parameters for Site Class B (V<sub>S30</sub> = 760 m/s), in g.</p>
+<table>
+<tr><th>City</th><th>Emirate</th><th>UHGM 2475 SA(0.2)</th><th>RTGM SA(0.2)</th><th>C<sub>RS</sub></th><th>S<sub>S</sub></th><th>UHGM 2475 SA(1.0)</th><th>RTGM SA(1.0)</th><th>C<sub>R1</sub></th><th>S<sub>1</sub></th><th>PGA<sub>M</sub></th></tr>
+<tr><td>Abu Dhabi</td><td>Abu Dhabi</td><td>0.107</td><td>0.105</td><td>0.98</td><td><b>0.115</b></td><td>0.045</td><td>0.041</td><td>0.92</td><td><b>0.053</b></td><td>0.039</td></tr>
+<tr><td>Al Ain</td><td>Abu Dhabi</td><td>0.291</td><td>0.260</td><td>0.89</td><td><b>0.286</b></td><td>0.083</td><td>0.074</td><td>0.89</td><td><b>0.097</b></td><td>0.121</td></tr>
+<tr><td>Dubai</td><td>Dubai</td><td>0.205</td><td>0.201</td><td>0.98</td><td><b>0.221</b></td><td>0.073</td><td>0.070</td><td>0.95</td><td><b>0.091</b></td><td>0.077</td></tr>
+<tr><td>Sharjah</td><td>Sharjah</td><td>0.259</td><td>0.248</td><td>0.96</td><td><b>0.273</b></td><td>0.082</td><td>0.078</td><td>0.95</td><td><b>0.101</b></td><td>0.100</td></tr>
+<tr><td>Ajman</td><td>Ajman</td><td>0.302</td><td>0.285</td><td>0.94</td><td><b>0.314</b></td><td>0.087</td><td>0.083</td><td>0.95</td><td><b>0.108</b></td><td>0.119</td></tr>
+<tr><td>Umm Al Quwain</td><td>Umm Al Quwain</td><td>0.383</td><td>0.357</td><td>0.93</td><td><b>0.393</b></td><td>0.098</td><td>0.093</td><td>0.95</td><td><b>0.121</b></td><td>0.154</td></tr>
+<tr><td>Ras Al Khaimah</td><td>Ras Al Khaimah</td><td>0.485</td><td>0.448</td><td>0.92</td><td><b>0.492</b></td><td>0.124</td><td>0.117</td><td>0.94</td><td><b>0.152</b></td><td>0.200</td></tr>
+<tr><td>Fujairah</td><td>Fujairah</td><td>0.395</td><td>0.360</td><td>0.91</td><td><b>0.396</b></td><td>0.106</td><td>0.098</td><td>0.92</td><td><b>0.127</b></td><td>0.169</td></tr>
+</table>
+<p class="tnote">S<sub>S</sub> = 1.1 RTGM(0.2 s); S<sub>1</sub> = 1.3 RTGM(1.0 s); generic fragility β = 0.6, 10 % collapse probability at the RTGM, 1 % collapse in 50 years. Deterministic limit not governing.</p>
+<p class="figp"><img src="FigR2_Ss_S1.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 13.</b> ASCE 7-16 risk-targeted parameters S<sub>S</sub> and S<sub>1</sub> for the eight cities (Site Class B).</p>
+<p>Table 16 applies the site coefficients F<sub>a</sub> and F<sub>v</sub> of ASCE 7-16 (Tables 11.4-1 and 11.4-2) to obtain the design parameters S<sub>DS</sub> and S<sub>D1</sub> for Site Classes B, C and D, together with the Seismic Design Category (SDC) for Risk Categories I–III (Tables 11.6-1 and 11.6-2). Fig. 14 shows the resulting design spectra.</p>
+<p><b>Seismic Design Category.</b>
+<ul>
+  <li><b>Site Class D (stiff soil, common in the coastal cities):</b> Dubai, Sharjah, Ajman, Umm Al Quwain, Fujairah and Al Ain fall into SDC C, and Ras Al Khaimah into SDC D. Seismic detailing is therefore required in most of the UAE.</li>
+  <li><b>Site Classes B and C:</b> Abu Dhabi remains in SDC A–B.</li>
+</ul></p>
+<p><b>Scope.</b> S<sub>1</sub> is below 0.2 g everywhere, so the site-specific analysis of ASCE 7-16 Section 11.4.8 is not mandatory for Site Class D. Site Classes E and F still require site-specific evaluation.</p>
+<p class="cap"><b>Table 16.</b> ASCE 7-16 design parameters (g) for Site Classes B, C and D and the Seismic Design Category for Risk Categories I–III.</p>
+<table>
+<tr><th>City</th><th>Site class</th><th>F<sub>a</sub></th><th>F<sub>v</sub></th><th>S<sub>MS</sub></th><th>S<sub>M1</sub></th><th>S<sub>DS</sub></th><th>S<sub>D1</sub></th><th>T<sub>S</sub> (s)</th><th>SDC</th></tr>
+<tr><td>Abu Dhabi</td><td>B</td><td>0.90</td><td>0.80</td><td>0.104</td><td>0.043</td><td><b>0.069</b></td><td><b>0.029</b></td><td>0.41</td><td>A</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.150</td><td>0.080</td><td><b>0.100</b></td><td><b>0.053</b></td><td>0.54</td><td>A</td></tr>
+<tr><td></td><td>D</td><td>1.60</td><td>2.40</td><td>0.184</td><td>0.128</td><td><b>0.123</b></td><td><b>0.086</b></td><td>0.70</td><td>B</td></tr>
+<tr><td>Al Ain</td><td>B</td><td>0.90</td><td>0.80</td><td>0.257</td><td>0.077</td><td><b>0.171</b></td><td><b>0.051</b></td><td>0.30</td><td>B</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.371</td><td>0.145</td><td><b>0.248</b></td><td><b>0.097</b></td><td>0.39</td><td>B</td></tr>
+<tr><td></td><td>D</td><td>1.57</td><td>2.40</td><td>0.449</td><td>0.232</td><td><b>0.299</b></td><td><b>0.154</b></td><td>0.52</td><td>C</td></tr>
+<tr><td>Dubai</td><td>B</td><td>0.90</td><td>0.80</td><td>0.199</td><td>0.073</td><td><b>0.132</b></td><td><b>0.048</b></td><td>0.37</td><td>A</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.287</td><td>0.136</td><td><b>0.191</b></td><td><b>0.091</b></td><td>0.47</td><td>B</td></tr>
+<tr><td></td><td>D</td><td>1.60</td><td>2.40</td><td>0.353</td><td>0.218</td><td><b>0.235</b></td><td><b>0.145</b></td><td>0.62</td><td>C</td></tr>
+<tr><td>Sharjah</td><td>B</td><td>0.90</td><td>0.80</td><td>0.246</td><td>0.081</td><td><b>0.164</b></td><td><b>0.054</b></td><td>0.33</td><td>A</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.355</td><td>0.151</td><td><b>0.237</b></td><td><b>0.101</b></td><td>0.43</td><td>B</td></tr>
+<tr><td></td><td>D</td><td>1.58</td><td>2.40</td><td>0.432</td><td>0.242</td><td><b>0.288</b></td><td><b>0.161</b></td><td>0.56</td><td>C</td></tr>
+<tr><td>Ajman</td><td>B</td><td>0.90</td><td>0.80</td><td>0.282</td><td>0.086</td><td><b>0.188</b></td><td><b>0.057</b></td><td>0.30</td><td>B</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.408</td><td>0.161</td><td><b>0.272</b></td><td><b>0.108</b></td><td>0.40</td><td>B</td></tr>
+<tr><td></td><td>D</td><td>1.55</td><td>2.38</td><td>0.486</td><td>0.257</td><td><b>0.324</b></td><td><b>0.171</b></td><td>0.53</td><td>C</td></tr>
+<tr><td>Umm Al Quwain</td><td>B</td><td>0.90</td><td>0.80</td><td>0.353</td><td>0.097</td><td><b>0.236</b></td><td><b>0.064</b></td><td>0.27</td><td>B</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.510</td><td>0.181</td><td><b>0.340</b></td><td><b>0.121</b></td><td>0.35</td><td>C</td></tr>
+<tr><td></td><td>D</td><td>1.49</td><td>2.36</td><td>0.583</td><td>0.285</td><td><b>0.389</b></td><td><b>0.190</b></td><td>0.49</td><td>C</td></tr>
+<tr><td>Ras Al Khaimah</td><td>B</td><td>0.90</td><td>0.80</td><td>0.443</td><td>0.122</td><td><b>0.295</b></td><td><b>0.081</b></td><td>0.28</td><td>B</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.640</td><td>0.228</td><td><b>0.427</b></td><td><b>0.152</b></td><td>0.36</td><td>C</td></tr>
+<tr><td></td><td>D</td><td>1.41</td><td>2.30</td><td>0.692</td><td>0.349</td><td><b>0.462</b></td><td><b>0.233</b></td><td>0.51</td><td>D</td></tr>
+<tr><td>Fujairah</td><td>B</td><td>0.90</td><td>0.80</td><td>0.356</td><td>0.102</td><td><b>0.237</b></td><td><b>0.068</b></td><td>0.29</td><td>B</td></tr>
+<tr><td></td><td>C</td><td>1.30</td><td>1.50</td><td>0.514</td><td>0.191</td><td><b>0.343</b></td><td><b>0.127</b></td><td>0.37</td><td>C</td></tr>
+<tr><td></td><td>D</td><td>1.48</td><td>2.35</td><td>0.587</td><td>0.299</td><td><b>0.391</b></td><td><b>0.199</b></td><td>0.51</td><td>C</td></tr>
+</table>
+<p class="figp"><img src="FigR3_design_spectra.png" style="width:100%"></p>
+<p class="cap"><b>Fig. 14.</b> ASCE 7-16 design response spectra for Site Classes B, C and D (periods below T<sub>L</sub>).</p>
+<h2>4.5 Comparison with previous studies</h2>
+<p>Table 17 compares the mean PGA of this study with Sawires et al. (2020) and with Barakat et al. (2024, first scenario).</p>
+<ul>
+  <li><b>Pattern:</b> the spatial pattern is the same in all three studies: low hazard in Abu Dhabi, increasing towards Ras Al Khaimah and Fujairah.</li>
+  <li><b>Level at 475 years:</b> the present values are 28–50 % lower than Sawires et al. (2020). They are 9–37 % lower than Barakat et al. (2024), except at Abu Dhabi, where they are higher. For Dubai, the present 475-year PGA (0.046 g) is close to the 0.054 g reported by Dubai Municipality.</li>
+  <li><b>Level at 2475 years:</b> the present values agree with Barakat et al. (2024) within 7 % at Ras Al Khaimah, Fujairah and Abu Dhabi, but are 25–40 % lower at Dubai, Sharjah, Ajman, Umm Al Quwain and Al Ain.</li>
+</ul>
+<p>The lower values come mainly from two features:
+<ol>
+  <li>the inclusion of the NGA-West2 and backbone ground-motion models with stronger distance attenuation (Section 4.3);</li>
+  <li>the test-based weights, which favour smoothed seismicity concentrated in the Zagros over area zones that spread activity towards the UAE coast.</li>
+</ol></p>
+<p class="cap"><b>Table 17.</b> Mean PGA (g) on rock compared with previous studies.</p>
+<table>
+<tr><th>City</th><th>This study 475 yr</th><th>Sawires et al. 2020, 475 yr</th><th>Barakat et al. 2024, 475 yr</th><th>This study 2475 yr</th><th>Barakat et al. 2024, 2475 yr</th></tr>
+<tr><td>Abu Dhabi</td><td>0.025</td><td>0.05</td><td>0.020</td><td>0.039</td><td>0.039</td></tr>
+<tr><td>Al Ain</td><td>0.048</td><td>0.07</td><td>0.076</td><td>0.121</td><td>0.200</td></tr>
+<tr><td>Dubai</td><td>0.046</td><td>0.09</td><td>0.062</td><td>0.077</td><td>0.117</td></tr>
+<tr><td>Sharjah</td><td>0.055</td><td>0.10</td><td>0.077</td><td>0.100</td><td>0.150</td></tr>
+<tr><td>Ajman</td><td>0.062</td><td>0.11</td><td>0.087</td><td>0.119</td><td>0.170</td></tr>
+<tr><td>Umm Al Quwain</td><td>0.077</td><td>0.12</td><td>0.110</td><td>0.154</td><td>0.210</td></tr>
+<tr><td>Ras Al Khaimah</td><td>0.094</td><td>0.13</td><td>0.103</td><td>0.200</td><td>0.215</td></tr>
+<tr><td>Fujairah</td><td>0.073</td><td>0.13</td><td>0.083</td><td>0.169</td><td>0.175</td></tr>
+</table>
+<p class="tnote">Published values from Sawires et al. (2020, Table 5) and Barakat et al. (2024, Table 3, first scenario).</p>
+<h2>4.6 Summary of the design values</h2>
+<p>For engineering use, the recommended values for each emirate are:
+<ul>
+  <li><b>Design parameters:</b> S<sub>S</sub> and S<sub>1</sub> of Table 15 for the cities; for other locations, the grid values (Fig. 9 and supplementary file R5).</li>
+  <li><b>Site classes B–D:</b> the design parameters of Table 16.</li>
+  <li><b>Site Classes E and F, and important structures:</b> a site-specific response analysis remains necessary.</li>
+</ul></p>
+
+<h1>5. Discussion</h1>
+<h2>5.1 Which source representation agrees with the observations?</h2>
+<p><b>Location of earthquakes.</b> The smoothed-seismicity models locate future earthquakes better than the area zones. Both the recent M<sub>w</sub> ≥ 5 earthquakes (test T1) and the large earthquakes since 1920 (test T2) fall where past seismicity is concentrated: mainly along the Zagros front and in the Zagros–Makran transition. Area zones spread the activity uniformly over each zone, including towards the UAE coast.</p>
+<p><b>Number of large earthquakes.</b> The area zones also forecast more large earthquakes than observed: 61 forecast against 41 observed for M<sub>w</sub> ≥ 6 since 1920.</p>
+<p><b>Faults.</b> The fault-based models (B and D) gain only modestly, because the slip rates of the Zagros faults are low and their large earthquakes are rare compared with the length of the catalogue.</p>
+<p><b>Recent rates.</b> All models under-forecast the number of earthquakes in 2011–2026. This partly reflects improved detection and partly the clustered nature of seismicity. It is a known limitation of time-independent models.</p>
+
+<h2>5.2 Why are the present values lower than in earlier studies?</h2>
+<p>At 475 years the present PGA values are lower than those of Sawires et al. (2020) and Barakat et al. (2024) for most cities. For Dubai (0.046 g), the value is close to the 0.054 g reported by Dubai Municipality. Two factors explain most of the difference:
+<ol>
+  <li><b>The ground-motion models.</b> The tornado analysis shows that the crustal ground-motion model is the largest single source of uncertainty: a factor of 2.5 at Dubai. Most of the hazard comes from Zagros earthquakes 100–300 km away. At these distances the Iranian model of Zafarani et al. (2018) predicts much stronger shaking than ASK14 and the Kotha et al. (2020) backbone. Sawires et al. (2020) gave most weight to Iranian models (Zafarani et al. 2018; Farajpour et al. 2019), and the relative weight of the ground-motion models differs between studies.</li>
+  <li><b>The weights.</b> The test-based weights favour smoothed seismicity, which concentrates activity in the Zagros, over area zones that extend it towards the UAE coast.</li>
+</ol>
+Since no strong-motion records from the UAE were available to test the ground-motion models, the weights of the ground-motion models remain judgement-based. Recording and analysing ground motions from regional earthquakes with the UAE seismic networks is the most effective way to reduce the hazard uncertainty in future.</p>
+
+<h2>5.3 The role of the weights</h2>
+<p>Re-weighting the same branches in the manner of earlier studies changes the 2475-year PGA by 13–64 %. This is a large part of the disagreement in the literature, and it arises even with identical catalogues, software and ground-motion models.</p>
+<p>When the weights are constrained by the earthquake record, the result becomes robust: random perturbations of the tested weights change it by only ±5–16 %. This is the main methodological contribution of the study: it replaces a debate about whose source model is right with a reproducible, data-based weighting.</p>
+
+<h2>5.4 The Makran subduction zone and long periods</h2>
+<p>The Makran representation affects short-period hazard modestly but becomes important at long periods: at 1 s, the Makran branches change the hazard at Dubai by a factor of 1.6. This matters for the many tall buildings of the UAE, whose fundamental periods are several seconds.</p>
+<p>The Makran weights rest on a single large earthquake (1945). They favour the line-fault representation, which has the lowest rate of large events, but they are only indicative. Palaeo-tsunami and coastal-uplift studies of the western Makran would constrain this branch far better than the instrumental catalogue.</p>
+
+<h2>5.5 Implications for design</h2>
+<p>The risk coefficients C<sub>R</sub> = RTGM/UHGM are 0.89–0.98, so risk targeting reduces the 2475-year motions by only a few percent. The larger effect for design is the spatial variability:
+<ul>
+  <li>S<sub>S</sub> varies by a factor of about four between Abu Dhabi and Ras Al Khaimah.</li>
+  <li>S<sub>S</sub> also varies strongly within single emirates: in Abu Dhabi emirate it rises from near zero in the west to about 0.4 g near Al Ain.</li>
+</ul>
+Design values should therefore be taken from the grid (supplementary file R5) rather than as one value per emirate.</p>
+<p><b>Seismic Design Category.</b> On Site Class D, which is common in the coastal cities, Dubai, Sharjah, Ajman, Umm Al Quwain, Fujairah and Al Ain fall into SDC C, and Ras Al Khaimah into SDC D. In SDC C and D, ASCE 7-16 restricts the permitted structural systems and requires seismic detailing. For example, reinforced-concrete ordinary moment frames are not permitted. This affects most buildings in the northern emirates.</p>
+<p><b>Still to be added.</b> The long-period transition period T<sub>L</sub>, and site-specific analyses for Site Classes E and F, are not derived here.</p>
+
+<h2>5.6 Limitations</h2>
+<ul>
+  <li><b>Catalogue.</b> It is based on USGS ComCat, with m<sub>b</sub> converted to M<sub>w</sub> using a regional relation. Using the catalogue of Sawires et al. (2019) would provide an independent check.</li>
+  <li><b>Test independence.</b> Model A was built with data that overlap the test period, so its test is not strictly prospective.</li>
+  <li><b>Sparse data for large events.</b> The fault coupling (9 events) and the Makran weights (1 event) rest on few data.</li>
+  <li><b>Fault traces.</b> The traces of the Dibba and Oman Range Frontal faults are digitised from a published figure.</li>
+  <li><b>Fragility.</b> The risk-targeted values use the generic ASCE fragility (β = 0.6).</li>
+  <li><b>Software.</b> With the OpenQuake version used (3.26.2), large site collections followed a calculation path that omitted part of the source model. All results were therefore checked against single-site calculations (Section 3.6).</li>
+</ul>
+
+<h1>6. Conclusions</h1>
+<ol>
+  <li>The published representations of UAE seismic sources were implemented as competing alternatives in one logic tree, and their weights were derived from likelihood tests against the earthquake catalogue instead of expert judgement.</li>
+  <li>Adaptive smoothed seismicity explains the observed seismicity best (weight 0.32), and the area zones least well (0.20). For the Makran, the available data favour the line-fault representation, but this rests on a single great earthquake.</li>
+  <li>The mean PGA on rock for 10 %, 5 % and 2 % probability of exceedance in 50 years increases from Abu Dhabi (0.025–0.039 g) to Ras Al Khaimah (0.094–0.200 g). The highest values occur in the north-east, near the Dibba and Oman Range Frontal faults.</li>
+  <li>Re-weighting the same branches as in earlier studies changes the 2475-year PGA by up to 64 %, which explains much of the disagreement between published UAE hazard estimates. With data-based weights the result varies by only ±5–16 %.</li>
+  <li>The crustal ground-motion model is the dominant remaining uncertainty (a factor of 2.5). Calibration with strong-motion data from the UAE should be the next priority.</li>
+  <li>The ASCE 7-16 risk-targeted design parameters for the Dubai Building Code are S<sub>S</sub> = 0.12–0.49 g and S<sub>1</sub> = 0.05–0.15 g at the eight main cities, reaching 0.63 g and 0.19 g in the north-east. Most northern cities fall into SDC C on Site Class D, and Ras Al Khaimah into SDC D.</li>
+</ol>
+
+<h2>Data availability</h2>
+<p>The complete OpenQuake input model, the earthquake catalogue, the scripts for the tests, post-processing and figures, and the gridded design values (supplementary files R1–R6) are available from the corresponding author [or: repository link].</p>
+<h2>Acknowledgements</h2>
+<p>[To be added.]</p>
+<h2>Declarations</h2>
+<p>Competing interests: [The authors declare no competing interests.] Funding: [to be added].</p>
+<div class="refs"><h2>References</h2><p>Abrahamson NA, Gülerce Z (2020) Regionalized ground-motion models for subduction earthquakes based on the NGA-SUB database. PEER Report 2020/25.</p><p>Abdalla JA, Al-Homoud AS (2004) Seismic hazard assessment of United Arab Emirates and its surroundings. Journal of Earthquake Engineering 8(6):817–837.</p><p>Abrahamson NA, Silva WJ, Kamai R (2014) Summary of the ASK14 ground motion relation for active crustal regions. Earthquake Spectra 30(3):1025–1055.</p><p>Aldama-Bustos G, Bommer JJ, Fenton CH, Stafford PJ (2009) Probabilistic seismic hazard analysis for rock sites in the cities of Abu Dhabi, Dubai and Ra's Al Khaymah, United Arab Emirates. Georisk 3(1):1–29.</p><p>ASCE (2017) Minimum design loads and associated criteria for buildings and other structures, ASCE/SEI 7-16. American Society of Civil Engineers, Reston.</p><p>Barakat SA, Arab MG, Awad RA, Husein Malkawi DA, Metawa A, Omar M (2024) Probabilistic seismic hazard assessment for the United Arab Emirates using integrated seismic source model. Journal of Asian Earth Sciences: X 11:100173.</p><p>Danciu L, Nandan S, Reyes C, et al. (2021) The 2020 update of the European Seismic Hazard Model: model overview. EFEHR Technical Report 001.</p><p>Frankel A (1995) Mapping seismic hazard in the central and eastern United States. Seismological Research Letters 66(4):8–21.</p><p>Farajpour Z, Pezeshk S, Zare M (2019) A new empirical ground-motion model for Iran. Bulletin of the Seismological Society of America 109(2):732–744.</p><p>Gardner JK, Knopoff L (1974) Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? Bulletin of the Seismological Society of America 64(5):1363–1367.</p><p>Gerstenberger MC, Bora S, Bradley BA, et al. (2024) The 2022 New Zealand National Seismic Hazard Model: process, overview, and results. Bulletin of the Seismological Society of America 114(1):7–36.</p><p>Helmstetter A, Kagan YY, Jackson DD (2007) High-resolution time-independent grid-based forecast for M ≥ 5 earthquakes in California. Seismological Research Letters 78(1):78–86.</p><p>Kagan YY, Knopoff L (1987) Statistical short-term earthquake prediction. Science 236:1563–1567.</p><p>Kotha SR, Weatherill G, Bindi D, Cotton F (2020) A regionally-adaptable ground-motion model for shallow crustal earthquakes in Europe. Bulletin of Earthquake Engineering 18:4091–4125.</p><p>Kuehn N, Bozorgnia Y, Campbell KW, Gregor N (2020) Partially non-ergodic ground-motion model for subduction regions using the NGA-Subduction database. PEER Report 2020/04.</p><p>Luco N, Ellingwood BR, Hamburger RO, Hooper JD, Kimball JK, Kircher CA (2007) Risk-targeted versus current seismic design maps for the conterminous United States. SEAOC 2007 Convention Proceedings.</p><p>Marzocchi W, Zechar JD, Jordan TH (2012) Bayesian forecast evaluation and ensemble earthquake forecasting. Bulletin of the Seismological Society of America 102(6):2574–2584.</p><p>Marzocchi W, Taroni M, Selva J (2015) Accounting for epistemic uncertainty in PSHA: logic tree and ensemble modeling. Bulletin of the Seismological Society of America 105(4):2151–2159.</p><p>Meletti C, Marzocchi W, D'Amico V, et al. (2021) The new Italian seismic hazard model (MPS19). Annals of Geophysics 64(1):SE112.</p><p>Pagani M, Monelli D, Weatherill G, et al. (2014) OpenQuake engine: an open hazard (and risk) software for the Global Earthquake Model. Seismological Research Letters 85(3):692–702.</p><p>Parker GA, Stewart JP, Boore DM, Atkinson GM, Hassani B (2020) NGA-Subduction global ground-motion models with regional adjustment factors. PEER Report 2020/03.</p><p>Sawires R, Peláez JA, AlHamaydeh M, Henares J (2019) A state-of-the-art seismic source model for the United Arab Emirates. Journal of Asian Earth Sciences 186:104063.</p><p>Sawires R, Peláez JA, Hamdache M (2020) Probabilistic seismic hazard assessment for United Arab Emirates, Qatar and Bahrain. Applied Sciences 10(21):7901.</p><p>Schorlemmer D, Gerstenberger MC, Wiemer S, Jackson DD, Rhoades DA (2007) Earthquake likelihood model testing. Seismological Research Letters 78(1):17–29.</p><p>Scordilis EM (2006) Empirical global relations converting M<sub>S</sub> and m<sub>b</sub> to moment magnitude. Journal of Seismology 10:225–236.</p><p>Shahvar MP, Zare M, Castellaro S (2013) A unified seismic catalog for the Iranian plateau (1900–2011). Seismological Research Letters 84(2):233–249.</p><p>Sigbjornsson R, Elnashai AS (2006) Hazard assessment of Dubai, United Arab Emirates, for close and distant earthquakes. Journal of Earthquake Engineering 10(5):749–773.</p><p>Stepp JC (1971) An investigation of earthquake risk in the Puget Sound area by the use of the type I distribution of largest extremes. PhD thesis, Pennsylvania State University.</p><p>Styron R, Pagani M (2020) The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl):160–180.</p><p>Vernant P, Nilforoushan F, Hatzfeld D, et al. (2004) Present-day crustal deformation and plate kinematics in the Middle East constrained by GPS measurements in Iran and northern Oman. Geophysical Journal International 157(1):381–398.</p><p>Wells DL, Coppersmith KJ (1994) New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement. Bulletin of the Seismological Society of America 84(4):974–1002.</p><p>Youngs RR, Coppersmith KJ (1985) Implications of fault slip rates and earthquake recurrence models to probabilistic seismic hazard estimates. Bulletin of the Seismological Society of America 75(4):939–964.</p><p>Zafarani H, Luzi L, Lanzano G, Soghrat MR (2018) Empirical equations for the prediction of PGA and pseudo spectral accelerations using Iranian strong-motion data. Journal of Seismology 22:263–285.</p><p>Zechar JD, Gerstenberger MC, Rhoades DA (2010) Likelihood-based tests for evaluating space–rate–magnitude earthquake forecasts. Bulletin of the Seismological Society of America 100(3):1184–1195.</p><p>Zhao JX, Zhang J, Asano A, et al. (2006) Attenuation relations of strong ground motion in Japan using site classification based on predominant period. Bulletin of the Seismological Society of America 96(3):898–913.</p></div><h2>Appendix A. GEM/EMME faults used in models B and D</h2><p class="cap"><b>Table A1.</b> Parameters of the 40 GEM/EMME faults (truncated Gutenberg–Richter, M<sub>w</sub> 6.5–M<sub>max</sub>, seismic coupling 0.58).</p>
+<table>
+<tr><th>EMME ID</th><th>Mechanism</th><th>Dip (°)</th><th>Length (km)</th><th>Slip rate (mm/yr)</th><th>M<sub>max</sub></th><th>b</th><th>RP M<sub>w</sub> ≥ 6.5 (yr)</th></tr>
+<tr><td>ME_IR122</td><td>Sinistral</td><td>78</td><td>130</td><td>1.5</td><td>7.45</td><td>0.73</td><td>499</td></tr>
+<tr><td>ME_IR40s1</td><td>Dextral</td><td>74</td><td>91</td><td>1.5</td><td>7.32</td><td>0.86</td><td>500</td></tr>
+<tr><td>ME_IR79s1</td><td>Dextral</td><td>74</td><td>107</td><td>1.5</td><td>7.39</td><td>0.73</td><td>510</td></tr>
+<tr><td>ME_IR69s1</td><td>Sinistral-reverse</td><td>80</td><td>152</td><td>1.8</td><td>7.52</td><td>0.73</td><td>405</td></tr>
+<tr><td>ME_IR20s5</td><td>Dextral</td><td>60</td><td>142</td><td>1.5</td><td>7.57</td><td>0.82</td><td>445</td></tr>
+<tr><td>ME_IR20s6</td><td>Dextral</td><td>60</td><td>157</td><td>1.5</td><td>7.61</td><td>0.82</td><td>429</td></tr>
+<tr><td>ME_IR98s4</td><td>Sinistral-reverse</td><td>60</td><td>53</td><td>0.6</td><td>7.01</td><td>0.73</td><td>1578</td></tr>
+<tr><td>ME_IR98s1</td><td>Reverse</td><td>35</td><td>70</td><td>0.8</td><td>7.26</td><td>0.73</td><td>930</td></tr>
+<tr><td>ME_IR16s2</td><td>Reverse</td><td>46</td><td>255</td><td>1.5</td><td>7.68</td><td>1.00</td><td>284</td></tr>
+<tr><td>ME_IR74</td><td>Dextral</td><td>78</td><td>116</td><td>1.5</td><td>7.42</td><td>0.73</td><td>505</td></tr>
+<tr><td>ME_IR97s31</td><td>Reverse</td><td>45</td><td>298</td><td>1.0</td><td>7.75</td><td>0.86</td><td>446</td></tr>
+<tr><td>ME_IR23</td><td>Reverse</td><td>45</td><td>94</td><td>1.0</td><td>7.30</td><td>0.86</td><td>690</td></tr>
+<tr><td>ME_IR115</td><td>Reverse</td><td>45</td><td>90</td><td>1.0</td><td>7.28</td><td>0.86</td><td>695</td></tr>
+<tr><td>ME_IR99</td><td>Reverse</td><td>45</td><td>77</td><td>0.6</td><td>7.22</td><td>0.73</td><td>1284</td></tr>
+<tr><td>ME_IR97s5</td><td>Reverse</td><td>45</td><td>45</td><td>1.0</td><td>7.02</td><td>0.73</td><td>925</td></tr>
+<tr><td>ME_IR30</td><td>Dextral-reverse</td><td>45</td><td>72</td><td>1.5</td><td>7.20</td><td>1.00</td><td>489</td></tr>
+<tr><td>ME_IR16s4</td><td>Reverse</td><td>46</td><td>245</td><td>1.5</td><td>7.66</td><td>1.00</td><td>287</td></tr>
+<tr><td>ME_IR112</td><td>Reverse</td><td>40</td><td>131</td><td>1.5</td><td>7.58</td><td>0.73</td><td>388</td></tr>
+<tr><td>ME_IR8s1</td><td>Reverse</td><td>70</td><td>82</td><td>1.0</td><td>7.19</td><td>0.82</td><td>784</td></tr>
+<tr><td>ME_IRCS013</td><td>Reverse</td><td>45</td><td>49</td><td>1.5</td><td>7.05</td><td>0.73</td><td>598</td></tr>
+<tr><td>ME_IRCS018</td><td>Dextral</td><td>80</td><td>33</td><td>0.6</td><td>6.86</td><td>0.82</td><td>1684</td></tr>
+<tr><td>ME_IRCS032</td><td>Reverse</td><td>45</td><td>190</td><td>1.0</td><td>7.69</td><td>0.83</td><td>489</td></tr>
+<tr><td>ME_IRCS038</td><td>Reverse</td><td>45</td><td>51</td><td>0.6</td><td>7.17</td><td>0.82</td><td>1316</td></tr>
+<tr><td>ME_IRCS039</td><td>Reverse</td><td>45</td><td>100</td><td>1.5</td><td>7.32</td><td>0.73</td><td>474</td></tr>
+<tr><td>ME_IRCS041</td><td>Sinistral-reverse</td><td>60</td><td>91</td><td>0.8</td><td>7.37</td><td>0.83</td><td>928</td></tr>
+<tr><td>ME_IRCS043</td><td>Reverse</td><td>45</td><td>68</td><td>1.0</td><td>7.18</td><td>0.86</td><td>782</td></tr>
+<tr><td>ME_IRCS044</td><td>Reverse</td><td>45</td><td>140</td><td>1.0</td><td>7.45</td><td>0.73</td><td>638</td></tr>
+<tr><td>ME_IRCS050</td><td>Dextral</td><td>80</td><td>143</td><td>1.5</td><td>7.51</td><td>0.73</td><td>482</td></tr>
+<tr><td>ME_IRCS054</td><td>Dextral</td><td>80</td><td>84</td><td>1.0</td><td>7.27</td><td>1.00</td><td>733</td></tr>
+<tr><td>ME_IRCS058</td><td>Reverse</td><td>45</td><td>62</td><td>1.0</td><td>7.14</td><td>0.73</td><td>838</td></tr>
+<tr><td>ME_IRCS059s1</td><td>Reverse</td><td>45</td><td>89</td><td>1.0</td><td>7.28</td><td>0.86</td><td>705</td></tr>
+<tr><td>ME_IRCS060</td><td>Reverse</td><td>45</td><td>148</td><td>1.0</td><td>7.48</td><td>0.86</td><td>585</td></tr>
+<tr><td>ME_IR146s4</td><td>Reverse</td><td>45</td><td>126</td><td>1.0</td><td>7.41</td><td>0.86</td><td>617</td></tr>
+<tr><td>ME_IRCS059s2</td><td>Reverse</td><td>45</td><td>52</td><td>1.0</td><td>7.07</td><td>0.86</td><td>855</td></tr>
+<tr><td>ME_IR97s32</td><td>Reverse</td><td>45</td><td>181</td><td>1.0</td><td>7.56</td><td>0.86</td><td>544</td></tr>
+<tr><td>ME_IR101s2</td><td>Reverse</td><td>70</td><td>177</td><td>1.5</td><td>7.55</td><td>1.00</td><td>331</td></tr>
+<tr><td>ME_IR30</td><td>Dextral-reverse</td><td>45</td><td>109</td><td>1.5</td><td>7.36</td><td>1.00</td><td>412</td></tr>
+<tr><td>ME_IRCS060s2</td><td>Reverse</td><td>45</td><td>93</td><td>1.0</td><td>7.30</td><td>0.86</td><td>700</td></tr>
+<tr><td>ME_IRCS060s1</td><td>Reverse</td><td>45</td><td>82</td><td>1.0</td><td>7.25</td><td>0.86</td><td>726</td></tr>
+<tr><td>ME_IR20s7</td><td>Dextral</td><td>60</td><td>148</td><td>1.7</td><td>7.59</td><td>0.82</td><td>388</td></tr>
+</table>
+</body></html>

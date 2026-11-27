@@ -1,0 +1,147 @@
+# UAE-PSHA-2026: a tested ensemble of the published UAE source models
+
+OpenQuake-engine model (engine 3.26.2) for the United Arab Emirates.
+
+## Idea of the study
+
+Published UAE hazard studies disagree mainly because they model the sources differently and weight their alternatives by opinion:
+
+| Study | Crustal sources | Makran | Weights |
+|---|---|---|---|
+| Aldama-Bustos et al. (2009) | Area zones | Interface source, full or segmented, Youngs–Coppersmith (YC) | Expert |
+| Sawires et al. (2020, 2024) | Sawires zones + Frankel smoothed seismicity + El-Hussain zones | Area zone Sh-08 | 0.4 / 0.4 / 0.2, subjective |
+| Barakat et al. (2024) | Area zones + line faults (incl. Dibba, Oman Range Frontal) | Line fault, 13 mm/yr, Mmax 8.55 | 60 / 40, subjective |
+
+This model:
+1. **Puts all these representations into one logic tree as alternatives.**
+2. **Weights them with data** (likelihood tests against the catalogue) instead of opinion.
+3. **Quantifies how much the choice matters:** re-weighted scenarios, an ensemble range and a tornado plot.
+4. **Delivers risk-targeted design motions** for 8 cities (Luco et al. 2007; ASCE 7-16, which the Dubai Building Code adopts).
+
+## Logic tree
+
+**Crustal source models** (one is chosen per path; deep zones IN-01 and IN-02 are in all of them). Weights come from CSEP-style tests (`model_test_results.csv`):
+
+| Branch | Model | Weight |
+|---|---|---|
+| A | Sawires zones (rates corrected) | 0.199 |
+| B | 42 line faults + smoothed background (Frankel kernel) | 0.266 |
+| C | Adaptive smoothed seismicity (Helmstetter 2007) | 0.318 |
+| D | Sawires zones (≤ Mw 6.5) + 42 line faults | 0.217 |
+
+The 42 faults are 40 GEM/EMME faults (slip-rate moment, coupling 0.58 calibrated to the catalogue) plus **Dibba** and **Oman Range Frontal** from Barakat Table 2 (YC, full slip rate). The traces of these two are digitised from Barakat Fig. 2c and are approximate.
+
+**Makran** (one representation per path). Weight = prior × Poisson likelihood of the observed Makran Mw ≥ 6.5 events, 1900–2026 (`makran_weights.csv`):
+
+| Representation | Branches | Weight |
+|---|---|---|
+| M1 3-D interface (15–60 km), GPS convergence × coupling | segmented / full × 0.05 / 0.15 / 0.30 | 0.286 |
+| M2 line fault as Barakat (13 mm/yr, Mmax 8.55) | × coupling 0.05 / 0.15 / 0.30 | 0.558 |
+| M3 area zone Sh-08 as Sawires (Mmax 8.1) | – | 0.156 |
+
+The test rests on a single event (1945 Mw 8.1, eastern Makran). This is weak evidence: state it, and rely on the ensemble range, which covers equal weights too.
+
+**GMPEs:**
+
+| Tectonic type | Models | Weights |
+|---|---|---|
+| Crust | Zafarani 2018, ASK14, Kotha 2020 (3 c3 branches) | 0.33 / 0.33 / 0.34 |
+| Interface | NGA-Sub: Parker, Kuehn, Abrahamson-Gülerce 2020 | – |
+| Intraslab | Zhao 2006 + 3 NGA-Sub | 0.25 each |
+
+Total: 4 × 9 × 60 = **2,160 branches**.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `1_UAE2026_cities_all_branches.zip` | **Run 1.** 8 cities, rock (Vs30 760), every branch kept. This is the input to `postprocess.py`. A few minutes. |
+| `2_UAE2026_UAE_map_10chunks.zip` | **Run 2.** 2,810 sites with site V<sub>S30</sub>, split into 10 jobs (see the engine note below). Unzip it into its own folder and run `run_map_chunks.bat`. |
+| `postprocess.py`, `cities_order.csv` | Scenarios, ensemble, tornado and risk-targeted spectra from run 1. |
+| `results_cities_run71/` | Results of run 1 already computed (calc 71, 2026-11-27). |
+| `results_design_values/` | **Final design values (rock):** see the list below. |
+| `make_design_values.py`, `make_design_maps.py` | Produce `results_design_values` from the city run and from the rock-grid chunk runs. |
+| `paper_methodology/` | The paper text (`UAE_PSHA_2026_Methodology_and_Results.docx`), its figures, and the scripts that build them. |
+
+Contents of `results_design_values/`:
+
+| File | Content |
+|---|---|
+| R1 | Hazard for 10, 5 and 2 % in 50 yr |
+| R2 | Uniform hazard spectra |
+| R3 | ASCE 7-16 S<sub>S</sub>, S<sub>1</sub>, PGA<sub>M</sub> |
+| R4 | Site Classes B–D: S<sub>DS</sub>, S<sub>D1</sub>, SDC |
+| R5 | Values at all 2,810 grid sites |
+| R6 | Range per emirate |
+| FigR* | Maps and figures |
+| `faults_shapefile/UAE2026_faults_all.shp` | The 42 crustal faults (B, D). |
+| `faults_shapefile/UAE2026_makran_{3d,line,area}.shp` | The three Makran representations. |
+| `build_scripts_and_data.zip` | Everything that generates the model: catalogue (step 1), crustal models and tests (step 2), Makran alternatives and UAE faults (step 3). |
+
+## How to run (OpenQuake console)
+
+```
+cd /d "D:\ABDUL MANAN CHAWLA PROJECTS\CLASSICAL PSHA\UAE PSHA 2026 MODEL"
+oq engine --run 1_UAE2026_cities_all_branches.zip
+python postprocess.py <calc_id printed at the end of the run>
+python make_design_values.py <same calc_id>
+```
+
+Do not add `--exports csv` to run 1. It would export 2,160 separate curves; `postprocess.py` reads the results directly.
+
+For the site-V<sub>S30</sub> map, unzip `2_UAE2026_UAE_map_10chunks.zip` into its own folder and run `run_map_chunks.bat` from the OpenQuake console in that folder.
+
+## IMPORTANT – OpenQuake 3.26.2 issue
+
+When a job has more sites than `max_sites_disagg` (default about 10), the engine switches from the "classical_disagg" path to the "classical" path. For this model, the classical path saves only 11 of the 14 source groups. The hazard then comes out about 3 times too low, with no error message.
+
+This was verified on 2026-11-27 (Dubai PGA, 475 yr):
+
+| Run | Dubai PGA, 475 yr |
+|---|---|
+| 8 sites | 0.046 g |
+| 8 sites + 300 grid sites | 0.015 g |
+| Same 308 sites with `max_sites_disagg = 400` | 0.046 g |
+
+What this means for the files here:
+- Every job sets `max_sites_disagg` to at least its number of sites.
+- The UAE grid is run in chunks of 281 sites.
+- `make_design_maps.py` refuses any calculation that ran on the classical path.
+- Report this to the OpenQuake developers, and mention the check in the paper.
+
+## Outputs of postprocess.py
+
+| File | Content |
+|---|---|
+| `1_scenarios_UHS.csv`, `fig1` | UHS at 475 and 2475 yr under the weights of this study (S1), compared with Sawires-type (S2), Barakat-type (S3), Aldama-Bustos-type (S4), equal (S5) and fault-dominant (S6) weighting of the same branches |
+| `2_ensemble_range.csv`, `fig2` | 5 / 50 / 95 % of the mean hazard over 5,000 random weight sets (Dirichlet around the tested weights) |
+| `3_tornado_branches.csv`, `fig3_*` | Hazard with each branch alone; the spread for each decision |
+| `4_risk_targeted.csv`, `4_design_parameters_rock.csv`, `fig4` | Risk-targeted MCE_R: RTGM (β 0.6, 10 % collapse at RTGM, 1 % in 50 yr) × max-direction factor; Ss, S1, SDS, SD1 for rock (B/C). Site coefficients still have to be applied. The ASCE deterministic cap is not applied. |
+
+## Main results (run 71, rock)
+
+| City | PGA 475 yr | PGA 2475 yr | 2475 yr ensemble 5–95 % | Ss (MCE_R) | S1 (MCE_R) |
+|---|---|---|---|---|---|
+| Abu Dhabi | 0.025 | 0.039 | 0.036–0.040 | 0.115 | 0.053 |
+| Dubai | 0.046 | 0.077 | 0.070–0.083 | 0.221 | 0.091 |
+| Sharjah | 0.055 | 0.100 | 0.090–0.107 | 0.273 | 0.101 |
+| Ajman | 0.062 | 0.119 | 0.106–0.128 | 0.314 | 0.108 |
+| Umm Al Quwain | 0.077 | 0.154 | 0.135–0.168 | 0.393 | 0.121 |
+| Ras Al Khaimah | 0.094 | 0.200 | 0.172–0.221 | 0.492 | 0.152 |
+| Fujairah | 0.074 | 0.168 | 0.146–0.188 | 0.396 | 0.127 |
+| Al Ain | 0.048 | 0.121 | 0.099–0.139 | 0.286 | 0.097 |
+
+For comparison, Barakat (2024) gives a 2475-yr PGA of 0.215 g for Ras Al Khaimah, and Dubai Municipality gives 0.054 g at 475 yr for Dubai.
+
+**Tornado (Dubai, 2475 yr):**
+- The crustal GMPE dominates (0.038–0.095 g PGA), followed by the crustal source model (0.049–0.088 g).
+- At SA(1.0 s), the Makran branch is second (0.068–0.107 g). Long-period hazard depends on how Makran is modelled.
+
+## Limitations to state
+
+- **Catalogue:** USGS ComCat only, with mb→Mw from Shahvar et al. (2013). Verify the coefficients.
+- **Model A** is not fully prospective in the tests.
+- **All models under-forecast the 2011–2026 count of Mw ≥ 5** (rising recorded rates).
+- **The Makran weights rest on one event**, and the fault coupling (0.58) on 9 events.
+- **The Dibba and Oman Range Frontal traces are digitised from a small figure.** The EMME faults carry no dip direction.
+- **The risk-targeted values use the generic ASCE fragility (β 0.6).** No deterministic cap and no site coefficients are applied.

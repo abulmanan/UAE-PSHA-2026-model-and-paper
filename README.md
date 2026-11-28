@@ -56,12 +56,13 @@ Total: 4 × 9 × 60 = **2,160 branches**.
 | File | Purpose |
 |---|---|
 | `1_UAE2026_cities_all_branches.zip` | **Run 1.** 8 cities, rock (Vs30 760), every branch kept. This is the input to `postprocess.py`. A few minutes. |
-| `2_UAE2026_UAE_map_10chunks.zip` | **Run 2.** 2,810 sites with site V<sub>S30</sub>, split into 10 jobs (see the engine note below). Unzip it into its own folder and run `run_map_chunks.bat`. |
+| `2_UAE2026_UAE_map_10chunks.zip` | **Run 2.** 2,810 sites with site V<sub>S30</sub> (GEM 2026 site model), split into 10 jobs (see the engine note below). Unzip it into its own folder and run `run_map_chunks.bat`. Corrected 2026-11-28: the jobs now use `site_model_file`, see the erratum below. 2-3 h. |
 | `postprocess.py`, `cities_order.csv` | Scenarios, ensemble, tornado and risk-targeted spectra from run 1. |
 | `results_cities_run71/` | Results of run 1 already computed (calc 71, 2026-11-27). |
 | `results_design_values/` | **Final design values (rock):** see the list below. |
 | `make_design_values.py`, `make_design_maps.py` | Produce `results_design_values` from the city run and from the rock-grid chunk runs. |
 | `paper_methodology/` | The paper text (`UAE_PSHA_2026_Methodology_and_Results.docx`), its figures, and the scripts that build them. |
+| `catalogue_rebuild/` | Catalogue rebuilt on the Sawires et al. (2019) multi-agency backbone with a ComCat margin, the source models and weights re-derived from it, and the city and grid hazard on that model. See its README. |
 
 Contents of `results_design_values/`:
 
@@ -108,6 +109,41 @@ What this means for the files here:
 - The UAE grid is run in chunks of 281 sites.
 - `make_design_maps.py` refuses any calculation that ran on the classical path.
 - Report this to the OpenQuake developers, and mention the check in the paper.
+
+## Erratum 2026-11-28 – the map jobs did not apply the site V<sub>S30</sub>
+
+The ten map jobs gave the grid with `sites_csv = mapchunks/sites_XX.csv` and kept
+`reference_vs30_value = 760.0`. In OpenQuake 3.26.2 a `sites_csv` with site
+columns sets the internal flag `prefer_global_site_params`, and because a
+reference value is present the engine then overrides the per-site columns
+(`openquake/calculators/base.py`, `set_global_params`). The stored site
+collection of every chunk has V<sub>S30</sub> 760 at all 2,810 sites and NaN
+z1pt0 / z2pt5, although the csv values (V<sub>S30</sub> 180–900) are stored as
+`site_model`. **Every "site V<sub>S30</sub> map" computed before this date is a
+rock map on the same 2,810 points as the rock grid.** Any statement that the
+maps use the GEM 2026 site conditions (paper, `make_paper_doc.py` lines 179 and
+353) is not what was computed.
+
+Fix, applied to `2_UAE2026_UAE_map_10chunks.zip` and to
+`catalogue_rebuild/merged_model/2_UAE2026_UAE_map_10chunks_merged.zip`:
+`site_model_file = mapchunks/sites_XX.csv` instead of `sites_csv`, and no
+`reference_vs30_*` lines. A dry load of the corrected jobs returns 220–222
+distinct V<sub>S30</sub> values per chunk and no NaN depths. The corrected jobs
+have **not** been run yet; `make_design_maps.py` can post-process them, but its
+output labels ("rock") then have to be changed.
+
+Check any calculation with:
+
+```
+from openquake.commonlib import datastore
+sc = datastore.read(<calc_id>)['sitecol']; print(sc.vs30.min(), sc.vs30.max())
+```
+
+The city job (`1_UAE2026_cities_all_branches.zip`) has the same construction
+but is meant to be rock: V<sub>S30</sub> 760 is applied as intended, while the
+z1pt0 / z2pt5 of its csv are ignored and the GMPEs use their own V<sub>S30</sub>-based
+defaults. The rock grid (`job_rock_grid.ini` in `build_scripts_and_data.zip`)
+likewise. Neither result changes.
 
 ## Outputs of postprocess.py
 

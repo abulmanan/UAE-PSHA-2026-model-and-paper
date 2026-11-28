@@ -1,0 +1,99 @@
+Subject: classical: mean hazard ~3x lower when the number of sites exceeds max_sites_disagg (engine 3.26.2)
+
+Dear all,
+
+With engine 3.26.2 I get mean hazard about 3 times lower in a classical
+calculation as soon as the job has more sites than max_sites_disagg, for the
+same source model and the same sites. Setting max_sites_disagg above the
+number of sites restores the original values. There is no error and no
+warning, so the low numbers are easy to take at face value. I would be
+grateful if someone could tell me whether this is expected behaviour or
+whether I should open an issue.
+
+WHAT I SEE
+
+Same source model, same GMPE logic tree, same IMTLs. The number quoted is the
+mean PGA hazard at one unchanged site (Dubai, lon 55.2708, lat 25.2048,
+Vs30 760 m/s) for a return period of 475 years:
+
+  Run A   8 cities                       max_sites_disagg = 100    0.046 g
+  Run B   the same 8 cities + 300 grid sites
+                                         max_sites_disagg = 100    0.015 g
+  Run C   the same 308 sites as run B    max_sites_disagg = 400    0.046 g
+
+So the result at a site depends on how many other sites are in the job, and on
+max_sites_disagg, which I had understood to affect only disaggregation and
+storage rather than the mean hazard curves. Run B is low by a factor of about
+three.
+
+Run B also reported fewer source groups than runs A and C: 11 against 14 for
+this model. I noted that at the time instead of keeping the log, so please
+treat that detail as provisional; I can repeat both runs and post the two logs
+if it helps.
+
+THE MODEL
+
+  calculation_mode   classical, number_of_logic_tree_samples = 0
+  source model LT    4 sourceModel branches x 9 extendModel branches
+                     (alternative representations of one subduction interface)
+  source groups      14 (Active Shallow Crust, Subduction IntraSlab,
+                     Subduction Interface)
+  GMPE LT            2160 realizations
+  sources            area zones, 42 simple faults, multi-point smoothed
+                     seismicity, one complex fault (3-D interface)
+  maximum_distance   {'Active Shallow Crust': 300., 'Subduction IntraSlab': 300.,
+                      'Subduction Interface': 500., 'default': 300.}
+  ps_grid_spacing    25.0
+  IMTLs              11 IMTs, PGA to SA(4.0), 30 levels each
+
+The sites span about 5 degrees of longitude, and the long-period hazard is
+dominated by the interface source some 400 to 500 km away.
+
+WHERE I THINK IT COMES FROM
+
+This may be the reduced prefiltering used when a job has more sites than
+max_sites_disagg. In openquake/calculators/preclassical.py, populate_csm:
+
+    if sites and not self.few_sites:
+        # in SAM from 539,831 -> 11,430 sites
+        lowres = sites.lower_res(res=4)[0]  # res=4 ~39 km
+        sf = SourceFilter(lowres, oq.maximum_distance)
+        sf.multiplier = len(sites) / len(lowres)
+    elif sites:
+        sf = SourceFilter(sites, oq.maximum_distance)
+
+with few_sites = len(sitecol.complete) <= oq.max_sites_disagg in
+calculators/base.py. The source weights and nsites then come from that
+collapsed collection (filter_weight: src.nsites = len(sf.close_sids(src)),
+with the comment that this is approximate because the sites are sampled), and
+ContextMaker.estimate_weight returns EPS when src.nsites == 0, "was discarded
+by the prefiltering". Groups left without weight are then skipped in
+CompositeSourceModel.split, hazardlib/source_group.py:
+
+    if sg.weight == 0:
+        continue
+
+If a distant source, or a whole group, passes the real site filter but not the
+~39 km hexagon-collapsed one, it would drop out of the calculation silently,
+which would fit both the missing groups and the factor of three. This is only
+a guess from reading the code.
+
+ENVIRONMENT
+
+Engine 3.26.2 from the Windows installer, Windows 11, single machine,
+oq engine --run. I see the same thing with the job split into ten chunks of
+281 sites: each chunk needs max_sites_disagg >= 281 to agree with the 8-site
+run.
+
+If this is a real defect, it would help to prefilter against the full site
+collection, or at least to warn when a source group is discarded at that step.
+A silent factor of three in the mean hazard is hard to notice in a
+national-scale run; I only found it because grid values disagreed with a
+city calculation at identical coordinates.
+
+I can supply the complete model (source model files, both logic trees, job
+files, site files) and the logs of the three runs above. The model is not yet
+public, so I would rather send it on request than attach it here.
+
+With thanks,
+Abdul Manan

@@ -11,6 +11,74 @@ Source file: `literature/datasets/Sawires2019_UAE_unified_earthquake_catalogue.x
 (sheets `EQ catalog_Pre-1900`, `EQ catalog_Post-1900`, `Codes`; the `Mw*` column is
 the homogenised magnitude). Point `SAWIRES_XLS` at it, or copy it into `data/`.
 
+## Correction 2026-11-30 – the merged models B and D lacked the two UAE faults
+
+The regenerated `merged_model/ssm/sm_B_faults_smoothed.xml` and
+`sm_D_zones_faults.xml` of 2026-11-28 had 40 fault sources instead of 42: step 2
+was re-run but step 3 (`add_to_crustal`) was not, so the Dibba and Oman Range
+Frontal faults of Barakat et al. (2024) were missing, and the second
+`F_ME_IR30` trace had lost its `_2` suffix (two sources with one id). Both files,
+and the copies in `2_UAE2026_UAE_map_10chunks_merged.zip`, now carry the two
+faults verbatim from the original model (their rates use the full slip rate,
+independent of the catalogue) and the `F_ME_IR30_2` id; the source ids are
+identical to the original model, and only the 40 GEM fault rates (coupling
+0.645) and the smoothed background differ.
+
+The sections "Effect on the hazard (calc 22)" and "The UAE grid (calcs 34, 25-29,
+35-38)" below describe runs **without** the two faults. Their headline findings
+(Al Ain -20 %, S_1 down everywhere) were artefacts of the missing faults. All
+merged results were recomputed on rock (V<sub>S30</sub> 760):
+
+- 8 cities: calc 96 → `results_cities_merged/` (postprocess.py) and R1-R4 in
+  `results_design_values_merged/` (make_design_values.py)
+- grid: `job_chunk_XX.ini` of `build_scripts_and_data.zip` on the corrected
+  model, calcs 97-106 → R5, R6, FigR4 in `results_design_values_merged/`
+  (make_design_maps.py). Every chunk has 281 sites and all 14 source groups.
+
+**Corrected merged model against run 71 (ComCat catalogue), 2475 yr, rock**
+
+| City | PGA_M old | new | % | S_S old | new | % | S_1 old | new | % |
+|---|---|---|---|---|---|---|---|---|---|
+| Abu Dhabi | 0.039 | 0.039 | +1.8 | 0.115 | 0.117 | +1.7 | 0.054 | 0.053 | -0.6 |
+| Dubai | 0.077 | 0.081 | +4.3 | 0.221 | 0.229 | +3.9 | 0.091 | 0.091 | -0.1 |
+| Sharjah | 0.100 | 0.106 | +6.2 | 0.273 | 0.289 | +5.7 | 0.101 | 0.102 | +0.7 |
+| Ajman | 0.119 | 0.128 | +7.3 | 0.314 | 0.335 | +6.9 | 0.108 | 0.109 | +1.2 |
+| Umm Al Quwain | 0.154 | 0.165 | +7.0 | 0.393 | 0.420 | +6.9 | 0.121 | 0.123 | +1.8 |
+| Ras Al Khaimah | 0.200 | 0.207 | +3.9 | 0.492 | 0.511 | +3.7 | 0.152 | 0.154 | +1.2 |
+| Fujairah | 0.168 | 0.179 | +5.9 | 0.396 | 0.419 | +5.7 | 0.128 | 0.130 | +2.0 |
+| Al Ain | 0.121 | 0.124 | +2.6 | 0.286 | 0.294 | +2.8 | 0.097 | 0.098 | +1.7 |
+
+The catalogue change raises short-period hazard by 2-7 % (coupling 0.581 ->
+0.645) and leaves S_1 within 2 %. Fujairah moves from SDC C to SDC D on Site
+Class D (S_D1 0.199 -> 0.203 g, just above the 0.20 g limit of SDC D); all
+other SDCs are unchanged.
+
+**Grid, ratio corrected merged / published rock grid at the same 2,810 sites**
+
+| | median | 5 % | 95 % | min | max |
+|---|---|---|---|---|---|
+| PGA 475 yr | 1.04 | 1.00 | 1.07 | 0.98 | 1.14 |
+| PGA 2475 yr | 1.02 | 1.00 | 1.05 | 0.98 | 1.10 |
+| S_S | 1.03 | 1.00 | 1.05 | 0.98 | 1.08 |
+| S_1 | 1.02 | 0.99 | 1.04 | 0.98 | 1.08 |
+
+Emirate maxima (old -> new): Ras Al Khaimah PGA 2475 0.256 -> 0.257 g, S_S
+0.628 -> 0.624 g; Fujairah S_S 0.536 -> 0.556 g; Sharjah S_S 0.504 -> 0.523 g;
+Abu Dhabi emirate S_S 0.392 -> 0.406 g. The grid reproduces the city calculation
+within 2 % at the nearest grid site (0.1-2.8 km away).
+
+The paper (`paper_methodology/`) is rebuilt on these results. Its work folder is
+`build_scripts_and_data.zip` unpacked into `<work>/scripts/` with
+`data/catalogue_declustered.csv`, `data/catalogue_shallow.csv`,
+`model_test_results.csv` and `weights.json` replaced by the merged versions of
+this folder; `<work>/model/ssm/` = the ssm of run 1 with `merged_model/ssm/`
+copied over it; `<work>/model/results_design_values/` =
+`results_design_values_merged/`; `<work>/model/postprocess_results/` =
+`results_cities_merged/`. Then, with the OpenQuake python, in `paper_methodology/`:
+`make_paper_figures.py <work>`, `make_results_figures.py <work>/model/results_design_values
+<work>/model/postprocess_results`, `make_paper_doc.py <work>`, and open the html in
+Word (save as .docx with the pictures embedded).
+
 ## Why it is a merge and not a swap
 
 The Sawires catalogue covers **47-66 E, 21-31 N, 658-2019**. The model domain is
@@ -239,10 +307,10 @@ emirate borders, are assigned to a different emirate than in the published R5
 | `catalogue_merged_declustered.csv` | 2,903 mainshocks, Mw >= 4, with a `source` column |
 | `catalogue_merged_shallow.csv` | the 2,544 of them at depth <= 35 km |
 | `build_log.txt` | console output of the catalogue merge |
-| `merged_model/ssm/` | source models A-D regenerated from the merged catalogue (A is byte-identical to the current one, B/C/D differ) |
+| `merged_model/ssm/` | source models A-D regenerated from the merged catalogue (A is byte-identical to the current one, B/C/D differ); B and D include the Dibba and Oman Range Frontal faults since 2026-11-30 |
 | `merged_model/ssmLT_merged_weights.xml` | the logic tree with the new crustal weights; Makran branches unchanged |
 | `merged_model/model_test_results_merged.csv`, `weights_merged.json` | the re-run tests, weights and the 0.645 coupling |
 | `merged_model/step2_merged_log.txt` | console output of the step 2 re-run |
-| `results_cities_merged/` | the 8-city hazard on the merged model (calc 22), same outputs as `results_cities_run71/` |
-| `results_design_values_merged/` | R5, R6, FigR4 on the merged model, rock grid (calcs 34, 25-29, 35-38) |
+| `results_cities_merged/` | the 8-city hazard on the corrected merged model (calc 96, 2026-11-30), same outputs as `results_cities_run71/` |
+| `results_design_values_merged/` | R1-R6 and FigR1-R4 on the corrected merged model, rock: cities calc 96, grid calcs 97-106 (2026-11-30) |
 | `merged_model/2_UAE2026_UAE_map_10chunks_merged.zip` | the ten map chunks on the merged model, corrected 2026-11-28 to `site_model_file` so the per-site Vs30 is applied; the corrected version is not run yet |

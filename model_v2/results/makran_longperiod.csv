@@ -1,0 +1,225 @@
+tree,grouping,imt,return_period,city,factor,highest,lowest
+main,representation,SA(1.0),475,AbuDhabi,1.125,3d,area
+main,representation,SA(1.0),475,Dubai,1.139,3d,area
+main,representation,SA(1.0),475,Sharjah,1.144,3d,area
+main,representation,SA(1.0),475,Ajman,1.143,3d,area
+main,representation,SA(1.0),475,UmmAlQuwain,1.145,3d,area
+main,representation,SA(1.0),475,RasAlKhaimah,1.206,3d,area
+main,representation,SA(1.0),475,Fujairah,1.353,3d,area
+main,representation,SA(1.0),475,AlAin,1.31,3d,area
+main,representation,SA(1.0),2475,AbuDhabi,1.172,3d,area
+main,representation,SA(1.0),2475,Dubai,1.255,3d,area
+main,representation,SA(1.0),2475,Sharjah,1.273,3d,area
+main,representation,SA(1.0),2475,Ajman,1.283,3d,area
+main,representation,SA(1.0),2475,UmmAlQuwain,1.282,3d,area
+main,representation,SA(1.0),2475,RasAlKhaimah,1.46,3d,area
+main,representation,SA(1.0),2475,Fujairah,1.793,3d,area
+main,representation,SA(1.0),2475,AlAin,1.375,3d,area
+main,representation,SA(2.0),475,AbuDhabi,1.251,3d,area
+main,representation,SA(2.0),475,Dubai,1.232,3d,area
+main,representation,SA(2.0),475,Sharjah,1.224,3d,area
+main,representation,SA(2.0),475,Ajman,1.232,3d,area
+main,representation,SA(2.0),475,UmmAlQuwain,1.231,3d,area
+main,representation,SA(2.0),475,RasAlKhaimah,1.283,3d,area
+main,representation,SA(2.0),475,Fujairah,1.491,3d,area
+main,representation,SA(2.0),475,AlAin,1.572,3d,area
+main,representation,SA(2.0),2475,AbuDhabi,1.374,3d,area
+main,representation,SA(2.0),2475,Dubai,1.421,3d,area
+main,representation,SA(2.0),2475,Sharjah,1.427,3d,area
+main,representation,SA(2.0),2475,Ajman,1.435,3d,area
+main,representation,SA(2.0),2475,UmmAlQuwain,1.423,3d,area
+main,representation,SA(2.0),2475,RasAlKhaimah,1.586,3d,area
+main,representation,SA(2.0),2475,Fujairah,2.013,3d,area
+main,representation,SA(2.0),2475,AlAin,1.64,3d,area
+main,representation,SA(3.0),475,AbuDhabi,1.333,3d,area
+main,representation,SA(3.0),475,Dubai,1.279,3d,area
+main,representation,SA(3.0),475,Sharjah,1.275,3d,area
+main,representation,SA(3.0),475,Ajman,1.277,3d,area
+main,representation,SA(3.0),475,UmmAlQuwain,1.258,3d,area
+main,representation,SA(3.0),475,RasAlKhaimah,1.317,3d,area
+main,representation,SA(3.0),475,Fujairah,1.55,3d,area
+main,representation,SA(3.0),475,AlAin,1.728,3d,area
+main,representation,SA(3.0),2475,AbuDhabi,1.476,3d,area
+main,representation,SA(3.0),2475,Dubai,1.48,3d,area
+main,representation,SA(3.0),2475,Sharjah,1.489,3d,area
+main,representation,SA(3.0),2475,Ajman,1.491,3d,area
+main,representation,SA(3.0),2475,UmmAlQuwain,1.467,3d,area
+main,representation,SA(3.0),2475,RasAlKhaimah,1.617,3d,area
+main,representation,SA(3.0),2475,Fujairah,2.043,3d,area
+main,representation,SA(3.0),2475,AlAin,1.687,3d,area
+main,representation,SA(4.0),475,AbuDhabi,1.38,3d,area
+main,representation,SA(4.0),475,Dubai,1.308,3d,area
+main,representation,SA(4.0),475,Sharjah,1.299,3d,area
+main,representation,SA(4.0),475,Ajman,1.305,3d,area
+main,representation,SA(4.0),475,UmmAlQuwain,1.292,3d,area
+main,representation,SA(4.0),475,RasAlKhaimah,1.344,3d,area
+main,representation,SA(4.0),475,Fujairah,1.587,3d,area
+main,representation,SA(4.0),475,AlAin,1.801,3d,area
+main,representation,SA(4.0),2475,AbuDhabi,1.537,3d,area
+main,representation,SA(4.0),2475,Dubai,1.525,3d,area
+main,representation,SA(4.0),2475,Sharjah,1.531,3d,area
+main,representation,SA(4.0),2475,Ajman,1.537,3d,area
+main,representation,SA(4.0),2475,UmmAlQuwain,1.52,3d,area
+main,representation,SA(4.0),2475,RasAlKhaimah,1.649,3d,area
+main,representation,SA(4.0),2475,Fujairah,2.079,3d,area
+main,representation,SA(4.0),2475,AlAin,1.737,3d,area
+main,branch,SA(1.0),475,AbuDhabi,1.318,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,Dubai,1.401,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,Sharjah,1.429,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,Ajman,1.443,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,UmmAlQuwain,1.448,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,RasAlKhaimah,1.702,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,Fujairah,2.204,mk_seg_c015,mk_area
+main,branch,SA(1.0),475,AlAin,1.834,mk_seg_c015,mk_area
+main,branch,SA(1.0),2475,AbuDhabi,1.416,mk_full_c030,mk_area
+main,branch,SA(1.0),2475,Dubai,1.626,mk_full_c030,mk_area
+main,branch,SA(1.0),2475,Sharjah,1.659,mk_full_c030,mk_area
+main,branch,SA(1.0),2475,Ajman,1.677,mk_full_c030,mk_area
+main,branch,SA(1.0),2475,UmmAlQuwain,1.662,mk_seg_c015,mk_area
+main,branch,SA(1.0),2475,RasAlKhaimah,2.099,mk_seg_c015,mk_area
+main,branch,SA(1.0),2475,Fujairah,2.748,mk_full_c030,mk_area
+main,branch,SA(1.0),2475,AlAin,1.818,mk_full_c030,mk_area
+main,branch,SA(2.0),475,AbuDhabi,1.726,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,Dubai,1.702,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,Sharjah,1.705,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,Ajman,1.729,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,UmmAlQuwain,1.718,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,RasAlKhaimah,1.973,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,Fujairah,2.667,mk_seg_c015,mk_area
+main,branch,SA(2.0),475,AlAin,2.587,mk_seg_c015,mk_area
+main,branch,SA(2.0),2475,AbuDhabi,1.843,mk_full_c030,mk_area
+main,branch,SA(2.0),2475,Dubai,1.955,mk_full_c030,mk_area
+main,branch,SA(2.0),2475,Sharjah,1.969,mk_full_c030,mk_area
+main,branch,SA(2.0),2475,Ajman,1.978,mk_full_c030,mk_area
+main,branch,SA(2.0),2475,UmmAlQuwain,1.963,mk_seg_c015,mk_area
+main,branch,SA(2.0),2475,RasAlKhaimah,2.36,mk_seg_c015,mk_area
+main,branch,SA(2.0),2475,Fujairah,3.139,mk_full_c030,mk_area
+main,branch,SA(2.0),2475,AlAin,2.292,mk_full_c030,mk_area
+main,branch,SA(3.0),475,AbuDhabi,1.97,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,Dubai,1.838,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,Sharjah,1.84,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,Ajman,1.852,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,UmmAlQuwain,1.817,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,RasAlKhaimah,2.057,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,Fujairah,2.81,mk_seg_c015,mk_area
+main,branch,SA(3.0),475,AlAin,2.961,mk_seg_c015,mk_area
+main,branch,SA(3.0),2475,AbuDhabi,2.027,mk_full_c030,mk_area
+main,branch,SA(3.0),2475,Dubai,2.049,mk_full_c030,mk_area
+main,branch,SA(3.0),2475,Sharjah,2.066,mk_full_c030,mk_area
+main,branch,SA(3.0),2475,Ajman,2.065,mk_full_c030,mk_area
+main,branch,SA(3.0),2475,UmmAlQuwain,2.027,mk_seg_c015,mk_area
+main,branch,SA(3.0),2475,RasAlKhaimah,2.373,mk_seg_c015,mk_area
+main,branch,SA(3.0),2475,Fujairah,3.133,mk_full_c030,mk_area
+main,branch,SA(3.0),2475,AlAin,2.353,mk_full_c030,mk_area
+main,branch,SA(4.0),475,AbuDhabi,2.116,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,Dubai,1.934,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,Sharjah,1.934,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,Ajman,1.94,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,UmmAlQuwain,1.905,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,RasAlKhaimah,2.146,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,Fujairah,2.922,mk_seg_c015,mk_area
+main,branch,SA(4.0),475,AlAin,3.125,mk_seg_c015,mk_area
+main,branch,SA(4.0),2475,AbuDhabi,2.143,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,Dubai,2.128,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,Sharjah,2.139,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,Ajman,2.148,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,UmmAlQuwain,2.112,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,RasAlKhaimah,2.421,mk_seg_c015,mk_area
+main,branch,SA(4.0),2475,Fujairah,3.216,mk_full_c030,mk_area
+main,branch,SA(4.0),2475,AlAin,2.441,mk_full_c030,mk_area
+long period,representation,SA(3.0),475,AbuDhabi,1.54,3d,area
+long period,representation,SA(3.0),475,Dubai,1.458,3d,area
+long period,representation,SA(3.0),475,Sharjah,1.442,3d,area
+long period,representation,SA(3.0),475,Ajman,1.451,3d,area
+long period,representation,SA(3.0),475,UmmAlQuwain,1.43,3d,area
+long period,representation,SA(3.0),475,RasAlKhaimah,1.501,3d,area
+long period,representation,SA(3.0),475,Fujairah,1.891,3d,area
+long period,representation,SA(3.0),475,AlAin,2.148,3d,area
+long period,representation,SA(3.0),2475,AbuDhabi,2.13,3d,area
+long period,representation,SA(3.0),2475,Dubai,2.054,3d,area
+long period,representation,SA(3.0),2475,Sharjah,2.007,3d,area
+long period,representation,SA(3.0),2475,Ajman,1.992,3d,area
+long period,representation,SA(3.0),2475,UmmAlQuwain,1.916,3d,area
+long period,representation,SA(3.0),2475,RasAlKhaimah,2.099,3d,area
+long period,representation,SA(3.0),2475,Fujairah,2.742,3d,area
+long period,representation,SA(3.0),2475,AlAin,2.21,3d,area
+long period,representation,SA(4.0),475,AbuDhabi,1.595,3d,area
+long period,representation,SA(4.0),475,Dubai,1.482,3d,area
+long period,representation,SA(4.0),475,Sharjah,1.471,3d,area
+long period,representation,SA(4.0),475,Ajman,1.47,3d,area
+long period,representation,SA(4.0),475,UmmAlQuwain,1.444,3d,area
+long period,representation,SA(4.0),475,RasAlKhaimah,1.52,3d,area
+long period,representation,SA(4.0),475,Fujairah,1.897,3d,area
+long period,representation,SA(4.0),475,AlAin,2.216,3d,area
+long period,representation,SA(4.0),2475,AbuDhabi,2.129,3d,area
+long period,representation,SA(4.0),2475,Dubai,2.034,3d,area
+long period,representation,SA(4.0),2475,Sharjah,2.001,3d,area
+long period,representation,SA(4.0),2475,Ajman,1.981,3d,area
+long period,representation,SA(4.0),2475,UmmAlQuwain,1.914,3d,area
+long period,representation,SA(4.0),2475,RasAlKhaimah,2.084,3d,area
+long period,representation,SA(4.0),2475,Fujairah,2.714,3d,area
+long period,representation,SA(4.0),2475,AlAin,2.267,3d,area
+long period,representation,SA(5.0),475,AbuDhabi,1.553,3d,area
+long period,representation,SA(5.0),475,Dubai,1.437,3d,area
+long period,representation,SA(5.0),475,Sharjah,1.43,3d,area
+long period,representation,SA(5.0),475,Ajman,1.434,3d,area
+long period,representation,SA(5.0),475,UmmAlQuwain,1.409,3d,area
+long period,representation,SA(5.0),475,RasAlKhaimah,1.469,3d,area
+long period,representation,SA(5.0),475,Fujairah,1.815,3d,area
+long period,representation,SA(5.0),475,AlAin,2.153,3d,area
+long period,representation,SA(5.0),2475,AbuDhabi,1.949,3d,area
+long period,representation,SA(5.0),2475,Dubai,1.86,3d,area
+long period,representation,SA(5.0),2475,Sharjah,1.842,3d,area
+long period,representation,SA(5.0),2475,Ajman,1.832,3d,area
+long period,representation,SA(5.0),2475,UmmAlQuwain,1.775,3d,area
+long period,representation,SA(5.0),2475,RasAlKhaimah,1.931,3d,area
+long period,representation,SA(5.0),2475,Fujairah,2.504,3d,area
+long period,representation,SA(5.0),2475,AlAin,2.133,3d,area
+long period,branch,SA(3.0),475,AbuDhabi,2.901,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,Dubai,2.603,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,Sharjah,2.565,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,Ajman,2.573,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,UmmAlQuwain,2.485,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,RasAlKhaimah,2.824,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,Fujairah,4.07,mk_seg_c015,mk_area
+long period,branch,SA(3.0),475,AlAin,4.289,mk_seg_c015,mk_area
+long period,branch,SA(3.0),2475,AbuDhabi,3.35,mk_full_c030,mk_area
+long period,branch,SA(3.0),2475,Dubai,3.177,mk_full_c030,mk_area
+long period,branch,SA(3.0),2475,Sharjah,3.095,mk_full_c030,mk_area
+long period,branch,SA(3.0),2475,Ajman,3.057,mk_full_c030,mk_area
+long period,branch,SA(3.0),2475,UmmAlQuwain,2.921,mk_seg_c015,mk_area
+long period,branch,SA(3.0),2475,RasAlKhaimah,3.327,mk_seg_c015,mk_area
+long period,branch,SA(3.0),2475,Fujairah,4.409,mk_full_c030,mk_area
+long period,branch,SA(3.0),2475,AlAin,3.298,mk_full_c030,mk_area
+long period,branch,SA(4.0),475,AbuDhabi,3.019,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,Dubai,2.632,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,Sharjah,2.601,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,Ajman,2.606,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,UmmAlQuwain,2.516,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,RasAlKhaimah,2.863,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,Fujairah,4.083,mk_seg_c015,mk_area
+long period,branch,SA(4.0),475,AlAin,4.426,mk_seg_c015,mk_area
+long period,branch,SA(4.0),2475,AbuDhabi,3.297,mk_full_c030,mk_area
+long period,branch,SA(4.0),2475,Dubai,3.128,mk_full_c030,mk_area
+long period,branch,SA(4.0),2475,Sharjah,3.047,mk_full_c030,mk_area
+long period,branch,SA(4.0),2475,Ajman,3.008,mk_full_c030,mk_area
+long period,branch,SA(4.0),2475,UmmAlQuwain,2.9,mk_seg_c015,mk_area
+long period,branch,SA(4.0),2475,RasAlKhaimah,3.282,mk_seg_c015,mk_area
+long period,branch,SA(4.0),2475,Fujairah,4.396,mk_full_c030,mk_area
+long period,branch,SA(4.0),2475,AlAin,3.375,mk_full_c030,mk_area
+long period,branch,SA(5.0),475,AbuDhabi,2.783,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,Dubai,2.413,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,Sharjah,2.41,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,Ajman,2.41,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,UmmAlQuwain,2.325,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,RasAlKhaimah,2.618,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,Fujairah,3.703,mk_seg_c015,mk_area
+long period,branch,SA(5.0),475,AlAin,4.163,mk_seg_c015,mk_area
+long period,branch,SA(5.0),2475,AbuDhabi,2.956,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,Dubai,2.769,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,Sharjah,2.743,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,Ajman,2.725,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,UmmAlQuwain,2.621,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,RasAlKhaimah,2.976,mk_seg_c015,mk_area
+long period,branch,SA(5.0),2475,Fujairah,4.017,mk_full_c030,mk_area
+long period,branch,SA(5.0),2475,AlAin,3.16,mk_full_c030,mk_area

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5"
+      xmlns:gml="http://www.opengis.net/gml">
+<sourceModel name="Makran line fault c005">
+<!-- M2 line fault as Barakat et al. (2024): 13 mm/yr, Mmax 8.55 -->
+<sourceGroup name="Subduction Interface" tectonicRegion="Subduction Interface">
+    <simpleFaultSource id="MKRN_LINE" name="Makran line fault (Barakat)">
+        <simpleFaultGeometry>
+            <gml:LineString><gml:posList>66.45000 24.90000 65.45000 24.40000 62.95000 24.40000 60.90884 24.42356 58.51390 24.43599 57.31258 24.58269</gml:posList></gml:LineString>
+            <dip>10.0</dip>
+            <upperSeismoDepth>15.0</upperSeismoDepth>
+            <lowerSeismoDepth>45.0</lowerSeismoDepth>
+        </simpleFaultGeometry>
+        <magScaleRel>StrasserInterface</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <YoungsCoppersmithMFD minMag="6.50" bValue="0.85" characteristicMag="8.30" totalMomentRate="3.1317e+18" binWidth="0.1"/>
+        <rake>90.0</rake>
+    </simpleFaultSource>
+</sourceGroup>
+</sourceModel>
+</nrml>

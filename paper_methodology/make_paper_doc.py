@@ -3,15 +3,20 @@ Builds Methodology_UAE_PSHA_2026.html (open in Word / converted to .docx).
 Tables are generated from the model files so that every number matches the
 model. Run with the OpenQuake python:  python make_paper_doc.py <work_dir>
 """
+import json
 import math
+import re
 import os
 import sys
 
+import numpy as np
 import pandas as pd
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 WORK = sys.argv[1]
 S = os.path.join(WORK, 'scripts')
+WJ = json.load(open(os.path.join(S, 'weights.json')))
+W, CPL = WJ['weights'], WJ['coupling']
 
 # Sawires et al. (2019) Table 2: nu(M>=4), b, Mmax, h50, h90
 SAWIRES = {
@@ -19,8 +24,8 @@ SAWIRES = {
     'Sh-02': ('Zagros Foredeep and Mountain Front', 8.83, 0.86, 6.85, 17.7, 32.2),
     'Sh-03': ('Zagros Simple Fold Belt', 8.24, 0.73, 6.85, 20.0, 30.0),
     'Sh-04': ('High Zagros Thrust Belt', 6.94, 1.00, 6.65, 18.0, 30.0),
-    'Sh-05': ('Zagros–Makran Transition', 3.42, 0.82, 7.40, 14.0, 25.0),
-    'Sh-06': ('Nayband–Gowk fault zone', 1.17, 0.82, 6.35, 19.1, 29.2),
+    'Sh-05': ('Nayband–Gowk fault zone', 3.42, 0.82, 7.40, 14.0, 25.0),
+    'Sh-06': ('Zagros–Makran Transition', 1.17, 0.82, 6.35, 19.1, 29.2),
     'Sh-07': ('Western Makran', 1.93, 0.83, 6.20, 17.4, 35.0),
     'Sh-08': ('Eastern Makran', 3.14, 0.76, 8.10, 24.0, 35.0),
     'Sh-09': ('Dibba fault and Oman Mountains', 0.81, 0.84, 6.20, 15.1, 25.0),
@@ -68,9 +73,6 @@ def fig(f, num, cap):
             '<p class="cap"><b>Fig. %s.</b> %s</p>\n' % (f, num, cap))
 
 
-def box(text):
-    return '<div class="box"><b>In simple terms:</b> %s</div>\n' % text
-
 
 def a_value(nu, b, mmax):
     return math.log10(nu / (1 - 10 ** (-b * (mmax - 4)))) + 4 * b
@@ -78,35 +80,62 @@ def a_value(nu, b, mmax):
 
 # ------------------------------------------------------------------ tables
 t_prev = pd.DataFrame([
-    ['Aldama-Bustos et al. (2009)', 'Area zones', 'Interface source; full or segmented rupture; characteristic MFD', 'Expert judgement'],
-    ['Sawires et al. (2020)', 'Two area-zone models + smoothed seismicity', 'Area zone Sh-08', 'Subjective 0.4 / 0.4 / 0.2'],
-    ['Barakat et al. (2024)', 'Area zones + line faults', 'Line fault, 13 mm/yr, Mmax 8.55', 'Subjective 0.6 / 0.4'],
+    ['Aldama-Bustos et al. (2009)', 'Area zones with some fault sources', 'Interface source with a characteristic magnitude distribution', 'Expert judgement'],
+    ['Sawires et al. (2020)', 'Sawires zones, Gaussian smoothed seismicity, El-Hussain et al. (2018) zones', 'Area zones Sh-07, Sh-08 (and IN-02)', 'Subjective 0.4 / 0.4 / 0.2'],
+    ['Barakat et al. (2024)', 'Area-zone model; line-fault model', 'Area zones Zs-07, Zs-08, Zi-02 (area model); interface line fault, 13 mm/yr, M<sub>max</sub> 8.55 (line-fault model)', 'Two subjective scenarios: 0.8 / 0.2 and 0.6 / 0.4'],
     ['<b>This study</b>', '<b>All of the above as alternatives</b>', '<b>3-D interface, line fault and area zone as alternatives</b>', '<b>Tested against the catalogue</b>']],
     columns=['Study', 'Crustal sources', 'Makran subduction zone', 'Weighting'])
 
 cat = pd.read_csv(os.path.join(S, 'data', 'catalogue_declustered.csv'))
 sh = pd.read_csv(os.path.join(S, 'data', 'catalogue_shallow.csv'))
+inst = cat[cat.year >= 1900]
+src = cat.source.value_counts() if 'source' in cat.columns else {}
 t_cat = pd.DataFrame([
-    ['Source', 'USGS ComCat, including the ISC-GEM supplement'],
-    ['Region / period', '46–68°E, 18–34°N; 1900–2026'],
-    ['Magnitude homogenisation', 'm<sub>b</sub> → M<sub>w</sub>: Shahvar et al. (2013); M<sub>S</sub> → M<sub>w</sub>: Scordilis (2006)'],
+    ['Source', 'Unified catalogue of Sawires et al. (2019): ISC, ISC-GEM, EHB, IIEES, EMME-SHM14, USGS and published compilations; no other data added'],
+    ['Region / period', '47–66°E, 21–31°N; 658 to 12 May 2019 (decimal year 2019.36 in all rate calculations); instrumental part from 1900'],
+    ['Magnitude homogenisation', 'M<sub>w</sub> as given by Sawires et al. (2019) (M<sub>S</sub>, m<sub>b</sub>, M<sub>L</sub>, M<sub>N</sub> converted with the relations of Shahvar et al. 2013)'],
     ['Declustering', 'Gardner and Knopoff (1974) windows'],
-    ['Mainshocks, M<sub>w</sub> ≥ 4.0', '%d (shallow h ≤ 35 km: %d; 35–70 km: %d; > 70 km: %d)' % (
+    ['Mainshocks, M<sub>w</sub> ≥ 4.0', '%d; shallow h ≤ 35 km: %d; 35–70 km: %d; > 70 km: %d' % (
         len(cat), len(sh), ((cat.depth > 35) & (cat.depth <= 70)).sum(), (cat.depth > 70).sum())],
-    ['Largest events', '%d events with M<sub>w</sub> ≥ 7.0, incl. the 1945 Makran M<sub>w</sub> 8.1' % (cat.mw >= 7).sum()],
-    ['Completeness (M<sub>w</sub>: year)', '4.5: 1995; 5.0: 1975; 5.5: 1960; 6.0: 1920; 6.5: 1900']],
+    ['Larger events', 'M<sub>w</sub> ≥ 5: %d; M<sub>w</sub> ≥ 6: %d; M<sub>w</sub> ≥ 7: %d, incl. the 1945 Makran M<sub>w</sub> 8.1' % (
+        (cat.mw >= 5).sum(), (cat.mw >= 6).sum(), (cat.mw >= 7).sum())],
+    ['Completeness (M<sub>w</sub>: year)', '4.5: 2007; 5.0: 1960; 5.5: 1920; 6.0: 1920; 6.5: 1920']],
     columns=['Item', 'Value'])
+
+COMPLETENESS = [(4.5, 2007), (5.0, 1960), (5.5, 1920), (6.0, 1920), (6.5, 1920)]
+T_END = 2019.36
+_ms = np.arange(5.0, 6.81, 0.1)
+_rate = [((sh.mw >= m) & (sh.year >= max(y for mm, y in COMPLETENESS if mm <= m + 1e-9))).sum()
+         / (T_END - max(y for mm, y in COMPLETENESS if mm <= m + 1e-9)) for m in _ms]
+B_REGION = -np.polyfit(_ms, np.log10(_rate), 1)[0]
+tests = pd.read_csv(os.path.join(S, 'model_test_results.csv'))
+N_TEST, N_TEST_M6 = int(tests.N_obs[0]), int(tests.N_obs_M6[0])
+CPL_TRAIN = float(tests.coupling_train[0])
+# M_w >= 6.5 outside the Makran, as counted by step 2 (step2_v2_log.txt): the same
+# 8 events in 1920-2010 (training) and in 1920-2019 (final model)
+N65 = 8
+zr = pd.read_csv(os.path.join(S, 'zone_rates_refit.csv')).set_index('zone')
 
 rows = []
 for z, (name, nu, b, mmax, h50, h90) in SAWIRES.items():
-    a = a_value(nu, b, mmax)
     m_used = '6.5*' if z == 'Sh-08' else '%.2f' % mmax
-    rows.append([z, name, '%.2f' % nu, '%.2f' % b, '%.2f' % mmax, m_used,
-                 '%.1f' % h50, '%.1f' % h90, '%.3f' % a])
+    if z in zr.index:
+        r = zr.loc[z]
+        nu_tr, nu_fin, n_fin = '%.2f' % r.nu4_train, '%.2f' % r.nu4_final, '%d' % r.n_final
+        a_fin = '%.3f' % a_value(nu, b, mmax)
+    else:                       # intermediate-depth zones: published rates
+        nu_tr, nu_fin, n_fin, a_fin = '–', '–', '–', '%.3f' % a_value(nu, b, mmax)
+    rows.append([z, name, '%.2f' % b, '%.2f' % mmax, m_used, '%.1f' % h50, '%.1f' % h90,
+                 '%.2f' % nu, nu_tr, nu_fin, n_fin, a_fin])
 t_saw = pd.DataFrame(rows, columns=[
-    'Zone', 'Seismotectonic unit', 'ν (M<sub>w</sub> ≥ 4)/yr', 'b',
-    'M<sub>max</sub> (Sawires)', 'M<sub>max</sub> (crustal models)',
-    'h<sub>50</sub> (km)', 'h<sub>90</sub> (km)', 'a (Eq. 1)'])
+    'Zone', 'Seismotectonic unit', 'b', 'M<sub>max</sub> (Sawires)', 'M<sub>max</sub> (crustal models)',
+    'h<sub>50</sub> (km)', 'h<sub>90</sub> (km)', 'ν published (used)', 'ν to 2010 (test)', 'ν to 2019 (check)', 'N', 'a (Eq. 1)'])
+# largest deviation of the re-estimated rate from the published one, Sh-02..Sh-05 (%)
+ZDIFF = max(abs(zr.loc[z, 'nu4_final'] / SAWIRES[z][1] - 1) * 100 for z in ('Sh-02', 'Sh-03', 'Sh-04', 'Sh-05'))
+# worked example of Eq. (1), zone Sh-02
+_z = zr.loc['Sh-02']
+EX = dict(nu=SAWIRES['Sh-02'][1], b=_z.b, mmax=_z.mmax, den=1 - 10 ** (-_z.b * (_z.mmax - 4)),
+          a=a_value(SAWIRES['Sh-02'][1], _z.b, _z.mmax))
 
 rows = [[n, '%.2f / %.2f / %.2f' % (m1, m2, m3), '%.1f' % s, mech,
          USE.get(n, 'Structure represented by GEM/EMME faults')]
@@ -117,17 +146,17 @@ t_bar = pd.DataFrame(rows, columns=['Fault', 'M<sub>max</sub> min / mean / max',
 bf = pd.read_csv(os.path.join(S, 'uae_faults_barakat.csv'))
 t_uaef = pd.DataFrame([[r.fault.replace('OmanRangeFrontal', 'Oman Range Frontal'),
                         r.length_km, r.slip_mm_yr, r.Mmax, '0–20', 'Vertical, strike-slip',
-                        'Youngs–Coppersmith, full slip rate', r.RP_M65_yr]
+                        'Youngs–Coppersmith, coupling %.2f' % CPL, r.RP_M65_yr]
                        for r in bf.itertuples()],
                       columns=['Fault', 'Trace length (km)', 'Slip rate (mm/yr)',
                                'M<sub>max</sub>', 'Depth (km)', 'Geometry', 'Recurrence',
                                'Return period of M<sub>w</sub> ≥ 6.5 (yr)'])
 
 t_models = pd.DataFrame([
-    ['A', 'Area zones', 'Sawires zones Sh-01–Sh-10 (Table 3), Sh-08 capped at M<sub>w</sub> 6.5', '–', '0.199'],
-    ['B', 'Faults + smoothed background', 'Gaussian kernel (c = 75 km), M<sub>max</sub> 6.5', '42 faults carry M<sub>w</sub> ≥ 6.5', '0.266'],
-    ['C', 'Adaptive smoothed seismicity', 'Power-law kernel, bandwidth = distance to 3rd neighbour; M<sub>max</sub>, b, depth of host zone', '–', '0.318'],
-    ['D', 'Area zones + faults', 'Sawires zones capped at M<sub>w</sub> 6.5', '42 faults carry M<sub>w</sub> ≥ 6.5', '0.217']],
+    ['A', 'Area zones', 'Sawires zones Sh-01–Sh-10 (Table 3), Sh-08 capped at M<sub>w</sub> 6.5', 'Dibba and Oman Range Frontal', '%.3f' % W['A']],
+    ['B', 'Faults + smoothed background', 'Gaussian kernel (c = 75 km), M<sub>max</sub> 6.5', '40 GEM/EMME faults carry M<sub>w</sub> ≥ 6.5; Dibba and Oman Range Frontal', '%.3f' % W['B']],
+    ['C', 'Adaptive smoothed seismicity', 'Power-law kernel, bandwidth = distance to 3rd neighbour; M<sub>max</sub>, b, depth of host zone', 'Dibba and Oman Range Frontal', '%.3f' % W['C']],
+    ['D', 'Area zones + faults', 'Sawires zones capped at M<sub>w</sub> 6.5', '40 GEM/EMME faults carry M<sub>w</sub> ≥ 6.5; Dibba and Oman Range Frontal', '%.3f' % W['D']]],
     columns=['Model', 'Type', 'Distributed seismicity', 'Faults', 'Weight'])
 
 alt = pd.read_csv(os.path.join(S, 'makran_alternatives.csv')).rename(
@@ -149,55 +178,124 @@ t_mak = pd.DataFrame(rows, columns=['Representation', 'Segment', 'Coupling', 'M<
                                     'Return period M<sub>w</sub> ≥ 6.5 (yr)',
                                     'Return period M<sub>w</sub> ≥ 8.0 (yr)', 'Weight'])
 
-tests = pd.read_csv(os.path.join(S, 'model_test_results.csv'))
-t_test = pd.DataFrame([[r.model, '%d / %.1f' % (r.T1_N_obs, r.T1_N_fc), '%.1f' % r.T1_L,
-                        '%d / %.1f' % (r.T2_N_obs, r.T2_N_fc), '%.1f' % r.T2_L,
-                        '%.3f' % r.IG_per_eq_vs_A, '<b>%.3f</b>' % r.weight]
+CONS = pd.read_csv(os.path.join(WORK, 'results', 'test_consistency.csv')).set_index('model')
+qf = lambda v: '&lt; 0.001' if v < 0.001 else '%.3f' % v if v < 0.01 else '%.2f' % v
+from make_appendix_b import appendix_b
+APPB, BN = appendix_b(WORK, table)
+t_test = pd.DataFrame([[r.model, '%d / %.1f (%s)' % (r.N_obs, r.N_fc, qf(CONS.loc[r.model, 'N_delta1'])),
+                        '%d / %.1f (%s)' % (r.N_obs_M6, r.N_fc_M6, qf(min(CONS.loc[r.model, 'N6_delta1'], CONS.loc[r.model, 'N6_delta2']))),
+                        qf(CONS.loc[r.model, 'cL_gamma']), qf(CONS.loc[r.model, 'S_zeta']), qf(CONS.loc[r.model, 'M_kappa']),
+                        '%.1f' % r.L, '%.3f' % r.IG_per_eq_vs_A, '<b>%.3f</b>' % r.weight]
                        for r in tests.itertuples()],
-                      columns=['Model', 'T1 observed / forecast', 'T1 log-likelihood',
-                               'T2 observed / forecast', 'T2 log-likelihood',
+                      columns=['Model', 'Observed / forecast, M<sub>w</sub> ≥ 5.0 (N-test δ<sub>1</sub>)',
+                               'Observed / forecast, M<sub>w</sub> ≥ 6.0 (N-test, min δ)', 'Conditional L-test γ',
+                               'S-test ζ', 'M-test κ', 'Log-likelihood L',
                                'Information gain per event vs A', 'Weight'])
 
 t_gmpe = pd.DataFrame([
     ['Active shallow crust', 'Zafarani et al. (2018)', 'Iran-specific', '0.33'],
     ['', 'Abrahamson et al. (2014)', 'NGA-West2, global', '0.33'],
-    ['', 'Kotha et al. (2020), c<sub>3</sub> −1.28σ / 0 / +1.28σ', 'Backbone with three attenuation branches', '0.068 / 0.204 / 0.068'],
+    ['', 'Kotha et al. (2020), c<sub>3</sub> − 1.28τ<sub>c3</sub> / c<sub>3</sub> / c<sub>3</sub> + 1.28τ<sub>c3</sub>', 'Backbone with three attenuation branches', '0.068 / 0.204 / 0.068'],
     ['Subduction interface', 'Parker et al. (2020)', 'NGA-Sub', '0.34'],
     ['', 'Kuehn et al. (2020)', 'NGA-Sub', '0.33'],
     ['', 'Abrahamson and Gülerce (2020)', 'NGA-Sub', '0.33'],
     ['Subduction intraslab', 'Zhao et al. (2006); Parker et al. (2020); Kuehn et al. (2020); Abrahamson and Gülerce (2020)', 'Japan / NGA-Sub', '0.25 each']],
     columns=['Tectonic region', 'Model', 'Type', 'Weight'])
 
+# applicability of the ground-motion models (OpenQuake 3.26.2 source code; PEER
+# reports 2013/04, 2020/03, 2020/04, 2020/25; abstracts of the journal papers)
+t_gapp = pd.DataFrame([
+    ['Zafarani et al. (2018)', 'Iran; 1551 records, 200 shallow events', 'M<sub>w</sub> 4.0–7.3', 'R<sub>JB</sub> ≤ 200 km', 'PGA–4 s',
+     'EC8 site classes; 760 m/s is class B (360–800 m/s)', 'Strike-slip, reverse', 'None'],
+    ['Abrahamson et al. (2014)', 'NGA-West2, global; 15,750 records, 326 events (5 in the Middle East)', 'M 3.0–8.5', 'R<sub>rup</sub> 0–300 km', 'PGA–10 s',
+     'V<sub>S30</sub> continuous (≥ 180 m/s); 760 m/s in range', 'All, with hanging-wall term', 'California (used), Japan, China, Taiwan'],
+    ['Kotha et al. (2020)', 'Europe and Middle East (ESM data set)', 'M<sub>w</sub> 3.0–7.4', 'R<sub>JB</sub> ≤ 545 km', 'PGA–8 s',
+     'V<sub>S30</sub> 90–3000 m/s; 760 m/s in range', 'No style-of-faulting term', 'Attenuation (c<sub>3</sub>) regions in Europe only; generic c<sub>3</sub> used'],
+    ['Parker et al. (2020)', 'NGA-Sub, forearc sites; Pacific and Americas', 'Interface M 4.5–9.5; slab M 4.5–8.5', 'R<sub>rup</sub> 20/35–1000 km', 'PGA–10 s',
+     'Reference V<sub>S30</sub> = 760 m/s', 'Interface, intraslab', 'Pacific and Americas regions; global model used'],
+    ['Kuehn et al. (2020)', 'NGA-Sub; 16,045 records, 238 events', 'M ≥ 5.0; interface ≤ 9.5, slab ≤ 8.5', 'R<sub>rup</sub> 10–1000 km', 'PGA–10 s',
+     'V<sub>S30</sub> 150–1500 m/s; 760 m/s in range', 'Interface, intraslab', 'Pacific and Americas regions; global model used'],
+    ['Abrahamson and Gülerce (2020)', 'NGA-Sub; 113 interface and 89 intraslab events', 'Interface M 6–9.5; slab M 5–8', 'R<sub>rup</sub> ≤ 500 km (forearc)', 'PGA–10 s',
+     'V<sub>S30</sub> continuous, reference 1000 m/s; 760 m/s in data range', 'Interface, intraslab', 'Pacific and Americas regions; global model used'],
+    ['Zhao et al. (2006)', 'Japan, with records from Iran and the western USA; 4518 + 208 records', 'M<sub>w</sub> 5.0–8.3', 'R<sub>rup</sub> ≤ 300 km; depth ≤ 120 km', 'PGA–5 s',
+     'Site classes; 760 m/s is class I (rock)', 'Crustal, interface, intraslab (slab used)', 'None']],
+    columns=['Model', 'Data', 'Magnitude', 'Distance', 'Periods', 'Site condition at V<sub>S30</sub> = 760 m/s',
+             'Mechanism', 'Regional terms'])
+
 t_calc = pd.DataFrame([
     ['Software', 'OpenQuake engine 3.26.2, classical PSHA, full enumeration'],
     ['End branches', '4 crustal models × 9 Makran branches × 60 GMPE combinations = 2,160'],
-    ['Intensity measures', 'PGA; SA at 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0 s'],
+    ['Intensity measures', 'PGA; SA at 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0 s; long-period run SA 3.0–8.0 s (Section 4.4)'],
     ['Return periods', '72, 224, 475, 975, 2475 yr (50, 20, 10, 5, 2 % in 50 yr)'],
     ['Integration distance', '300 km (crustal, intraslab); 500 km (interface)'],
     ['GMPE truncation', '3σ'],
-    ['Discretisation', 'Rupture mesh 5 km; complex fault 10 km; area sources 10 km; MFD bin 0.1'],
-    ['Sites', '2,810-site UAE grid with V<sub>S30</sub> of the GEM 2026 site model; 8 cities on rock (V<sub>S30</sub> 760 m/s)'],
-    ['Outputs', 'Mean and 16/50/84 % hazard curves, maps, uniform hazard spectra; all branch curves at the 8 cities']],
+    ['Discretisation', 'Rupture mesh 5 km; complex fault 10 km; area sources 10 km; MFD bin 0.1; point sources collapsed on a 25 km grid (ps_grid_spacing)'],
+    ['Sites', '2,810-site UAE grid and 8 cities, all on reference rock (V<sub>S30</sub> = 760 m/s, ASCE 7-16 Site Class B)'],
+    ['Outputs', 'Mean and 16/50/84 % hazard curves, maps, uniform hazard spectra; all branch curves at the 8 cities; source contributions and magnitude–distance–ε deaggregation (mean over all branches) at the 8 cities']],
     columns=['Parameter', 'Value'])
 
 t_scen = pd.DataFrame([
-    ['S1 This study', 'Test-based (Table 8)', 'Likelihood-based (Table 7)', 'Data-driven reference'],
-    ['S2 Sawires-type', 'A 0.5, C 0.5', 'Area zone 1.0', 'Zones + smoothed seismicity'],
-    ['S3 Barakat-type', 'A 0.6, D 0.4', 'Line fault 1.0', 'Area + line faults'],
+    ['S1 This study', 'Test-based (Table 8)', 'Likelihood-based (Table 7)', 'Data-weighted reference'],
+    ['S2 Sawires-type', 'A 0.6, C 0.4', 'Area zone 1.0', 'Two zone models (0.4 + 0.2) + smoothed seismicity (0.4)'],
+    ['S3 Barakat-type', 'A 0.8, D 0.2', 'Area zone 0.8, line fault 0.2', 'Area-zone and line-fault models, first scenario (approximation: model D also contains zones)'],
     ['S4 Aldama-Bustos-type', 'A 1.0', '3-D interface 1.0', 'Zones + interface'],
     ['S5 Equal weights', '0.25 each', '1/3 each', 'No preference'],
     ['S6 Fault-dominant', 'A 0.1, B 0.4, C 0.1, D 0.4', '3-D 0.5, line 0.3, area 0.2', 'Upper-bound fault influence']],
     columns=['Scenario', 'Crustal models', 'Makran', 'Represents'])
+T_SCEN_NOTE = ('Only the weights of the crustal models and of the three Makran representations are changed; within each '
+               'Makran representation the segmentation and coupling weights, and all ground-motion weights, are those of '
+               'the reference model (S1).')
 
-fu = pd.read_csv(os.path.join(S, 'faults_used.csv'))
-fu['RP'] = [round(1 / (10 ** (a - b * 6.5) - 10 ** (a - b * m))) for a, b, m in zip(fu.aValue, fu.b, fu.mmax)]
+fu = pd.read_csv(os.path.join(S, 'faults_used.csv'))     # aValue with the final coupling
+fu['width'] = (fu.lsd - fu.usd) / np.sin(np.radians(fu.dip))
+# return period of Mw >= 6.5 as modelled by OpenQuake (TruncatedGR with 0.1 bins)
+from openquake.hazardlib.mfd import TruncatedGRMFD
+fu['RP'] = [round(1 / sum(r for _, r in TruncatedGRMFD(6.5, m, 0.1, a, b).get_annual_occurrence_rates()))
+            for a, b, m in zip(fu.aValue, fu.b, fu.mmax)]
 mech = {90.: 'Reverse', 180.: 'Dextral', 0.: 'Sinistral', 135.: 'Dextral-reverse',
         45.: 'Sinistral-reverse', -135.: 'Dextral-normal', -45.: 'Sinistral-normal'}
 t_app = pd.DataFrame([[r.id.replace('F_', ''), mech.get(r.rake, ''), '%.0f' % r.dip,
-                       '%.0f' % r.length, '%.1f' % r.slip, '%.2f' % r.mmax, '%.2f' % r.b, r.RP]
+                       '%.0f–%.0f' % (r.usd, r.lsd), '%.0f' % r.length, '%.1f' % r.width,
+                       '%.0f' % r.area, '%.1f' % r.slip, '%.2f' % r.mmax, '%.2f' % r.b, '%.3f' % r.aValue, r.RP]
                       for r in fu.itertuples()],
-                     columns=['EMME ID', 'Mechanism', 'Dip (°)', 'Length (km)', 'Slip rate (mm/yr)',
-                              'M<sub>max</sub>', 'b', 'RP M<sub>w</sub> ≥ 6.5 (yr)'])
+                     columns=['EMME ID', 'Mechanism', 'Dip (°)', 'Depth (km)', 'Length (km)',
+                              'Width (km)', 'Area (km²)', 'Slip rate (mm/yr)', 'M<sub>max</sub>', 'b',
+                              'a', 'RP M<sub>w</sub> ≥ 6.5 (yr)'])
+
+RES = os.path.join(WORK, 'results')
+_runs = pd.read_csv(os.path.join(RES, 'oq_runs_check.csv'))
+_cmp = pd.read_csv(os.path.join(RES, 'oq_city_vs_grid_curves.csv'))
+assert (_runs.n_groups == 14).all() and (_runs.n_rlzs == 2160).all()
+assert _runs.same_smlt.all() and _runs.same_gmlt.all() and (_runs.path == 'classical_disagg').all()
+_d = _cmp.groupby('site').dist_km.first()
+VER = (_d.min(), _d.max(), _cmp.diff_pct.abs().max(), _cmp.diff_pct.abs().mean())
+t_ver = pd.DataFrame([
+    ['Runs checked', 'city run (8 sites) and 10 grid blocks (281 sites each)'],
+    ['Calculation path', 'classical_disagg in all %d runs (max_sites_disagg ≥ number of sites)' % len(_runs)],
+    ['Source groups', '14 in every run (crustal model, intraslab zones, Makran interface branches)'],
+    ['Realisations', '2,160 in every run'],
+    ['Logic trees', 'source-model and ground-motion branches and weights identical in all runs'],
+    ['Site condition', 'V<sub>S30</sub> = %.0f m/s at every site' % _runs.vs30.str.strip('()').str.split(',').str[0].astype(float).min()],
+    ['City run vs nearest grid site', 'full mean hazard curves of PGA, SA(0.2 s), SA(1.0 s); ground motion at annual rates 10<sup>−2</sup>–10<sup>−4</sup> within %.1f %% (mean absolute difference %.1f %%); distance %.1f–%.1f km' % (VER[2], VER[3], VER[0], VER[1])]],
+    columns=['Check', 'Result'])
+_rt = pd.read_csv(os.path.join(RES, 'rtgm_verification.csv'))
+_rt = _rt[_rt.city == 'Dubai'].set_index('imt')
+_ex = {imt: pd.read_csv(os.path.join(RES, 'rtgm_worked_example_Dubai_%s.csv' % imt)) for imt in ('SA(0.2)', 'SA(1.0)')}
+def _rtrow(label, f):
+    return [label] + [f(imt) for imt in ('SA(0.2)', 'SA(1.0)')]
+_theta = lambda imt: _rt.loc[imt, 'RTGM_independent'] * math.exp(1.2816 * 0.6)
+_lamc = lambda imt: -math.log(1 - 0.01) / 50
+t_rtgm = pd.DataFrame([
+    _rtrow('UHGM, 2 % in 50 yr (g)', lambda i: '%.4f' % _rt.loc[i, 'UHGM_2475']),
+    _rtrow('RTGM (g), production code', lambda i: '%.4f' % _rt.loc[i, 'RTGM_production']),
+    _rtrow('RTGM (g), independent check', lambda i: '%.4f' % _rt.loc[i, 'RTGM_independent']),
+    _rtrow('Fragility median θ = RTGM·exp(1.2816·0.6) (g)', lambda i: '%.4f' % _theta(i)),
+    _rtrow('λ<sub>c</sub> at the RTGM (1/yr)', lambda i: '%.3e' % _lamc(i)),
+    _rtrow('P<sub>c</sub>(50 yr)', lambda i: '1.00 %'),
+    _rtrow('C<sub>R</sub> = RTGM / UHGM', lambda i: '%.3f' % _rt.loc[i, 'C_R']),
+    _rtrow('Maximum-direction factor', lambda i: '1.1' if i == 'SA(0.2)' else '1.3'),
+    _rtrow('MCE<sub>R</sub>: S<sub>S</sub> (0.2 s), S<sub>1</sub> (1.0 s) (g)', lambda i: '%.3f' % _rt.loc[i, 'MCER'])],
+    columns=['Quantity', 'SA(0.2 s)', 'SA(1.0 s)'])
 
 # ------------------------------------------------------------------ text
 H = []
@@ -234,33 +332,31 @@ In every earlier study these weights were set by expert judgement (Table 1).</p>
 </ol>
 The same principle of testing models against data underlies the recent hazard models of Italy (Meletti et al. 2021), Europe (Danciu et al. 2021) and New Zealand (Gerstenberger et al. 2024). The statistical tests follow the Collaboratory for the Study of Earthquake Predictability (CSEP; Schorlemmer et al. 2007; Zechar et al. 2010).</p>
 ''')
-H.append(box('Earlier studies each chose one way of describing the earthquake sources and decided by opinion how much to trust it. Here all the published ways are kept side by side, and the earthquake record decides how much each one counts.'))
 H.append(table(t_prev, 'Source representation and weighting in previous UAE studies and in this study.', 1))
 H.append(fig('Fig1_sources.png', 1, '(a) Seismic sources used in this study: the shallow (Sh) and intermediate-depth (IN) zones of Sawires et al. (2019), redrawn from their published coordinates; 40 active faults of the GEM Global Active Faults database (EMME); and the Dibba and Oman Range Frontal faults of Barakat et al. (2024). (b) The three alternative representations of the Makran subduction zone and their weights.'))
 
 H.append('''<h2>3.2 Earthquake catalogue</h2>
-<p>The earthquake catalogue (Table 2) was compiled from the USGS ComCat database. Magnitudes were converted to moment magnitude (M<sub>w</sub>) with relations derived for the Iranian plateau. Aftershocks and foreshocks were removed (declustering), because PSHA assumes that mainshocks occur randomly in time.</p>
-<p>A catalogue is only "complete" above a certain magnitude for each period: small earthquakes were not recorded in the early 20th century. The completeness periods (Table 2, Fig. 3a) were estimated with the method of Stepp (1971) and checked against the number of events per decade. The resulting frequency–magnitude distribution of the shallow crust (Fig. 3b) follows the Gutenberg–Richter law with b ≈ 1.0.</p>
-''')
+<p>The catalogue (Table 2) is built on the unified earthquake catalogue of Sawires et al. (2019). That catalogue merges the bulletins of several agencies (ISC, ISC-GEM, EHB, IIEES, EMME-SHM14, USGS) with published historical compilations, gives one homogeneous moment magnitude (M<sub>w</sub>) per event, and was also adopted by Barakat et al. (2024). Using it means that the logic-tree weights of Section 3.4 are tested against a multi-agency record, not against a single bulletin.</p>
+<p>The Sawires catalogue covers 47–66°E, 21–31°N up to May 2019 and is used alone, without adding events from other bulletins, so that the source parameters (Section 3.3) and the catalogue come from the same published, tested data set. Aftershocks and foreshocks are removed (declustering), because PSHA assumes that mainshocks occur randomly in time. All rates and test periods end on 12 May 2019, the decimal year 2019.36.</p>
+<p>A catalogue is only "complete" above a certain magnitude for each period: small earthquakes were not recorded in the early 20th century. The completeness periods (Table 2, Fig. 3a) are those of Sawires et al. (2019, Table 1), checked against the annual number of events in each magnitude class: the rate of M<sub>w</sub> 4.5–5.0 events triples after 2007, and M<sub>w</sub> ≥ 5.5 is complete from 1920. For M<sub>w</sub> 5.0–5.5 the rate in 1945–1960 is half that of later decades, so this class is taken as complete from 1960 rather than 1945. M<sub>w</sub> 4.0–4.5 is not used, because even after 2007 it contains fewer events than M<sub>w</sub> 4.5–5.0. The historical events before 1920 are used to constrain the maximum magnitudes, not the rates. The resulting frequency–magnitude distribution of the shallow crust (Fig. 3b) follows the Gutenberg–Richter law with b ≈ %.1f.</p>
+''' % B_REGION)
 H.append(table(t_cat, 'Summary of the earthquake catalogue.', 2))
-H.append(fig('Fig2_seismicity.png', 2, 'Declustered seismicity (M<sub>w</sub> ≥ 4.0, 1900–2026) by focal depth, with the source zones of Sawires et al. (2019).'))
+H.append(fig('Fig2_seismicity.png', 2, 'Declustered seismicity of the Sawires et al. (2019) catalogue (M<sub>w</sub> ≥ 4.0, 658–2019) by focal depth, with the source zones of Sawires et al. (2019). Open circles: historical events before 1900; stars: M<sub>w</sub> ≥ 7.0.'))
 H.append(fig('Fig3_completeness_GR.png', 3, '(a) Magnitude–time distribution of the shallow catalogue with the adopted completeness periods (red steps). (b) Completeness-corrected annual rates of earthquakes above each magnitude and the fitted Gutenberg–Richter relation.'))
 
 H.append('''<h2>3.3 Seismic sources</h2>
 <h3>3.3.1 Area zones and their recurrence parameters</h3>
-<p>The area zones are those of Sawires et al. (2019) (Fig. 1a, Table 3):
-<ul>
-  <li>ten shallow zones (Sh-01 to Sh-10);</li>
-  <li>two intermediate-depth zones (IN-01, IN-02).</li>
-</ul>
-Earthquakes in each zone follow a Gutenberg–Richter relation, log<sub>10</sub>N(M) = a − bM, between M<sub>w</sub> 4.0 and M<sub>max</sub>.</p>
-<p>Sawires et al. (2019) give the activity of each zone as ν, the number of earthquakes with M<sub>w</sub> ≥ 4.0 per year. The OpenQuake engine instead needs the a-value, log<sub>10</sub> of the number of events with M ≥ 0. Entering ν directly as a, as in some earlier implementations, changes the rates by orders of magnitude. The a-values used here are therefore computed so that the model reproduces ν exactly:</p>
+<p>The area zones are those of Sawires et al. (2019) (Fig. 1a, Table 3): ten shallow zones (Sh-01 to Sh-10) and two intermediate-depth zones (IN-01, IN-02). Earthquakes in each zone follow a doubly truncated Gutenberg–Richter relation, log<sub>10</sub>N(M) = a − bM, between M<sub>w</sub> 4.0 and M<sub>max</sub>. The zone geometry, activity rates, b-values, M<sub>max</sub> and focal depths of the hazard model are those published by Sawires et al. (2019); the earthquakes are placed at the median focal depth h<sub>50</sub> of each zone and extend down to the depth h<sub>90</sub> above which 90 %% of its events occur.</p>
+<p><b>Activity rates for the test.</b> For the test of Section 3.4 the models must be learnt from the data before 2011 only, so there the activity rate of each shallow zone is re-estimated from the catalogue to 2010. For fixed b and M<sub>max</sub>, the maximum-likelihood a-value over the completeness windows (Weichert-type estimate) is</p>
+<p class="eq">10<sup>a</sup> = N<sub>obs</sub> / Σ<sub>i</sub> T<sub>i</sub> [ g(m<sub>i</sub>) − g(m<sub>i+1</sub>) ], &nbsp; g(m) = 10<sup>−b·min(m, M<sub>max</sub>)</sup> − 10<sup>−b·M<sub>max</sub></sup></p>
+<p>where N<sub>obs</sub> is the number of shallow events in the zone within the completeness windows [m<sub>i</sub>, m<sub>i+1</sub>) × [year<sub>i</sub>, end] of Table 2 and T<sub>i</sub> the length of each window. The same estimate on the whole catalogue (to 2019) checks the published rates (Table 3): the zones with most data (Sh-02 to Sh-05) reproduce them within %.0f %%, while the rates of sparsely populated zones (Sh-06, Sh-09: %d and %d events) are lower and uncertain. The published Sawires et al. (2019) rates were fitted by least squares with free b-values; the re-estimated rates serve as a sensitivity case (Section 4.5), and for the Oman Mountains zone Sh-09 the much lower rate of the El-Hussain et al. (2018) zone model (0.24 instead of 0.81 events of M<sub>w</sub> ≥ 4.0 per year) is tested as well.</p>
+<p><b>Conversion to the OpenQuake a-value.</b> A zone rate ν (M<sub>w</sub> ≥ 4.0 per year) corresponds to</p>
 <p class="eq">a = log<sub>10</sub>[ ν / (1 − 10<sup>−b(M<sub>max</sub> − 4)</sup>) ] + 4b &nbsp;&nbsp;&nbsp;&nbsp;(1)</p>
-<p>The earthquakes are placed at the median focal depth (h<sub>50</sub>) and extend down to h<sub>90</sub> (Table 3).</p>
-''')
-H.append(box('Table 3 lists the published Gutenberg–Richter parameters of each zone and the a-value that OpenQuake needs to reproduce them.'))
-H.append(table(t_saw, 'Recurrence parameters of the area zones (ν, b, M<sub>max</sub>, h<sub>50</sub>, h<sub>90</sub> from Sawires et al. 2019, Table 2) and the a-values used in this study.', 3,
-               '* In the crustal models Sh-08 stops at M<sub>w</sub> 6.5; larger Makran earthquakes are represented by the subduction source (Section 3.3.5). IN-01 and IN-02 enter every branch of the logic tree.'))
+<p>For example, for zone Sh-02 (published ν = %.2f, b = %.2f, M<sub>max</sub> = %.2f): 1 − 10<sup>−%.2f×%.2f</sup> = %.4f, so a = log<sub>10</sub>(%.2f / %.4f) + 4 × %.2f = %.3f. Entering ν directly as the a-value, as in some earlier implementations, changes the rates by orders of magnitude.</p>
+''' % (ZDIFF, zr.loc['Sh-06', 'n_final'], zr.loc['Sh-09', 'n_final'],
+       EX['nu'], EX['b'], EX['mmax'], EX['b'], EX['mmax'] - 4, EX['den'], EX['nu'], EX['den'], EX['b'], EX['a']))
+H.append(table(t_saw, 'Recurrence parameters of the area zones: b, M<sub>max</sub>, median and 90th-percentile focal depths h<sub>50</sub> and h<sub>90</sub>, and the published rate ν (M<sub>w</sub> ≥ 4.0 per year) of Sawires et al. (2019, Table 2), which is used in the hazard model; ν re-estimated in this study from the catalogue to 2010 (used in the test, Section 3.4) and to 2019 (check and sensitivity case), with the number N of events in the completeness windows, and the a-value of the published rate from Eq. (1).', 3,
+               '* In the crustal models Sh-08 stops at M<sub>w</sub> 6.5; larger Makran earthquakes are represented by the subduction source (Section 3.3.5). IN-01 and IN-02 keep the published rates and enter every branch of the logic tree.'))
 
 H.append('''<h3>3.3.2 Smoothed seismicity</h3>
 <p>Smoothed-seismicity models need no zone boundaries. Each recorded earthquake is "spread" over its surroundings with a kernel function, so that future earthquakes are expected where past ones occurred (Fig. 4). Two kernels are used:
@@ -271,24 +367,25 @@ H.append('''<h3>3.3.2 Smoothed seismicity</h3>
 <p><b>Settings.</b>
 <ul>
   <li><b>Input data:</b> the declustered shallow events with M<sub>w</sub> ≥ 5.0 since 1975, on a 0.2° grid.</li>
-  <li><b>Parameter choice:</b> c and n were selected by forecasting the 2001–2010 events from the 1975–2000 events, which gave c = 75 km and n = 3. The test period of Section 3.4 was therefore not used for this choice.</li>
+  <li><b>Parameter choice:</b> c and n were selected by forecasting the 2001–2010 events from the 1975–2000 events, which gave c = 75 km and n = 3. Both periods precede the test period of Section 3.4.</li>
   <li><b>Recurrence per cell:</b> the b-value, M<sub>max</sub> and depth of each cell are those of the Sawires zone in which it lies.</li>
 </ul></p>
 ''')
 H.append(fig('Fig4_smoothed_seismicity.png', 4, 'Annual rate of M<sub>w</sub> ≥ 5.0 earthquakes per 0.2° cell in (a) the fixed-kernel background of model B and (b) the adaptive-kernel model C.'))
 
 H.append('''<h3>3.3.3 Fault (line) sources</h3>
-<p>Faults are modelled as planes with a known trace, dip and depth range.
+<p>Faults are modelled as planar sources with a known trace, dip and depth range (Appendix A).</p>
 <ul>
-  <li><b>Selection.</b> Forty faults of the GEM Global Active Faults database (EMME traces and slip rates; Styron and Pagani 2020) lie within the study region and are long enough to produce M<sub>w</sub> ≥ 6.6. They are listed in Appendix A.</li>
-  <li><b>Recurrence.</b> The yearly earthquake activity of each fault is calculated from its slip rate. The seismic moment released per year is Ṁ<sub>0</sub> = χ μ A s, where μ = 3×10<sup>10</sup> Pa, A is the fault area and s the slip rate. This moment is distributed over M<sub>w</sub> 6.5 to M<sub>max</sub>.</li>
-  <li><b>Coupling.</b> Not all slip is released in earthquakes. The seismic coupling χ was therefore chosen so that the faults together reproduce the observed rate of M<sub>w</sub> ≥ 6.5 outside the Makran (9 events in 1900–2026), which gives χ = 0.58.</li>
-</ul></p>
-<p><b>UAE faults from Barakat et al. (2024).</b> Barakat et al. (2024) characterised the line faults of the region (Table 4). Their Dibba and Oman Range Frontal faults lie inside the UAE and are not in the GEM database. They are therefore added with Barakat's parameters (Table 5). The other faults of Table 4 lie in Iran, where the same structures are already represented by the GEM/EMME faults.</p>
-''')
-H.append(box('A fault source says "earthquakes happen on this fault, as often as its slip rate allows". Slip rates are measured geologically, so faults add information about large earthquakes that the short catalogue may have missed.'))
+  <li><b>Selection.</b> The EMME faults of the GEM Global Active Faults database (Styron and Pagani 2020) whose mid-point lies inside the crustal zones and outside the Makran interface: 40 fault traces (25 reverse, 10 strike-slip and 5 oblique). The selection criteria (net slip rate and mechanism given, M<sub>w</sub> ≥ 6.6 possible) exclude none of them, so the model contains every EMME fault of the source region; the faults of the Oman Mountains inside the UAE are not in the database and are added from Barakat et al. (2024) below. The database stores some faults as several segments under one identifier; ME_IR30, for example, consists of two adjacent traces of 72 and 109 km, which are kept as separate sources (ME_IR30 and ME_IR30_2).</li>
+  <li><b>Geometry.</b> Dip, upper and lower seismogenic depth are the database values; the down-dip width is W = (h<sub>lower</sub> − h<sub>upper</sub>)/sin δ and the fault area A = L·W, with L the trace length. M<sub>max</sub> is the median magnitude of the Wells and Coppersmith (1994) magnitude–area relation for the full fault area, with the relation of the fault mechanism (strike-slip: M = 3.98 + 1.02 log A; reverse: M = 4.33 + 0.90 log A; A in km²; oblique faults by their rake). A cap of 8.0 is applied as an upper bound for crustal faults of the region, whose largest known earthquakes are below M<sub>w</sub> 8; it is not reached (the values are M<sub>w</sub> 6.86–7.75). Each trace is treated as one segment that can rupture over its full length; adjacent traces are not linked.</li>
+  <li><b>Recurrence.</b> The seismic moment rate is Ṁ<sub>0</sub> = χ μ A s (μ = 3 × 10<sup>10</sup> Pa, s the slip rate). It is distributed over a truncated Gutenberg–Richter distribution between M<sub>w</sub> 6.5 and M<sub>max</sub>, with the b-value of the host zone; with log<sub>10</sub>M<sub>0</sub> = 1.5M<sub>w</sub> + 9.05, the a-value follows in closed form from Ṁ<sub>0</sub> = ∫ M<sub>0</sub>(m) |dN/dm| dm. The rates are discretised in magnitude bins of 0.1 (Table 10).</li>
+  <li><b>Coupling.</b> Not all slip is released in earthquakes. A single regional coupling χ is chosen so that the faults together reproduce the observed rate of M<sub>w</sub> ≥ 6.5 outside the Makran since 1920: %d events (Table B3), giving χ = %.2f for the hazard model. χ is a calibration factor for the moment rate of the fault set as a whole, not a physically established coupling of each fault. For the tests of Section 3.4 the same calibration uses only the events up to 2010 (also %d events, χ = %.2f). A single value is a simplification, since the faults differ in setting and activity; its effect, and that of M<sub>max</sub>, is quantified in Section 4.5 with χ at the bounds of the 95 %% Poisson interval of the %d events (the upper bound capped at full coupling, χ = 1) and with M<sub>max</sub> ± 0.3 for all faults.</li>
+</ul>
+<p><b>UAE faults from Barakat et al. (2024).</b> Barakat et al. (2024) characterised the line faults of the region (Table 4). Their Dibba and Oman Range Frontal faults lie inside the UAE and are not in the GEM database; they are added to all four crustal models (so that every branch of the logic tree contains them) with Barakat's traces, slip rates, mechanism (strike-slip) and mean M<sub>max</sub> (Table 5). Barakat et al. (2024) modelled the faults with a characteristic magnitude distribution; here the Youngs and Coppersmith (1985) characteristic distribution is used from M<sub>w</sub> 6.0, with the same coupling χ as the GEM/EMME faults so that all faults are treated alike. Barakat et al. (2024) describe the 0.3 mm/yr of the Dibba fault as an uplift rate and the 0.5 mm/yr of the Oman Range Frontal fault as a dip-slip rate, although both faults are listed as strike-slip; the rates are used here as slip rates on vertical strike-slip faults. Between M<sub>w</sub> 6.0 and 6.5 these two faults add to the distributed background of models B and D; the overlap is small because their moment is concentrated near the characteristic magnitude. The vertical dip, the seismogenic depth (0–20 km), the minimum magnitude of 6.0 and the rupture of the full mapped trace (293 and 403 km; Barakat et al. give rupture lengths of about 81 and 68 km for M<sub>max</sub>) are assumptions of this study, not values of Barakat et al. (2024). Because the traces are digitised from a figure, the effect of their location was tested by shifting both traces 5 km to either side (Table B6). The other faults of Table 4 lie in Iran, where the same structures are already represented by the GEM/EMME faults.</p>
+''' % (N65, CPL, N65, CPL_TRAIN, N65))
 H.append(table(t_bar, 'Line-fault parameters of Barakat et al. (2024, Table 2) and their use in this study.', 4))
-H.append(table(t_uaef, 'Parameters of the two UAE faults added from Barakat et al. (2024). Traces digitised from Barakat et al. (2024, Fig. 2c).', 5))
+H.append(table(t_uaef, 'Parameters of the two UAE faults added from Barakat et al. (2024). Traces digitised from Barakat et al. (2024, Fig. 2c).', 5,
+               'Slip rate, mechanism and M<sub>max</sub> from Barakat et al. (2024, Table 2); trace length, depth, dip and recurrence model are choices of this study.'))
 
 H.append('''<h3>3.3.4 Four alternative crustal source models</h3>
 <p>The zones, smoothed seismicity and faults are combined into four alternative models of the shallow crust (Table 6). Each represents a school of practice used in earlier studies. Only one of them is "true" in any branch of the logic tree.</p>
@@ -301,90 +398,100 @@ H.append('''<h3>3.3.5 Makran subduction zone</h3>
   <li><b>M1 – 3-D interface</b> (as Aldama-Bustos et al. 2009, updated).
     <ul>
       <li><b>Geometry:</b> the curved plate interface between 15 and 60 km depth (EMME14/GEM geometry).</li>
-      <li><b>Recurrence:</b> from the GPS convergence rate (20 mm/yr west and 30 mm/yr east of 60.7°E) times a seismic coupling of 0.05, 0.15 or 0.30.</li>
-      <li><b>Segmentation:</b> the interface either breaks in separate western and eastern segments (M<sub>max</sub> 8.3) or along its full length (M<sub>max</sub> 8.9).</li>
+      <li><b>Recurrence:</b> from the plate convergence rate times a seismic coupling of 0.05, 0.15 or 0.30. The convergence is taken as 20 mm/yr west and 30 mm/yr east of 60.7°E (the boundary between zones Sh-07 and Sh-08), bracketing the roughly 20 mm/yr that GPS data attribute to the Makran (Vernant et al. 2004) and its eastward increase; the uncertainty of these values is represented by the coupling branches. The coupling values 0.05, 0.15 and 0.30 span the low seismic coupling suggested by the scarcity of great earthquakes and the evidence for aseismic slip on the Makran (Byrne et al. 1992) up to moderate coupling; they are modelling assumptions, not measured values.</li>
+      <li><b>Segmentation:</b> the interface either breaks in separate western and eastern segments (M<sub>max</sub> 8.3) or along its full length (M<sub>max</sub> 8.9). The prior favours segmentation (0.6/0.4) because the western and eastern Makran differ in their seismicity and structure and only the eastern part has produced a great earthquake in the historical record (Byrne et al. 1992).</li>
     </ul></li>
   <li><b>M2 – line fault</b> (as Barakat et al. 2024): a planar fault along the deformation front, 13 mm/yr, M<sub>max</sub> 8.55, with the same coupling values.</li>
-  <li><b>M3 – area zone</b> (as Sawires et al. 2019): zone Sh-08 with its catalogue-based Gutenberg–Richter relation up to M<sub>w</sub> 8.1.</li>
+  <li><b>M3 – area zone</b> (as Sawires et al. 2019): zone Sh-08 with a Gutenberg–Richter relation up to M<sub>w</sub> 8.1 (published b and M<sub>max</sub>), whose activity rate is the one re-estimated from the catalogue for the crustal part of the zone (Section 3.3.1), so that the parts below and above M<sub>w</sub> 6.5 form one distribution.</li>
 </ul>
 <p>M1 and M2 use the characteristic-earthquake distribution of Youngs and Coppersmith (1985). All three use the same subduction ground-motion models, so they differ only in how the source is described. Fig. 5 compares their magnitude–frequency distributions with the single observed large event.</p>
 ''')
 H.append(table(t_mak, 'Makran alternatives: recurrence and weights. Return periods are for the whole interface (W and E listed separately for the segmented case).', 7))
 H.append(fig('Fig7_makran_MFD.png', 5, 'Annual rate of Makran earthquakes above each magnitude for the alternative representations and coupling values, compared with the observed rate (one M<sub>w</sub> ≥ 6.5 event in 1900–2026; bar: 95 % Poisson interval).'))
 H.append('''<h3>3.3.6 Intermediate-depth sources</h3>
-<p>The intermediate-depth zones IN-01 (Zagros) and IN-02 (Makran) of Sawires et al. (2019) (Table 3) are included in every branch. They describe different earthquakes from the shallow sources, not an alternative to them, so they are not weighted against them.</p>
+<p>The intermediate-depth zones IN-01 (Zagros) and IN-02 (Makran) of Sawires et al. (2019) (Table 3), with their published polygons and rates, are included in every branch. They describe different earthquakes from the shallow sources, not an alternative to them, so they are not weighted against them.</p>
 ''')
 
 H.append('''<h2>3.4 Logic-tree weights from the earthquake record</h2>
 <h3>3.4.1 Crustal source models</h3>
-<p>Each crustal model forecasts how many earthquakes should occur in each 0.2° cell. Two tests compare these forecasts with what actually happened:</p>
+<p>Each crustal model forecasts the number of earthquakes in each 0.2° cell and magnitude bin. The weights come from a single pseudo-prospective test in which no observation is used both to build and to test a model:</p>
 <ul>
-  <li><b>T1 – forecast of the recent past.</b> The models are built with data up to 2010 only and must forecast the 2011–2026 earthquakes with M<sub>w</sub> ≥ 5.0 (108 events).</li>
-  <li><b>T2 – large earthquakes.</b> The models must explain where and how often the 41 earthquakes with M<sub>w</sub> ≥ 6.0 of 1920–2026 occurred. These large events are independent of the smoothing data.</li>
+  <li><b>Training period (to the end of 2010).</b> Every quantity that the catalogue determines is learnt from these data, for all four models alike: the zone activity rates of models A and D (Section 3.3.1), the smoothed seismicity of models B and C (M<sub>w</sub> ≥ 5.0, 1975–2010), the kernel parameters (tuned on 1975–2000 → 2001–2010) and the fault coupling (M<sub>w</sub> ≥ 6.5, 1920–2010).</li>
+  <li><b>Test period (2011.0–2019.36).</b> The %d earthquakes with M<sub>w</sub> ≥ 5.0 (%d of them M<sub>w</sub> ≥ 6.0) are compared with the forecasts by the joint Poisson log-likelihood L over all cells and the magnitude bins 5.0–5.5, 5.5–6.0, 6.0–6.5 and ≥ 6.5. Each earthquake enters L once.</li>
 </ul>
-<p>The score of each test is the Poisson log-likelihood L: the probability that the model gives to the observed earthquakes. The higher it is, the better. The scores are converted into weights through the information gain per earthquake relative to model A (Kagan and Knopoff 1987; Marzocchi et al. 2012):</p>
-<p class="eq">IG<sub>k</sub> = (L<sub>k</sub><sup>T1</sup> − L<sub>A</sub><sup>T1</sup>)/N<sub>T1</sub> + (L<sub>k</sub><sup>T2</sup> − L<sub>A</sub><sup>T2</sup>)/N<sub>T2</sub>; &nbsp;&nbsp; w<sub>k</sub> = exp(IG<sub>k</sub>) / Σ<sub>j</sub> exp(IG<sub>j</sub>) &nbsp;&nbsp;&nbsp;&nbsp;(2)</p>
-''')
-H.append(box('Each model is asked to "predict" earthquakes it has not seen. The model that predicts them better gets a larger weight. Because the gain is averaged per earthquake, no model is given all the weight on limited data.'))
-H.append(table(t_test, 'Results of the statistical tests and resulting weights of the crustal models.', 8))
-H.append(fig('Fig6_model_tests.png', 6, '(a) Observed and forecast numbers of earthquakes in tests T1 and T2; (b) information gain per earthquake relative to model A; (c) resulting weights compared with equal weights.'))
+<p><b>Consistency tests.</b> Before the models are compared, each is tested on its own with the likelihood-based tests of Zechar et al. (2010): the N-test of the total number of events, and the conditional L-, S- and M-tests, which scale the forecast to the observed number and then test the joint, spatial and magnitude distributions separately. A model that passes the conditional tests forecasts where and with which magnitudes the events occur correctly, even if it fails the N-test.</p>
+<p><b>Weights.</b> The four models receive equal prior weights. The scores are converted into weights through the information gain per earthquake relative to model A (Kagan and Knopoff 1987; Marzocchi et al. 2012):</p>
+<p class="eq">IG<sub>k</sub> = (L<sub>k</sub> − L<sub>A</sub>) / N; &nbsp;&nbsp; w<sub>k</sub> = exp(IG<sub>k</sub>) / Σ<sub>j</sub> exp(IG<sub>j</sub>) &nbsp;&nbsp;&nbsp;&nbsp;(2)</p>
+<p>Eq. (2) is a deliberate tempering of the likelihood ratio, not the Bayesian posterior probability, which would be proportional to exp(L<sub>k</sub>). The posterior treats the test period as a complete sample of the future; with %d events it would give model C a weight of %.3f, although the skill of earthquake forecasts is known to vary between periods and the log-likelihood differences are dominated by a few cells. Dividing by N measures the average skill per earthquake, so that each further event of the test changes the weights only in proportion to its information. The choice of N as divisor, rather than another measure of effective sample size, is itself a judgement; Table B1 therefore gives the weights for the untempered likelihood, for the rate-normalised forecasts, and for three alternative priors. The weights from Eq. (2) are relative weights among the four published representations, not a validation of any of them.</p>
+<p><b>Status of the test.</b> The test is pseudo-prospective for everything estimated from the catalogue. It is not fully prospective: the zone geometry, b-values and M<sub>max</sub> of Sawires et al. (2019) were derived from a catalogue that extends to 2019, and the fault traces and slip rates are geological information compiled after 2010. Table B2 lists the provenance of every parameter and whether post-2010 observations could have influenced it. These elements are common to the models that use them and were not tuned to the test events, but the test cannot exclude that they carry some information from the test period.</p>
+<p><b>Result.</b> All four models fail the N-test for M<sub>w</sub> ≥ 5.0: they forecast about %.0f–%.0f events against %d observed (δ<sub>1</sub> ≤ %.3f). The shortfall is confined to M<sub>w</sub> 5.0–6.0; for M<sub>w</sub> ≥ 6.0 all models forecast the observed number, and all four pass the conditional L-, S- and M-tests (Table 8). As absolute forecasts of the rate of moderate earthquakes the models are therefore inadequate for this period, whereas their spatial and magnitude distributions are consistent with the observations; the causes of the shortfall and its effect on the hazard are discussed in Section 5.1. Between the models the differences are small (Table 8, Fig. 6). Model %s scores best and model %s least, but the information gains relative to model A lie between %.2f and +%.2f per earthquake, so the weights stay close to equal (%.3f–%.3f). Weights computed from the rate-normalised forecasts, which exclude the number of events, are almost the same (%.3f–%.3f; Table B1), so the common under-forecast does not drive the weights. An earlier version of this analysis, with a second test of the M<sub>w</sub> ≥ 6.0 events since 1920 that overlapped both the first test and the coupling calibration, gave more contrasted weights (0.205, 0.272, 0.298, 0.225 for A–D); that contrast came mainly from the overlapping events and is not retained.</p>
+''' % (N_TEST, N_TEST_M6, N_TEST, BN['w_untempered_C'], tests.N_fc.min(), tests.N_fc.max(), N_TEST,
+       max(CONS.N_delta1.max(), 0.001), tests.set_index('model').L.idxmax(), tests.set_index('model').L.idxmin(),
+       tests.IG_per_eq_vs_A.min(), tests.IG_per_eq_vs_A.max(), tests.weight.min(), tests.weight.max(),
+       BN['w_ratenorm'][0], BN['w_ratenorm'][1]))
+H.append(table(t_test, 'Pseudo-prospective test of the crustal models (learnt from data to 2010, tested on 2011.0–2019.36): consistency tests and the resulting relative weights.', 8,
+               'Quantile scores of Zechar et al. (2010) from 10,000 simulated catalogues; a model is rejected when the score is below 0.025 (one-sided; 5 % two-sided for the N-test). '
+               'δ<sub>1</sub> = P(N ≥ N<sub>obs</sub>). The conditional L-, S- and M-tests use the forecast scaled to the observed number of events.'))
+H.append(fig('Fig6_model_tests.png', 6, 'Pseudo-prospective test of the crustal models: (a) observed (dashed lines) and forecast (bars) numbers of earthquakes with M<sub>w</sub> ≥ 5.0 and ≥ 6.0 in 2011.0–2019.36; (b) information gain per earthquake relative to model A; (c) resulting weights compared with equal weights and with the earlier, overlapping tests. A–D: crustal source models of Table 6.'))
 H.append('''<h3>3.4.2 Makran representations</h3>
-<p>The three Makran representations start with equal prior weights. Within M1, the segmentation priors are 0.6/0.4 (segmented/full) and the coupling priors are 0.3/0.4/0.3. Each branch's weight is then multiplied by the Poisson probability of the observed number of M<sub>w</sub> ≥ 6.5 interface earthquakes since 1900, counted separately west and east of 60.7°E. Branches below 0.1 % are removed (Table 7).</p>
-<p>Only one such earthquake (1945) is on record, so these weights are indicative. Their effect on the hazard is checked explicitly in Section 3.7.</p>
+<p>The three Makran representations start with equal prior weights. Within M1, the segmentation priors are 0.6/0.4 (segmented/full) and the coupling priors are 0.3/0.4/0.3. Each branch's weight is then multiplied by the Poisson probability of the observed number of M<sub>w</sub> ≥ 6.5 interface earthquakes since 1920, counted separately west and east of 60.7°E. Branches below 0.1 % are removed (Table 7); the likelihood of every branch is given in Table B4.</p>
+<p>Only one such earthquake (1945) is on record, and the historical part of the catalogue reaches only 60.5°E, so it says nothing about great earthquakes of the eastern Makran before 1920 and little about the western Makran. One event cannot constrain the recurrence of a segment: the likelihood only penalises branches that predict many events (Table B4). The Makran weights are therefore prior-dependent, illustrative weights, and the preference for the line-fault representation is not evidence that this representation is physically superior. Section 4.5 gives the hazard for equal priors, alternative coupling and segmentation priors, priors without the likelihood, and with the 1945 event excluded.</p>
 ''')
 
 H.append('''<h2>3.5 Ground-motion models</h2>
-<p>Ground-motion prediction equations (GMPEs) estimate the shaking at a site for a given earthquake. A different set is used for each type of earthquake (Table 9):
+<p>Ground-motion prediction equations (GMPEs) estimate the shaking at a site for a given earthquake. A different set is used for each type of earthquake (Table 9), and Table 10 summarises their range of applicability.</p>
 <ul>
-  <li><b>Crustal earthquakes:</b> three models.
-    <ul>
-      <li>Zafarani et al. (2018), derived from Iranian records.</li>
-      <li>Abrahamson et al. (2014), a global NGA-West2 model.</li>
-      <li>Kotha et al. (2020), with three branches for the decay of shaking over long distances. This decay matters for the UAE, which lies 100–300 km from the main Iranian sources.</li>
-    </ul></li>
-  <li><b>Makran interface and intraslab earthquakes:</b> the recent NGA-Sub models, developed specifically for subduction zones. Earlier UAE studies used older or crustal models for these earthquakes.</li>
-</ul></p>
+  <li><b>Crustal earthquakes.</b> Zafarani et al. (2018) is derived from Iranian records and represents the source region directly, but has no continuous site term: on its EC8 site classes, the reference rock of this study (V<sub>S30</sub> = 760 m/s) falls into class B. Abrahamson et al. (2014) is a global NGA-West2 model with the California attenuation (no Middle East regional term exists). Kotha et al. (2020) is a European–Middle Eastern backbone model; since its regional attenuation clusters cover only Europe, the generic coefficient c<sub>3</sub> of the anelastic attenuation is used, with three branches at its 10th, 50th and 90th percentiles (c<sub>3</sub> ± 1.28 τ<sub>c3</sub>, weights 0.2/0.6/0.2). This discretisation is chosen here; it represents about 80 % of the standard deviation τ<sub>c3</sub> and is narrower than the three-point scheme of the ESHM20 logic tree. Attenuation matters for the UAE, which lies 100–300 km from the main Iranian sources. Crustal sources are integrated to 300 km, the limit of ASK14, but beyond the 200 km of Zafarani et al. (2018). OpenQuake evaluates every model beyond its stated range without capping, so the distance terms of Zafarani et al. (2018) are extrapolated between 200 and 300 km. Sources beyond 200 km contribute @@r200ad@@ % of the 2475-year PGA hazard at Abu Dhabi but at most @@r200oth@@ % at the other cities (Table B5). If the Zafarani et al. (2018) branches ignore them altogether, a lower bound, the 2475-year hazard at Abu Dhabi falls by @@zad1@@ % (PGA) to @@zad2@@ % (1–3 s), and at the other cities by less than 1 % at short periods and at most @@zoth@@ % at 1–3 s. ASK14 is used with its California attenuation, the only regionalisation that applies; Californian attenuation is lower than that of the Iranian model at 100–300 km, so ASK14 predicts lower motions there, which is the main reason for the large spread between the crustal models (Section 4.5).</li>
+  <li><b>Makran interface and intraslab earthquakes.</b> The NGA-Sub models of Parker et al. (2020), Kuehn et al. (2020) and Abrahamson and Gülerce (2020), developed specifically for subduction zones, are used with their global coefficients, because none has a regional term for the Makran; the intraslab branch also includes Zhao et al. (2006). The NGA-Sub models were developed mainly for forearc sites, whereas the UAE lies on the subducting-plate side of the Makran, about 100 km (Fujairah) to several hundred kilometres from the interface ruptures. Interface sources are integrated to 500 km, within the distance range of all three NGA-Sub models (Table 10), and sources beyond 300 km contribute at most 20 % of the long-period hazard (Abu Dhabi, Table B5). No backarc or downgoing-plate adjustment is available for the interface models, and the additional epistemic uncertainty that the developers recommend for regions without data is not included; the Makran ground motions are therefore an important source of unquantified uncertainty at long periods, where the Makran controls the hazard (Sections 4.3, 5.4).</li>
+</ul>
+<p>The weights of the ground-motion models are set by judgement, because no strong-motion records from the UAE were available to test them.</p>
 ''')
 H.append(table(t_gmpe, 'Ground-motion logic tree.', 9))
+H.append(table(t_gapp, 'Applicability of the ground-motion models (development data and recommended ranges).', 10,
+               'Sources: the original publications and PEER reports 2013/04, 2020/03, 2020/04 and 2020/25, and the OpenQuake 3.26.2 implementation (period ranges).'))
 
 H.append('''<h2>3.6 Logic tree and hazard calculation</h2>
-<p>Fig. 7 shows the complete logic tree. Every path through it is one complete hazard model; there are 2,160 paths in total. All paths are calculated with the OpenQuake engine (Pagani et al. 2014) using the settings of Table 10. Hazard is computed:
+<p>Fig. 7 shows the complete logic tree. Every path through it is one complete hazard model; there are 2,160 paths in total. All paths are calculated with the OpenQuake engine (Pagani et al. 2014) using the settings of Table 11. Hazard is computed on reference rock (V<sub>S30</sub> = 760 m/s, the site condition of the ASCE 7-16 maps; site effects enter through the site coefficients of Section 4.6):
 <ul>
-  <li>on a 2,810-site grid over the UAE, using the site conditions (V<sub>S30</sub>) of the GEM 2026 site model, for hazard maps;</li>
-  <li>for eight cities on rock: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah and Al Ain. For these the hazard curve of every path is stored for the analyses below.</li>
+  <li>on a 2,810-site grid over the UAE, for hazard maps;</li>
+  <li>for eight cities: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah and Al Ain. For these the hazard curve of every path is stored for the analyses below.</li>
 </ul></p>
-<p>All calculations were checked to include every source group of the logic tree. In OpenQuake 3.26.2, jobs with many sites otherwise follow a calculation path that omitted three of the 14 source groups of this model. The UAE grid was therefore computed in ten blocks of 281 sites with the complete path. Grid values at the city locations reproduce the city calculation to within 1 %.</p>
+<p><b>Verification of the calculations.</b> In OpenQuake 3.26.2, jobs with more sites than the parameter max_sites_disagg follow a "classical" calculation path that, for this model, omitted three of the 14 source groups (the issue was reported to the developers). Every calculation was therefore run on the complete "classical_disagg" path: the UAE grid in ten blocks of 281 sites with max_sites_disagg = 400. For the city run and all ten grid blocks it was checked that (Table 12): all 14 source groups are present (the crustal source group of each of the four models, the intraslab zones, and the Makran interface groups of the nine retained branches); the source-model and ground-motion logic trees are identical, branch by branch and weight by weight; and the number of realisations is 2,160. The complete mean hazard curves of the grid site nearest to each city (%.1f–%.1f km away) reproduce the city calculation at annual exceedance rates of 10<sup>−2</sup> to 10<sup>−4</sup> within %.1f %% in ground motion (mean absolute difference %.1f %%).</p>
+''' % VER + '''
 ''')
-H.append(fig('Fig5_logic_tree.png', 7, 'Logic tree of the study. Weights of the crustal models come from the tests of Section 3.4.1; weights of the Makran representations from the likelihood of the observed large earthquakes (Section 3.4.2).'))
-H.append(table(t_calc, 'Hazard calculation settings.', 10))
+H.append(fig('Fig5_logic_tree.png', 7, 'Logic tree of the study: (a) seismic source model and (b) ground-motion models, which apply to every source branch according to the tectonic region of each source. Only the top branch of each level is expanded; every branch repeats the branching to its right. Segmentation applies to M1 and coupling to M1 and M2 (weights shown for M1). The intermediate-depth zones IN-01 and IN-02 are part of every branch. Weights of the crustal models come from the tests of Section 3.4.1; weights of the Makran representations from the likelihood of the observed large earthquakes (Section 3.4.2). Total: 4 crustal models × 9 Makran branches × 60 ground-motion combinations = 2,160 end branches.'))
+H.append(table(t_calc, 'Hazard calculation settings.', 11))
+H.append(table(t_ver, 'Verification of the OpenQuake calculations (city run and the ten grid blocks).', 12))
 
 H.append('''<h2>3.7 How much do the weights matter?</h2>
 <p>The weights do not change the hazard of each path; they only decide how the paths are averaged. Different weightings can therefore be compared from the same calculation, without re-running the model. Three analyses are planned:</p>
 <ol>
-  <li><b>Weighting scenarios.</b> The same paths are averaged with the weights implied by earlier studies (Table 11). The differences then come from the weighting alone, not from different catalogues, software or ground-motion models.</li>
-  <li><b>Ensemble of weights.</b> 5,000 random weight sets are drawn around the tested weights (Dirichlet distribution; Marzocchi et al. 2015). The 5–95 % range of the resulting hazard shows how robust the result is.</li>
+  <li><b>Weighting scenarios.</b> The same paths are averaged with the weights implied by earlier studies (Table 13). The differences then come from the weighting alone, not from different catalogues, software or ground-motion models.</li>
+  <li><b>Ensemble of weights.</b> 5,000 random weight sets are drawn around the tested weights (Dirichlet distribution with concentration parameter 10 times the tested weights; Marzocchi et al. 2015). The 5–95 % range of the resulting hazard measures the robustness of the result to the weights; it does not measure the uncertainty of the model components themselves, which is addressed by the logic-tree branches and the sensitivity analyses of Section 4.5.</li>
   <li><b>Sensitivity (tornado) analysis.</b> Each choice (crustal model, Makran representation, ground-motion model) is varied on its own to rank which decision affects the hazard most.</li>
 </ol>
 ''')
-H.append(table(t_scen, 'Weighting scenarios applied to the same logic-tree paths.', 11))
+H.append(table(t_scen, 'Weighting scenarios applied to the same logic-tree paths.', 13, T_SCEN_NOTE))
 
 H.append('''<h2>3.8 Risk-targeted design ground motions</h2>
-<p>Design codes traditionally use the ground motion with a fixed return period (e.g. 2475 years). Two sites with the same 2475-year value can, however, have different probabilities of building collapse, because their hazard curves have different slopes. ASCE 7-16, which the Dubai Building Code follows for seismic loads, therefore uses risk-targeted ground motions (Luco et al. 2007). These are the ground motions that give every site the same collapse probability of 1 % in 50 years:</p>
-<p class="eq">P<sub>c</sub>(50 yr) = 1 − exp[ −50 ∫ Φ( ln(x/θ) / β ) |dλ(x)/dx| dx ] = 1 % &nbsp;&nbsp;&nbsp;&nbsp;(3)</p>
-<p>In Eq. (3):
+<p>Design codes traditionally use the ground motion with a fixed return period: the 2475-year uniform-hazard ground motion (UHGM; 2 % probability of exceedance in 50 years), which for PGA is the maximum considered earthquake geometric-mean ground motion MCE<sub>G</sub>. Two sites with the same UHGM can, however, have different probabilities of building collapse, because their hazard curves have different slopes. ASCE 7-16, which the Dubai Building Code follows for seismic loads, therefore uses risk-targeted ground motions (RTGM; Luco et al. 2007), which give every site the same collapse probability of 1 % in 50 years (ASCE 7-16 Section 21.2.1.1, Method 2):</p>
+<p class="eq">P<sub>c</sub>(50 yr) = 1 − exp[ −50 ∫<sub>0</sub><sup>∞</sup> Φ( ln(x/θ) / β ) |dλ(x)/dx| dx ] = 1 % &nbsp;&nbsp;&nbsp;&nbsp;(3)</p>
+<p>The quantities in Eq. (3) are defined as follows:</p>
 <ul>
-  <li>λ(x) is the yearly rate at which ground motion x is exceeded (the hazard curve);</li>
-  <li>Φ(·) is a generic building fragility with dispersion β = 0.6;</li>
-  <li>θ is set so that the collapse probability at the design motion is 10 %.</li>
+  <li>λ(x) is the annual frequency of exceedance of x, obtained from the mean hazard curve of the logic tree as λ = −ln(1 − P<sub>50</sub>)/50, where P<sub>50</sub> is the probability of exceedance in 50 years. It is interpolated log-linearly in both ln x and ln λ between the 30 computed intensity levels, and λ is set to zero beyond the highest level (5 g at 0.2 s, 3 g at 1.0 s), where it is negligible.</li>
+  <li>Φ is the standard normal distribution function: the collapse fragility is lognormal with dispersion β = 0.6 in natural-logarithm space, and its median θ is set so that the collapse probability at the RTGM is 10 %: θ = RTGM · exp(1.2816 β). This is the generic fragility of the ASCE 7-16 risk-targeting procedure, not a fragility derived for UAE building types; with β = 0.5 or 0.7 the RTGMs change by @@b1@@ to +@@b2@@ % (Table B7).</li>
+  <li>The integral is evaluated as a Stieltjes sum over 600 logarithmically spaced levels from the lowest computed level to e times the highest, and the RTGM is the root of Eq. (3), found by bisection.</li>
+  <li>The RTGM is computed from the mean hazard curve, as for the national design maps, not as the average of the RTGMs of individual branches.</li>
 </ul>
-The risk-targeted motions (RTGM) are multiplied by the maximum-direction factors of ASCE 7-16 (1.1 at short periods, 1.3 at 1 s) to give the risk-targeted maximum considered earthquake (MCE<sub>R</sub>) and the design parameters S<sub>S</sub>, S<sub>1</sub>, S<sub>DS</sub> and S<sub>D1</sub> for the eight cities.</p>
+<p>The implementation was verified independently by integrating the fragility density against λ(x) with adaptive quadrature and solving Eq. (3) with a different root finder: the two RTGMs agree to within 0.01 % at all eight cities and both periods. Table 14 gives the worked example for Dubai. The RTGMs are multiplied by the maximum-direction factors of ASCE 7-16 (1.1 at 0.2 s, 1.3 at 1.0 s) to give the risk-targeted maximum considered earthquake (MCE<sub>R</sub>) parameters S<sub>S</sub> and S<sub>1</sub>, and with the site coefficients the design parameters S<sub>DS</sub> and S<sub>D1</sub>. ASCE 7-16 is applied with Supplement 1 (2018); its site coefficients F<sub>a</sub> and F<sub>v</sub> (Tables 11.4-1 and 11.4-2) are interpolated linearly, as shown for Dubai in Table B8.</p>
 ''')
-H.append(box('Instead of "the shaking expected once in 2475 years", the design value becomes "the shaking that gives a standard building a 1 % chance of collapse in 50 years". This is the basis of the current US code and of the Dubai Building Code.'))
+H.append(table(t_rtgm, 'Worked example of the risk-targeted ground motion for Dubai (reference rock).', 14,
+               'λ<sub>c</sub>: annual frequency of collapse from Eq. (3); C<sub>R</sub> = RTGM/UHGM. The full hazard curves, fragility and integrand are in the supplementary file rtgm_worked_example_Dubai_*.csv.'))
 
 H.append('''<h2>3.9 Expected contribution</h2>
 <p>The study is designed to answer three questions that earlier UAE assessments, each relying on a single weighting judgement, could not:</p>
 <ol>
-  <li>Which of the published ways of describing the earthquake sources agrees best with the observed earthquakes?</li>
+  <li>Which of the published ways of describing the earthquake sources agrees best with earthquakes that were not used to build them?</li>
   <li>How much of the disagreement between published UAE hazard values comes from the choice of source description and its weight?</li>
   <li>Which design ground motions follow when hazard is expressed as a uniform collapse risk rather than a uniform return period?</li>
 </ol>
@@ -392,52 +499,121 @@ H.append('''<h2>3.9 Expected contribution</h2>
 
 from make_results_section import results_html
 _res, _F, _T = results_html(os.path.join(WORK, 'model', 'results_design_values'),
-                            os.path.join(WORK, 'model', 'postprocess_results'), 8, 12)
+                            os.path.join(WORK, 'model', 'postprocess_results'), 8, 15,
+                            os.path.join(WORK, 'results'))
 H.append(_res)
 
-REFS = '''Abrahamson NA, Gülerce Z (2020) Regionalized ground-motion models for subduction earthquakes based on the NGA-SUB database. PEER Report 2020/25.
-Abdalla JA, Al-Homoud AS (2004) Seismic hazard assessment of United Arab Emirates and its surroundings. Journal of Earthquake Engineering 8(6):817–837.
-Abrahamson NA, Silva WJ, Kamai R (2014) Summary of the ASK14 ground motion relation for active crustal regions. Earthquake Spectra 30(3):1025–1055.
-Aldama-Bustos G, Bommer JJ, Fenton CH, Stafford PJ (2009) Probabilistic seismic hazard analysis for rock sites in the cities of Abu Dhabi, Dubai and Ra's Al Khaymah, United Arab Emirates. Georisk 3(1):1–29.
-ASCE (2017) Minimum design loads and associated criteria for buildings and other structures, ASCE/SEI 7-16. American Society of Civil Engineers, Reston.
-Barakat SA, Arab MG, Awad RA, Husein Malkawi DA, Metawa A, Omar M (2024) Probabilistic seismic hazard assessment for the United Arab Emirates using integrated seismic source model. Journal of Asian Earth Sciences: X 11:100173.
-Danciu L, Nandan S, Reyes C, et al. (2021) The 2020 update of the European Seismic Hazard Model: model overview. EFEHR Technical Report 001.
-Frankel A (1995) Mapping seismic hazard in the central and eastern United States. Seismological Research Letters 66(4):8–21.
-Farajpour Z, Pezeshk S, Zare M (2019) A new empirical ground-motion model for Iran. Bulletin of the Seismological Society of America 109(2):732–744.
-Gardner JK, Knopoff L (1974) Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? Bulletin of the Seismological Society of America 64(5):1363–1367.
-Gerstenberger MC, Bora S, Bradley BA, et al. (2024) The 2022 New Zealand National Seismic Hazard Model: process, overview, and results. Bulletin of the Seismological Society of America 114(1):7–36.
-Helmstetter A, Kagan YY, Jackson DD (2007) High-resolution time-independent grid-based forecast for M ≥ 5 earthquakes in California. Seismological Research Letters 78(1):78–86.
-Kagan YY, Knopoff L (1987) Statistical short-term earthquake prediction. Science 236:1563–1567.
-Kotha SR, Weatherill G, Bindi D, Cotton F (2020) A regionally-adaptable ground-motion model for shallow crustal earthquakes in Europe. Bulletin of Earthquake Engineering 18:4091–4125.
-Kuehn N, Bozorgnia Y, Campbell KW, Gregor N (2020) Partially non-ergodic ground-motion model for subduction regions using the NGA-Subduction database. PEER Report 2020/04.
-Luco N, Ellingwood BR, Hamburger RO, Hooper JD, Kimball JK, Kircher CA (2007) Risk-targeted versus current seismic design maps for the conterminous United States. SEAOC 2007 Convention Proceedings.
-Marzocchi W, Zechar JD, Jordan TH (2012) Bayesian forecast evaluation and ensemble earthquake forecasting. Bulletin of the Seismological Society of America 102(6):2574–2584.
-Marzocchi W, Taroni M, Selva J (2015) Accounting for epistemic uncertainty in PSHA: logic tree and ensemble modeling. Bulletin of the Seismological Society of America 105(4):2151–2159.
-Meletti C, Marzocchi W, D'Amico V, et al. (2021) The new Italian seismic hazard model (MPS19). Annals of Geophysics 64(1):SE112.
-Pagani M, Monelli D, Weatherill G, et al. (2014) OpenQuake engine: an open hazard (and risk) software for the Global Earthquake Model. Seismological Research Letters 85(3):692–702.
-Parker GA, Stewart JP, Boore DM, Atkinson GM, Hassani B (2020) NGA-Subduction global ground-motion models with regional adjustment factors. PEER Report 2020/03.
-Sawires R, Peláez JA, AlHamaydeh M, Henares J (2019) A state-of-the-art seismic source model for the United Arab Emirates. Journal of Asian Earth Sciences 186:104063.
-Sawires R, Peláez JA, Hamdache M (2020) Probabilistic seismic hazard assessment for United Arab Emirates, Qatar and Bahrain. Applied Sciences 10(21):7901.
-Schorlemmer D, Gerstenberger MC, Wiemer S, Jackson DD, Rhoades DA (2007) Earthquake likelihood model testing. Seismological Research Letters 78(1):17–29.
-Scordilis EM (2006) Empirical global relations converting M<sub>S</sub> and m<sub>b</sub> to moment magnitude. Journal of Seismology 10:225–236.
-Shahvar MP, Zare M, Castellaro S (2013) A unified seismic catalog for the Iranian plateau (1900–2011). Seismological Research Letters 84(2):233–249.
-Sigbjornsson R, Elnashai AS (2006) Hazard assessment of Dubai, United Arab Emirates, for close and distant earthquakes. Journal of Earthquake Engineering 10(5):749–773.
-Stepp JC (1971) An investigation of earthquake risk in the Puget Sound area by the use of the type I distribution of largest extremes. PhD thesis, Pennsylvania State University.
-Styron R, Pagani M (2020) The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl):160–180.
-Vernant P, Nilforoushan F, Hatzfeld D, et al. (2004) Present-day crustal deformation and plate kinematics in the Middle East constrained by GPS measurements in Iran and northern Oman. Geophysical Journal International 157(1):381–398.
-Wells DL, Coppersmith KJ (1994) New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement. Bulletin of the Seismological Society of America 84(4):974–1002.
-Youngs RR, Coppersmith KJ (1985) Implications of fault slip rates and earthquake recurrence models to probabilistic seismic hazard estimates. Bulletin of the Seismological Society of America 75(4):939–964.
-Zafarani H, Luzi L, Lanzano G, Soghrat MR (2018) Empirical equations for the prediction of PGA and pseudo spectral accelerations using Iranian strong-motion data. Journal of Seismology 22:263–285.
-Zechar JD, Gerstenberger MC, Rhoades DA (2010) Likelihood-based tests for evaluating space–rate–magnitude earthquake forecasts. Bulletin of the Seismological Society of America 100(3):1184–1195.
-Zhao JX, Zhang J, Asano A, et al. (2006) Attenuation relations of strong ground motion in Japan using site classification based on predominant period. Bulletin of the Seismological Society of America 96(3):898–913.'''
-H.append('<div class="refs"><h2>References</h2>' + ''.join(
-    '<p>%s</p>' % r for r in REFS.split('\n')) + '</div>')
-H.append('<h2>Appendix A. GEM/EMME faults used in models B and D</h2>')
-H.append(table(t_app, 'Parameters of the 40 GEM/EMME faults (truncated Gutenberg–Richter, M<sub>w</sub> 6.5–M<sub>max</sub>, seismic coupling 0.58).', 'A1'))
+# APA 7; authors, volumes, pages and DOIs checked against the Crossref / DataCite
+# records of each DOI (2026-11-30). Youngs and Coppersmith (1985), Luco et al.
+# (2007) and Stepp (1971) have no DOI.
+REFS = '''Abdalla, J. A., &amp; Al-Homoud, A. S. (2004). Seismic hazard assessment of United Arab Emirates and its surroundings. <i>Journal of Earthquake Engineering, 8</i>(6), 817–837. https://doi.org/10.1080/13632460409350510
+Abrahamson, N. A., &amp; Gülerce, Z. (2020). <i>Regionalized ground-motion models for subduction earthquakes based on the NGA-SUB database</i> (PEER Report 2020/25). PEER_. https://doi.org/10.55461/ssxe9861
+Abrahamson, N. A., Silva, W. J., &amp; Kamai, R. (2014). Summary of the ASK14 ground motion relation for active crustal regions. <i>Earthquake Spectra, 30</i>(3), 1025–1055. https://doi.org/10.1193/070913EQS198M
+Aldama-Bustos, G., Bommer, J. J., Fenton, C. H., &amp; Stafford, P. J. (2009). Probabilistic seismic hazard analysis for rock sites in the cities of Abu Dhabi, Dubai and Ra’s Al Khaymah, United Arab Emirates. <i>Georisk: Assessment and Management of Risk for Engineered Systems and Geohazards, 3</i>(1), 1–29. https://doi.org/10.1080/17499510802331363
+American Society of Civil Engineers. (2017). <i>Minimum design loads and associated criteria for buildings and other structures</i> (ASCE/SEI 7-16). https://doi.org/10.1061/9780784414248
+Barakat, S. A., Arab, M. G., Awad, R. A., Husein Malkawi, D. A., Metawa, A., &amp; Omar, M. (2024). Probabilistic seismic hazard assessment for the United Arab Emirates using integrated seismic source model. <i>Journal of Asian Earth Sciences: X, 11</i>, Article 100173. https://doi.org/10.1016/j.jaesx.2024.100173
+Byrne, D. E., Sykes, L. R., &amp; Davis, D. M. (1992). Great thrust earthquakes and aseismic slip along the plate boundary of the Makran subduction zone. <i>Journal of Geophysical Research: Solid Earth, 97</i>(B1), 449–478. https://doi.org/10.1029/91JB02165
+Danciu, L., Nandan, S., Reyes, C., Basili, R., Weatherill, G., Beauval, C., Rovida, A., Vilanova, S., Sesetyan, K., Bard, P.-Y., Cotton, F., Wiemer, S., &amp; Giardini, D. (2021). <i>The 2020 update of the European Seismic Hazard Model – ESHM20: Model overview</i> (EFEHR Technical Report 001). EFEHR European Facilities of Earthquake Hazard and Risk. https://doi.org/10.12686/a15
+Dubai Municipality. (2008). <i>Seismic hazard assessment for Dubai</i>. https://www.dm.gov.ae/seismic-hazard-assessment-for-dubai-2008/
+El-Hussain, I., Al-Shijbi, Y., Deif, A., Mohamed, A. M. E., &amp; Ezzelarab, M. (2018). Developing a seismic source model for the Arabian Plate. <i>Arabian Journal of Geosciences, 11</i>(15), Article 435. https://doi.org/10.1007/s12517-018-3797-7
+Farajpour, Z., Pezeshk, S., &amp; Zare, M. (2019). A new empirical ground-motion model for Iran. BSSA_, <i>109</i>(2), 732–744. https://doi.org/10.1785/0120180139
+Frankel, A. (1995). Mapping seismic hazard in the central and eastern United States. SRL_, <i>66</i>(4), 8–21. https://doi.org/10.1785/gssrl.66.4.8
+Gardner, J. K., &amp; Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? BSSA_, <i>64</i>(5), 1363–1367. https://doi.org/10.1785/BSSA0640051363
+Gerstenberger, M. C., Bora, S., Bradley, B. A., DiCaprio, C., Kaiser, A., Manea, E. F., Nicol, A., Rollins, C., Stirling, M. W., Thingbaijam, K. K. S., Van Dissen, R. J., Abbott, E. R., Atkinson, G. M., Chamberlain, C., Christophersen, A., Clark, K., Coffey, G. L., de la Torre, C. A., Ellis, S. M., . . . Wotherspoon, L. M. (2024). The 2022 Aotearoa New Zealand National Seismic Hazard Model: Process, overview, and results. BSSA_, <i>114</i>(1), 7–36. https://doi.org/10.1785/0120230182
+Helmstetter, A., Kagan, Y. Y., &amp; Jackson, D. D. (2007). High-resolution time-independent grid-based forecast for M ≥ 5 earthquakes in California. SRL_, <i>78</i>(1), 78–86. https://doi.org/10.1785/gssrl.78.1.78
+Kagan, Y. Y., &amp; Knopoff, L. (1987). Statistical short-term earthquake prediction. <i>Science, 236</i>(4808), 1563–1567. https://doi.org/10.1126/science.236.4808.1563
+Kotha, S. R., Weatherill, G., Bindi, D., &amp; Cotton, F. (2020). A regionally-adaptable ground-motion model for shallow crustal earthquakes in Europe. <i>Bulletin of Earthquake Engineering, 18</i>(9), 4091–4125. https://doi.org/10.1007/s10518-020-00869-1
+Kuehn, N., Bozorgnia, Y., Campbell, K. W., &amp; Gregor, N. (2020). <i>Partially non-ergodic ground-motion model for subduction regions using the NGA Subduction database</i> (PEER Report 2020/04). PEER_. https://doi.org/10.55461/nzzw1930
+Luco, N., Ellingwood, B. R., Hamburger, R. O., Hooper, J. D., Kimball, J. K., &amp; Kircher, C. A. (2007). Risk-targeted versus current seismic design maps for the conterminous United States. In <i>Proceedings of the 2007 Convention of the Structural Engineers Association of California (SEAOC)</i>. Structural Engineers Association of California.
+Marzocchi, W., Taroni, M., &amp; Selva, J. (2015). Accounting for epistemic uncertainty in PSHA: Logic tree and ensemble modeling. BSSA_, <i>105</i>(4), 2151–2159. https://doi.org/10.1785/0120140131
+Marzocchi, W., Zechar, J. D., &amp; Jordan, T. H. (2012). Bayesian forecast evaluation and ensemble earthquake forecasting. BSSA_, <i>102</i>(6), 2574–2584. https://doi.org/10.1785/0120110327
+Meletti, C., Marzocchi, W., D’Amico, V., Lanzano, G., Luzi, L., Martinelli, F., Pace, B., Rovida, A., Taroni, M., Visini, F., Akinci, A., &amp; MPS Working Group. (2021). The new Italian seismic hazard model (MPS19). <i>Annals of Geophysics, 64</i>(1), Article SE112. https://doi.org/10.4401/ag-8579
+Pagani, M., Monelli, D., Weatherill, G., Danciu, L., Crowley, H., Silva, V., Henshaw, P., Butler, L., Nastasi, M., Panzeri, L., Simionato, M., &amp; Vigano, D. (2014). OpenQuake engine: An open hazard (and risk) software for the Global Earthquake Model. SRL_, <i>85</i>(3), 692–702. https://doi.org/10.1785/0220130087
+Parker, G. A., Stewart, J. P., Boore, D. M., Atkinson, G. M., &amp; Hassani, B. (2020). <i>NGA-Subduction global ground-motion models with regional adjustment factors</i> (PEER Report 2020/03). PEER_. https://doi.org/10.55461/inke2546
+Sawires, R., Peláez, J. A., AlHamaydeh, M., &amp; Henares, J. (2019). A state-of-the-art seismic source model for the United Arab Emirates. <i>Journal of Asian Earth Sciences, 186</i>, Article 104063. https://doi.org/10.1016/j.jseaes.2019.104063
+Sawires, R., Peláez, J. A., &amp; Hamdache, M. (2020). Probabilistic seismic hazard assessment for United Arab Emirates, Qatar and Bahrain. <i>Applied Sciences, 10</i>(21), Article 7901. https://doi.org/10.3390/app10217901
+Schorlemmer, D., Gerstenberger, M. C., Wiemer, S., Jackson, D. D., &amp; Rhoades, D. A. (2007). Earthquake likelihood model testing. SRL_, <i>78</i>(1), 17–29. https://doi.org/10.1785/gssrl.78.1.17
+Scordilis, E. M. (2006). Empirical global relations converting M<sub>S</sub> and m<sub>b</sub> to moment magnitude. <i>Journal of Seismology, 10</i>(2), 225–236. https://doi.org/10.1007/s10950-006-9012-4
+Shahvar, M. P., Zare, M., &amp; Castellaro, S. (2013). A unified seismic catalog for the Iranian plateau (1900–2011). SRL_, <i>84</i>(2), 233–249. https://doi.org/10.1785/0220120144
+Sigbjörnsson, R., &amp; Elnashai, A. S. (2006). Hazard assessment of Dubai, United Arab Emirates, for close and distant earthquakes. <i>Journal of Earthquake Engineering, 10</i>(5), 749–773. https://doi.org/10.1080/13632460609350617
+Stepp, J. C. (1971). <i>An investigation of earthquake risk in the Puget Sound area by use of the type I distribution of largest extremes</i> [Doctoral dissertation, Pennsylvania State University].
+Styron, R., &amp; Pagani, M. (2020). The GEM Global Active Faults Database. <i>Earthquake Spectra, 36</i>(1_suppl), 160–180. https://doi.org/10.1177/8755293020944182
+Vernant, P., Nilforoushan, F., Hatzfeld, D., Abbassi, M. R., Vigny, C., Masson, F., Nankali, H., Martinod, J., Ashtiani, A., Bayer, R., Tavakoli, F., &amp; Chéry, J. (2004). Present-day crustal deformation and plate kinematics in the Middle East constrained by GPS measurements in Iran and northern Oman. <i>Geophysical Journal International, 157</i>(1), 381–398. https://doi.org/10.1111/j.1365-246X.2004.02222.x
+Wells, D. L., &amp; Coppersmith, K. J. (1994). New empirical relationships among magnitude, rupture length, rupture width, rupture area, and surface displacement. BSSA_, <i>84</i>(4), 974–1002. https://doi.org/10.1785/BSSA0840040974
+Youngs, R. R., &amp; Coppersmith, K. J. (1985). Implications of fault slip rates and earthquake recurrence models to probabilistic seismic hazard estimates. BSSA_, <i>75</i>(4), 939–964.
+Zafarani, H., Luzi, L., Lanzano, G., &amp; Soghrat, M. R. (2018). Empirical equations for the prediction of PGA and pseudo spectral accelerations using Iranian strong-motion data. <i>Journal of Seismology, 22</i>(1), 263–285. https://doi.org/10.1007/s10950-017-9704-y
+Zechar, J. D., Gerstenberger, M. C., &amp; Rhoades, D. A. (2010). Likelihood-based tests for evaluating space–rate–magnitude earthquake forecasts. BSSA_, <i>100</i>(3), 1184–1195. https://doi.org/10.1785/0120090192
+Zhao, J. X., Zhang, J., Asano, A., Ohno, Y., Oouchi, T., Takahashi, T., Ogawa, H., Irikura, K., Thio, H. K., Somerville, P. G., Fukushima, Y., &amp; Fukushima, Y. (2006). Attenuation relations of strong ground motion in Japan using site classification based on predominant period. BSSA_, <i>96</i>(3), 898–913. https://doi.org/10.1785/0120050122'''
+REFS = REFS.replace('BSSA_, ', '<i>Bulletin of the Seismological Society of America,</i> ').replace(
+    'SRL_, ', '<i>Seismological Research Letters,</i> ').replace(
+    'PEER_.', 'Pacific Earthquake Engineering Research Center, University of California, Berkeley.')
+H.append('<div class="refs"><h1>References</h1>' + ''.join(
+    '<p class="ref">%s</p>' % r for r in REFS.split('\n')) + '</div>')
+H.append('<h1>Appendix A. GEM/EMME Faults Used in Models B and D</h1>')
+H.append(table(t_app, 'Parameters of the 40 GEM/EMME faults (truncated Gutenberg–Richter, M<sub>w</sub> 6.5–M<sub>max</sub>, seismic coupling %.2f).' % CPL, 'A1'))
+H.append(APPB)
 H.append('</body></html>')
 from make_front_back import front, back
 _doc = ''.join(H)
+for _k, _v in {'r200ad': 100 * BN['r200_ad'], 'r200oth': 100 * BN['r200_oth'], 'zad1': 100 * (1 - BN['zcut_ad'][0]),
+               'zad2': 100 * (1 - BN['zcut_ad'][2]), 'zoth': 100 * (1 - BN['zcut_oth_long']),
+               'b1': 100 * (BN['beta57'][0] - 1), 'b2': 100 * (BN['beta57'][1] - 1)}.items():
+    _doc = _doc.replace('@@%s@@' % _k, ('%.0f' % _v).replace('-', '−'))
 _doc = _doc.replace('<h1>3. Data and Methodology</h1>', front(WORK) + '<h1>3. Data and Methodology</h1>', 1)
 _doc = _doc.replace('<div class="refs">', back(WORK) + '<div class="refs">', 1)
+
+
+# ------------------------------------------------------------- journal style
+# APA 7 in-text citations, Title Case headings, no space before "%"
+SMALL = {'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'for', 'to', 'from', 'with',
+         'by', 'at', 'as', 'vs', 'per'}
+NAME = r"[A-Z][A-Za-zÀ-ÿ'’\-]+"
+
+
+def apa_paren(m):
+    t = m.group(0)
+    if not re.search(NAME + r"(?: et al\.)?,? \d{4}[a-z]?\b", t):
+        return t
+    t = re.sub(r'\(e\.g\. ', '(e.g., ', t)
+    t = re.sub('(' + NAME + r') and (' + NAME + r' \d{4})', r'\1 &amp; \2', t)
+    t = re.sub(r'(' + NAME + r'|et al\.) (\d{4}[a-z]?)\b', r'\1, \2', t)
+    # several works in one parenthesis: alphabetical order (APA 7, 8.12)
+    cite = re.compile('^(?:e\\.g\\., )?' + NAME + r"(?: (?:&|et al\.) ?" + NAME + r')?(?: et al\.)?, \d{4}[a-z]?$')
+    seg = t[1:-1].replace('&amp;', '&').split('; ')
+    idx = [i for i, x in enumerate(seg) if cite.match(x)]
+    if len(idx) > 1:
+        pre = 'e.g., ' if seg[idx[0]].startswith('e.g., ') else ''
+        srt = sorted((seg[i][len('e.g., '):] if seg[i].startswith('e.g., ') else seg[i]) for i in idx)
+        for k, i in enumerate(idx):
+            seg[i] = (pre if k == 0 else '') + srt[k]
+        t = '(' + '; '.join(seg).replace('&', '&amp;') + ')'
+    return t
+
+
+def title_case(m):
+    tag, inner = m.group(1), m.group(2)
+    words = inner.split(' ')
+    out = []
+    cap = lambda p: p[:1].upper() + p[1:] if p[:1].islower() else p
+    for i, w in enumerate(words):
+        lead = '(' if w.startswith('(') else ''
+        core = w[len(lead):]
+        if core.startswith('<') or not core[:1].isalpha() or (i > 1 and core in SMALL):
+            out.append(w)
+            continue
+        # every part of a hyphenated compound is capitalised (Logic-Tree)
+        out.append(lead + '-'.join(cap(p) for p in core.split('-')))
+    return '<%s>%s</%s>' % (tag, ' '.join(out), tag)
+
+
+body, refs_part = _doc.split('<div class="refs">', 1)
+body = body.replace('(ASCE 2017)', '(American Society of Civil Engineers [ASCE], 2017)')
+body = body.replace('Sigbjornsson', 'Sigbjörnsson')
+body = re.sub(r'\([^()]{0,400}\)', apa_paren, body)
+_doc = body + '<div class="refs">' + refs_part
+_doc = re.sub(r'<(h[123])>(.*?)</\1>', title_case, _doc)
+_doc = re.sub(r'(\d) %', r'\1%', _doc)
+_left = [body[mm.start() - 80:mm.end() + 5] for mm in re.finditer(NAME + r' et al\. \d{4}', body)]
+assert not _left, 'citation not converted: %s' % _left
 open(os.path.join(OUT, 'Methodology_UAE_PSHA_2026.html'), 'w', encoding='utf8').write(_doc)
 print('written')

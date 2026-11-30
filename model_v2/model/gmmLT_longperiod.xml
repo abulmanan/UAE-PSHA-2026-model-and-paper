@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nrml xmlns:gml="http://www.opengis.net/gml"
+      xmlns="http://openquake.org/xmlns/nrml/0.5">
+<logicTree logicTreeID="gmmLT">
+
+    <!-- Active Shallow Crust (Sh-01..Sh-10).
+         Sawires et al. (2020): Zafarani 2018 / Farajpour 2019 / ASK14 at 1/3.
+         Farajpour 2019 is not implemented in OpenQuake; its weight is given
+         to a regionally-adjustable backbone (Kotha et al. 2020, ESHM20) with
+         three anelastic-attenuation branches (c3 = mean -/+ 1.2816 tau_c3),
+         capturing path uncertainty for long Zagros/Makran -> UAE distances. -->
+        <logicTreeBranchSet branchSetID="bs_asc" uncertaintyType="gmpeModel"
+                applyToTectonicRegionType="Active Shallow Crust">
+            <logicTreeBranch branchID="asc_ask">
+                <uncertaintyModel>AbrahamsonEtAl2014</uncertaintyModel>
+                <uncertaintyWeight>0.4925</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="asc_k20_lo">
+                <uncertaintyModel>[KothaEtAl2020ESHM20]
+                c3_epsilon = -1.2816</uncertaintyModel>
+                <uncertaintyWeight>0.1015</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="asc_k20_ce">
+                <uncertaintyModel>[KothaEtAl2020ESHM20]
+                c3_epsilon = 0.0</uncertaintyModel>
+                <uncertaintyWeight>0.3045</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="asc_k20_hi">
+                <uncertaintyModel>[KothaEtAl2020ESHM20]
+                c3_epsilon = 1.2816</uncertaintyModel>
+                <uncertaintyWeight>0.1015</uncertaintyWeight>
+            </logicTreeBranch>
+        </logicTreeBranchSet>
+
+    <!-- NEW: Subduction Interface (Makran megathrust): NGA-Sub generation -->
+        <logicTreeBranchSet branchSetID="bs_sif" uncertaintyType="gmpeModel"
+                applyToTectonicRegionType="Subduction Interface">
+            <logicTreeBranch branchID="sif_p20">
+                <uncertaintyModel>ParkerEtAl2020SInter</uncertaintyModel>
+                <uncertaintyWeight>0.34</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="sif_k20">
+                <uncertaintyModel>KuehnEtAl2020SInter</uncertaintyModel>
+                <uncertaintyWeight>0.33</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="sif_ag20">
+                <uncertaintyModel>AbrahamsonGulerce2020SInter</uncertaintyModel>
+                <uncertaintyWeight>0.33</uncertaintyWeight>
+            </logicTreeBranch>
+        </logicTreeBranchSet>
+
+    <!-- Intermediate-depth zones IN-01, IN-02.
+         Sawires et al. (2020): Zhao et al. (2006) only, weight 1.0.
+         Here: Zhao 2006 retained plus NGA-Sub generation in-slab models. -->
+        <logicTreeBranchSet branchSetID="bs_slab" uncertaintyType="gmpeModel"
+                applyToTectonicRegionType="Subduction IntraSlab">
+            <logicTreeBranch branchID="slab_p20">
+                <uncertaintyModel>ParkerEtAl2020SSlab</uncertaintyModel>
+                <uncertaintyWeight>0.3333</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="slab_k20">
+                <uncertaintyModel>KuehnEtAl2020SSlab</uncertaintyModel>
+                <uncertaintyWeight>0.3333</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="slab_ag20">
+                <uncertaintyModel>AbrahamsonGulerce2020SSlab</uncertaintyModel>
+                <uncertaintyWeight>0.3334</uncertaintyWeight>
+            </logicTreeBranch>
+        </logicTreeBranchSet>
+
+</logicTree>
+</nrml>

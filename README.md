@@ -59,9 +59,9 @@ Total: 4 × 9 × 60 = **2,160 branches**.
 | `2_UAE2026_UAE_map_10chunks.zip` | **Run 2.** 2,810 sites with site V<sub>S30</sub> (GEM 2026 site model), split into 10 jobs (see the engine note below). Unzip it into its own folder and run `run_map_chunks.bat`. Corrected 2026-11-28: the jobs now use `site_model_file`, see the erratum below. 2-3 h. |
 | `postprocess.py`, `cities_order.csv` | Scenarios, ensemble, tornado and risk-targeted spectra from run 1. |
 | `results_cities_run71/` | Results of run 1 already computed (calc 71, 2026-11-27). |
-| `results_design_values/` | **Final design values (rock):** see the list below. |
+| `results_design_values/` | Design values (rock) of the original ComCat-catalogue model: see the list below. **Superseded by `catalogue_rebuild/results_design_values_merged/`** (same files, merged-catalogue model), which the paper now uses. |
 | `make_design_values.py`, `make_design_maps.py` | Produce `results_design_values` from the city run and from the rock-grid chunk runs. |
-| `paper_methodology/` | The paper text (`UAE_PSHA_2026_Methodology_and_Results.docx`), its figures, and the scripts that build them. |
+| `paper_methodology/` | The paper (`UAE_PSHA_2026_Full_Paper.docx`, built from `Methodology_UAE_PSHA_2026.html`), its figures (PNG 600 dpi + vector PDF), and the scripts that build them: `make_paper_figures.py` (Figs. 1-7) and `make_results_figures.py` (result figures, from the R1-R6 and postprocess tables) in the common style of `paper_style.py`, then `make_paper_doc.py` (text and tables). Rebuilt 2026-11-30 on the merged-catalogue model. |
 | `catalogue_rebuild/` | Catalogue rebuilt on the Sawires et al. (2019) multi-agency backbone with a ComCat margin, the source models and weights re-derived from it, and the city and grid hazard on that model. See its README. |
 
 Contents of `results_design_values/`:

@@ -4,6 +4,30 @@
 <sourceModel name="D: Sawires zones + faults">
 <!-- zones truncated at Mw 6.5 + EMME faults (coupling 0.645) -->
 <sourceGroup name="Active Shallow Crust" tectonicRegion="Active Shallow Crust">
+    <simpleFaultSource id="F_BAR_Dibba" name="Dibba (Barakat 2024)">
+        <simpleFaultGeometry>
+            <gml:LineString><gml:posList>56.8200 26.3000 56.3800 25.7600 56.0000 25.2900 55.6700 24.6500 55.3000 24.0500</gml:posList></gml:LineString>
+            <dip>90.0</dip>
+            <upperSeismoDepth>0.0</upperSeismoDepth>
+            <lowerSeismoDepth>20.0</lowerSeismoDepth>
+        </simpleFaultGeometry>
+        <magScaleRel>WC1994</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.74" totalMomentRate="5.2674e+16" binWidth="0.1"/>
+        <rake>0.0</rake>
+    </simpleFaultSource>
+    <simpleFaultSource id="F_BAR_OmanRangeFrontal" name="OmanRangeFrontal (Barakat 2024)">
+        <simpleFaultGeometry>
+            <gml:LineString><gml:posList>56.0700 25.9300 56.0100 25.3100 55.9200 24.2600 56.0800 23.6400 56.8100 22.4800</gml:posList></gml:LineString>
+            <dip>90.0</dip>
+            <upperSeismoDepth>0.0</upperSeismoDepth>
+            <lowerSeismoDepth>20.0</lowerSeismoDepth>
+        </simpleFaultGeometry>
+        <magScaleRel>WC1994</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.60" totalMomentRate="1.2098e+17" binWidth="0.1"/>
+        <rake>0.0</rake>
+    </simpleFaultSource>
 <areaSource
         id="Sh-01"
         name="Sh-01"
@@ -866,7 +890,7 @@
         <truncGutenbergRichterMFD aValue="4.0661" bValue="1.0" maxMag="7.55" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR30" name="F_ME_IR30">
+    <simpleFaultSource id="F_ME_IR30_2" name="F_ME_IR30_2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>54.0098 28.8726 54.0495 28.8495 54.0956 28.8334 54.1469 28.8033 54.2178 28.8145 54.3204 28.8100 54.4060 28.7775 54.4528 28.7606 54.5035 28.7463 54.5528 28.7333 54.5905 28.7191 54.6398 28.7009 54.6762 28.6827 54.7178 28.6671 54.7619 28.6476 54.7970 28.6320 54.8451 28.6125 54.8788 28.5996 54.9230 28.5840 54.9620 28.5619 55.0138 28.5531</gml:posList></gml:LineString>
             <dip>45.0</dip>

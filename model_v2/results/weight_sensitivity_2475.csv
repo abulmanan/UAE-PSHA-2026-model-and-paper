@@ -1,0 +1,65 @@
+case,city,PGA,SA(0.2),SA(1.0),SA(3.0),PGA_ratio,SA(0.2)_ratio,SA(1.0)_ratio,SA(3.0)_ratio
+C0 test-based v2 | M0 test-based (published priors),AbuDhabi,0.0382,0.1063,0.0423,0.0124,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),Dubai,0.0783,0.2084,0.0707,0.0203,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),Sharjah,0.1026,0.2681,0.0794,0.0219,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),Ajman,0.124,0.3153,0.0853,0.023,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),UmmAlQuwain,0.1619,0.4019,0.097,0.0248,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),RasAlKhaimah,0.1961,0.4763,0.1192,0.0303,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),Fujairah,0.1791,0.4168,0.1052,0.0279,1.0,1.0,1.0,1.0
+C0 test-based v2 | M0 test-based (published priors),AlAin,0.1161,0.2777,0.0737,0.0212,1.0,1.0,1.0,1.0
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),AbuDhabi,0.0381,0.106,0.042,0.0123,0.997,0.997,0.993,0.992
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),Dubai,0.0782,0.2084,0.0703,0.0201,0.999,1.0,0.994,0.99
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),Sharjah,0.1035,0.2705,0.0792,0.0217,1.009,1.009,0.997,0.991
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),Ajman,0.1261,0.3205,0.0853,0.0227,1.017,1.016,1.0,0.987
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),UmmAlQuwain,0.1637,0.4071,0.0971,0.0246,1.011,1.013,1.001,0.992
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),RasAlKhaimah,0.1993,0.4841,0.1189,0.0299,1.016,1.016,0.997,0.987
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),Fujairah,0.1831,0.4246,0.1047,0.0273,1.022,1.019,0.995,0.978
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),AlAin,0.1123,0.2681,0.0698,0.02,0.967,0.965,0.947,0.943
+C2 equal | M0 test-based (published priors),AbuDhabi,0.0382,0.1063,0.0423,0.0124,1.0,1.0,1.0,1.0
+C2 equal | M0 test-based (published priors),Dubai,0.0783,0.2084,0.0707,0.0203,1.0,1.0,1.0,1.0
+C2 equal | M0 test-based (published priors),Sharjah,0.1027,0.2683,0.0795,0.0219,1.001,1.001,1.001,1.0
+C2 equal | M0 test-based (published priors),Ajman,0.1241,0.3156,0.0854,0.023,1.001,1.001,1.001,1.0
+C2 equal | M0 test-based (published priors),UmmAlQuwain,0.162,0.4022,0.097,0.0248,1.001,1.001,1.0,1.0
+C2 equal | M0 test-based (published priors),RasAlKhaimah,0.1964,0.477,0.1192,0.0303,1.002,1.001,1.0,1.0
+C2 equal | M0 test-based (published priors),Fujairah,0.1795,0.4176,0.1052,0.0279,1.002,1.002,1.0,1.0
+C2 equal | M0 test-based (published priors),AlAin,0.1156,0.2764,0.0734,0.0212,0.996,0.995,0.996,1.0
+C0 test-based v2 | M1 equal priors,AbuDhabi,0.0388,0.1073,0.044,0.0135,1.016,1.009,1.04,1.089
+C0 test-based v2 | M1 equal priors,Dubai,0.0813,0.2137,0.0745,0.022,1.038,1.025,1.054,1.084
+C0 test-based v2 | M1 equal priors,Sharjah,0.1065,0.2751,0.0839,0.0238,1.038,1.026,1.057,1.087
+C0 test-based v2 | M1 equal priors,Ajman,0.1284,0.3238,0.0903,0.025,1.035,1.027,1.059,1.087
+C0 test-based v2 | M1 equal priors,UmmAlQuwain,0.1667,0.4116,0.1027,0.027,1.03,1.024,1.059,1.089
+C0 test-based v2 | M1 equal priors,RasAlKhaimah,0.2084,0.5027,0.1299,0.0336,1.063,1.055,1.09,1.109
+C0 test-based v2 | M1 equal priors,Fujairah,0.1949,0.4514,0.1197,0.0322,1.088,1.083,1.138,1.154
+C0 test-based v2 | M1 equal priors,AlAin,0.1186,0.2827,0.0794,0.0235,1.022,1.018,1.077,1.108
+C0 test-based v2 | M2 uniform coupling prior,AbuDhabi,0.0382,0.1062,0.0423,0.0124,1.0,0.999,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,Dubai,0.0783,0.2084,0.0706,0.0203,1.0,1.0,0.999,1.0
+C0 test-based v2 | M2 uniform coupling prior,Sharjah,0.1026,0.2681,0.0794,0.0219,1.0,1.0,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,Ajman,0.124,0.3153,0.0853,0.023,1.0,1.0,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,UmmAlQuwain,0.1619,0.4019,0.097,0.0248,1.0,1.0,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,RasAlKhaimah,0.1962,0.4763,0.1192,0.0303,1.001,1.0,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,Fujairah,0.1791,0.4167,0.1052,0.0279,1.0,1.0,1.0,1.0
+C0 test-based v2 | M2 uniform coupling prior,AlAin,0.1161,0.2776,0.0737,0.0212,1.0,1.0,1.0,1.0
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,AbuDhabi,0.0383,0.1064,0.0424,0.0125,1.003,1.001,1.002,1.008
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,Dubai,0.0785,0.2088,0.0709,0.0203,1.003,1.002,1.003,1.0
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,Sharjah,0.1029,0.2686,0.0797,0.022,1.003,1.002,1.004,1.005
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,Ajman,0.1243,0.3159,0.0856,0.0231,1.002,1.002,1.004,1.004
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,UmmAlQuwain,0.1622,0.4026,0.0973,0.0249,1.002,1.002,1.003,1.004
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,RasAlKhaimah,0.1967,0.4775,0.1196,0.0304,1.003,1.003,1.003,1.003
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,Fujairah,0.18,0.4188,0.1058,0.0281,1.005,1.005,1.006,1.007
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,AlAin,0.1164,0.2782,0.0742,0.0214,1.003,1.002,1.007,1.009
+C0 test-based v2 | M4 1945 event excluded,AbuDhabi,0.0379,0.1057,0.0415,0.0119,0.992,0.994,0.981,0.96
+C0 test-based v2 | M4 1945 event excluded,Dubai,0.0766,0.2055,0.0687,0.0193,0.978,0.986,0.972,0.951
+C0 test-based v2 | M4 1945 event excluded,Sharjah,0.1005,0.2643,0.077,0.0209,0.98,0.986,0.97,0.954
+C0 test-based v2 | M4 1945 event excluded,Ajman,0.1216,0.3107,0.0827,0.0219,0.981,0.985,0.97,0.952
+C0 test-based v2 | M4 1945 event excluded,UmmAlQuwain,0.1592,0.3965,0.0939,0.0236,0.983,0.987,0.968,0.952
+C0 test-based v2 | M4 1945 event excluded,RasAlKhaimah,0.189,0.4602,0.1133,0.0285,0.964,0.966,0.951,0.941
+C0 test-based v2 | M4 1945 event excluded,Fujairah,0.1703,0.3981,0.0974,0.0256,0.951,0.955,0.926,0.918
+C0 test-based v2 | M4 1945 event excluded,AlAin,0.1149,0.2752,0.0708,0.0201,0.99,0.991,0.961,0.948
+C0 test-based v2 | M5 priors only,AbuDhabi,0.0386,0.1068,0.0432,0.013,1.01,1.005,1.021,1.048
+C0 test-based v2 | M5 priors only,Dubai,0.0804,0.2119,0.0731,0.0213,1.027,1.017,1.034,1.049
+C0 test-based v2 | M5 priors only,Sharjah,0.1053,0.2729,0.0825,0.0232,1.026,1.018,1.039,1.059
+C0 test-based v2 | M5 priors only,Ajman,0.127,0.321,0.0887,0.0243,1.024,1.018,1.04,1.057
+C0 test-based v2 | M5 priors only,UmmAlQuwain,0.1652,0.4085,0.1009,0.0263,1.02,1.016,1.04,1.06
+C0 test-based v2 | M5 priors only,RasAlKhaimah,0.2059,0.4972,0.1274,0.0327,1.05,1.044,1.069,1.079
+C0 test-based v2 | M5 priors only,Fujairah,0.1904,0.4409,0.1151,0.0307,1.063,1.058,1.094,1.1
+C0 test-based v2 | M5 priors only,AlAin,0.1173,0.28,0.0767,0.0224,1.01,1.008,1.041,1.057

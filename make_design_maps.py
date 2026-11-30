@@ -63,10 +63,23 @@ def main(calc, out=None):
     em = gpd.read_file(WORLD, layer='states_provinces')
     em = em[(em.iso_a2 == 'AE') & em.name.isin(list(EMIRATES))].copy()
     em['Emirate'] = em.name.map(EMIRATES)
-    pts = gpd.GeoDataFrame(g, geometry=gpd.points_from_xy(g.lon, g.lat), crs='EPSG:4326')
-    j = gpd.sjoin_nearest(pts, em[['Emirate', 'geometry']].to_crs('EPSG:4326'),
-                          how='left', max_distance=0.1)
-    g['Emirate'] = j.groupby(level=0).Emirate.first().values
+    # Emirate of each grid site, in metres (UTM 40N): a site on the land of
+    # another country (Oman incl. Musandam and Madha, Saudi Arabia, Qatar,
+    # Iran) is outside the UAE; otherwise it belongs to the emirate that
+    # contains it or lies within 5 km of it (coarse coastlines, near-shore
+    # sites); farther offshore it is outside the UAE.
+    utm = 'EPSG:32640'
+    pts = gpd.GeoDataFrame(g, geometry=gpd.points_from_xy(g.lon, g.lat), crs='EPSG:4326').to_crs(utm)
+    cty = gpd.read_file(WORLD, layer='countries')
+    other = cty[cty.iso_a2.isin(['OM', 'SA', 'QA', 'IR'])].to_crs(utm)
+    on_other = gpd.sjoin(pts, other[['iso_a2', 'geometry']], how='left', predicate='within')
+    on_other = on_other.groupby(level=0).iso_a2.first().map(
+        {'OM': 'Oman', 'SA': 'Saudi Arabia', 'QA': 'Qatar', 'IR': 'Iran'}).values
+    j = gpd.sjoin_nearest(pts, em[['Emirate', 'geometry']].to_crs(utm), how='left',
+                          max_distance=5000., distance_col='d_m')
+    near = j.groupby(level=0).Emirate.first().values
+    g['Emirate'] = np.where(pd.notna(on_other), 'Outside the UAE (' + pd.Series(on_other).fillna('').astype(str) + ')',
+                            np.where(pd.isna(near), 'Outside the UAE (sea)', near))
     g.round(4).to_csv(os.path.join(out, 'R5_grid_values_rock.csv'), index=False)
     keys = ['PGA_475', 'PGA_975', 'PGA_2475', 'S_S', 'S_1']
     summ = g.groupby('Emirate')[keys].agg(['min', 'mean', 'max'])

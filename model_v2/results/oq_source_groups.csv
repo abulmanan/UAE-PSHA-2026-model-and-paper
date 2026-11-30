@@ -1,0 +1,15 @@
+grp_id,n_sources,example
+0,1065,IN-01
+1,1522,F_BAR_Dibba
+2,1546,BG00000
+3,1506,AS00000
+4,546,Sh-02!D_zones_faults
+5,241,MKRN_AREA
+6,1,MKRN_WE!mk_full_c005
+7,1,MKRN_WE!mk_full_c015
+8,1,MKRN_WE!mk_full_c030
+9,1,MKRN_LINE!mk_line_c005
+10,1,MKRN_LINE!mk_line_c015
+11,1,MKRN_LINE!mk_line_c030
+12,2,MKRN_E!mk_seg_c005
+13,2,MKRN_E!mk_seg_c015

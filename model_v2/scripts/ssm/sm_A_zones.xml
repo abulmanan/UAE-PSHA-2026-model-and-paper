@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5"
+      xmlns:gml="http://www.opengis.net/gml">
+<sourceModel name="A: Sawires zones">
+<!-- Sawires et al. (2019) zones with their published geometry, activity rates, b and Mmax (Sh-08 Mmax 6.5) -->
+<sourceGroup name="Active Shallow Crust" tectonicRegion="Active Shallow Crust">
+<areaSource
+        id="Sh-01"
+        name="Sh-01"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+50.32888 29.20805 50.683805 28.808135 51.009963 28.404716 51.291766 28.072851 51.304117 28.05769 51.444389 27.885498 51.829867 27.585145 52.455495 27.099083 53.133144 26.740472 54.061134 26.44304 54.691691 26.330015 55.161634 26.270529 55.719411 26.222209 55.583701 25.72452 55.559792 25.518711 54.851629 25.294113 53.833181 25.289001 52.707517 25.503659 51.799454 25.925757 50.992105 26.57391 49.892794 27.651806 48.714961 28.686871 48.368035 29.229389 49.100864 29.880868 49.43732 30.182855 49.68594 29.911559
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    24.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.9013" bValue="0.87" maxMag="6.00" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="17.2" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-02"
+        name="Sh-02"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+51.35 29.42 51.546365 29.196722 51.886807 28.798141 52.016559 28.672327 52.330149 28.37486 52.666199 28.126366 53.35 27.72 53.960245 27.477629 54.33 27.38 54.8435 27.258719 55.491955 27.172858 56.020599 27.113106 56.58511 27.060325 56.31 26.85 56.046556 26.557254 55.719411 26.222209 55.161634 26.270529 54.668065 26.33425 54.061134 26.44304 53.133144 26.740472 52.455495 27.099083 51.444389 27.885498 51.304117 28.05769 50.710387 28.777394 50.144315 29.410002 49.43732 30.182855 48.764406 31.026024 49.330718 31.026024 49.999902 31.007025 50.28 30.59 50.62 30.18 50.989022 29.775222
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    32.2
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="4.3875" bValue="0.86" maxMag="6.85" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="17.7" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-03"
+        name="Sh-03"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+52.323128 29.670089 52.603655 29.331844 52.954875 28.945543 53.212447 28.631308 53.482583 28.479405 54.03 28.32 54.582426 28.137121 55.09282 27.994353 55.626571 27.937464 56.16 27.93 56.79 27.92 57.188039 28.034406 57.781809 28.338043 58.121611 28.200045 58.482038 27.650516 57.762083 27.248547 57.161653 27.065922 56.58511 27.060325 56.117948 27.102416 55.567268 27.162886 54.8435 27.258719 54.41662 27.359542 53.960245 27.477629 53.35 27.72 52.666199 28.126366 52.330149 28.37486 51.899108 28.783739 51.500294 29.250661 51.284011 29.484936 50.968503 29.79773 50.692381 30.100606 50.416467 30.425437 50.28 30.59 49.999902 31.007025 50.965908 30.989262 51.72861 30.248835 51.781115 30.204109 52.051173 29.923744
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    30.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.8396" bValue="0.73" maxMag="6.85" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="20.0" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-04"
+        name="Sh-04"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+55.61416 28.606068 55.859245 28.591791 56.125744 28.608447 56.444592 28.64176 56.813334 28.793878 57.322911 28.566435 57.781809 28.338043 57.188039 28.034406 56.79 27.92 56.095894 27.930897 55.572485 27.934403 55.09282 27.994353 54.553421 28.146723 54.03 28.32 53.482583 28.479405 53.212447 28.631308 52.954875 28.945543 52.603655 29.331844 52.323128 29.670089 52.233249 29.75392 52.13668 29.84399 52.051173 29.923744 51.781115 30.204109 51.72861 30.248835 51.349773 30.616609 50.965908 30.989262 51.866477 30.996609 51.987773 30.85058 52.14 30.67 52.372973 30.415633 52.734315 30.078692 53.355559 29.588122 53.970445 29.268127 54.805144 28.858291 55.281036 28.670313 55.414286 28.637001
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    30.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="4.8423" bValue="1.00" maxMag="6.65" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="18.0" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-05"
+        name="Sh-05"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+59.745737 28.133634 60.285073 27.398691 59.564097 27.53385 58.952337 27.648534 58.707527 27.649566 58.482038 27.650516 58.121611 28.200045 57.781809 28.338043 57.322911 28.566435 56.71 28.84 55.698929 29.518219 55.496674 29.863241 56.346334 31.102599 57.966555 31.080389 58.424828 30.062569 58.855305 29.358793
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    25.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.8147" bValue="0.82" maxMag="7.40" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="90.0" probability="1.0" rake="0.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="14.0" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-06"
+        name="Sh-06"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+58.269194 26.806919 57.558687 25.086569 57.314792 25.270977 57.124544 25.584433 57.112573 26.349 57.065431 27.062258 57.161653 27.065922 57.762083 27.248547 58.099647 27.437017 58.30342 27.55079 58.482038 27.650516
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    29.2
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.3534" bValue="0.82" maxMag="6.35" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="90.0" probability="1.0" rake="0.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="19.1" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-07"
+        name="Sh-07"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+62.277656 27.058206 62.933411 26.917792 62.577993 26.463325 62.171105 26.08499 61.753052 25.803329 61.257392 25.670964 60.874858 25.411285 60.795554 24.981214 60.725404 24.668404 60.681729 24.19546 60.099951 24.291829 59.493188 24.427458 58.944723 24.545241 58.022681 24.86052 57.558687 25.086569 58.269194 26.806919 58.482038 27.650516 58.952337 27.648534 60.285073 27.398691 61.102418 27.188108
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    35.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.6121" bValue="0.83" maxMag="6.20" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="90.0" probability="1.0" rake="0.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="17.4" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-08"
+        name="Sh-08"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+62.933411 26.917792 63.69515 26.784552 64.652883 26.736963 65.479746 26.808346 66.150689 26.91459 66.052263 24.9523 65.760361 24.741148 65.378054 24.495565 64.77464 24.24067 63.766754 24.118537 62.633125 24.014621 62.228617 24.032467 61.223485 24.084459 60.681729 24.19546 60.725404 24.668404 60.776816 24.894768 60.874858 25.411285 61.257392 25.670964 61.775826 25.818607 62.171105 26.08499 62.577993 26.463325
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    35.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.5373" bValue="0.76" maxMag="6.50" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="24.0" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-09"
+        name="Sh-09"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+57.128231 25.336392 57.15231 24.973293 57.428836 24.353613 57.925705 23.996705 58.609444 23.633053 59.442068 23.354604 60.290296 22.982123 60.366726 22.697509 59.711087 21.582326 58.733046 21.872129 57.796785 22.289563 57.108922 22.669047 56.253383 23.21052 55.64256 23.931336 55.514598 24.932413 55.550014 25.338375 55.583701 25.72452 55.719411 26.222209 56.046556 26.557254 56.31 26.85 56.58511 27.060325 57.065431 27.062258 57.114629 26.251331
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    25.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="3.2747" bValue="0.84" maxMag="6.20" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="60.0" probability="1.0" rake="-90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="15.1" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+<areaSource
+        id="Sh-10"
+        name="Sh-10"
+        tectonicRegion="Active Shallow Crust"
+        >
+            
+            <areaGeometry>
+                
+                <gml:Polygon>
+                    
+                    <gml:exterior>
+                        
+                        <gml:LinearRing>
+                            
+                            <gml:posList>
+62.852735 20.998583 61.119816 20.991782 61.930639 22.306962 62.833035 23.260055 63.766754 24.118537 64.77464 24.24067 65.388011 24.497367 65.760361 24.741148 66.052263 24.9523 66.009214 23.861306 65.168678 23.258434 64.213467 22.650316 63.466887 21.950207
+</gml:posList>
+                        </gml:LinearRing>
+                    </gml:exterior>
+                </gml:Polygon>
+                <upperSeismoDepth>
+                    0.0
+                </upperSeismoDepth>
+                <lowerSeismoDepth>
+                    29.0
+                </lowerSeismoDepth>
+            </areaGeometry>
+            <magScaleRel>
+                WC1994
+            </magScaleRel>
+            <ruptAspectRatio>
+                1.0
+            </ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="5.1264" bValue="1.11" maxMag="5.90" minMag="4.0"/>
+            <nodalPlaneDist>
+                
+                <nodalPlane dip="45.0" probability="1.0" rake="90.0" strike="0.0"/>
+            </nodalPlaneDist>
+            <hypoDepthDist>
+                
+                <hypoDepth depth="16.9" probability="1.0"/>
+            </hypoDepthDist>
+        </areaSource>
+</sourceGroup>
+<sourceGroup name="Subduction IntraSlab" tectonicRegion="Subduction IntraSlab">
+<areaSource
+    id="IN-01"
+    name="IN-01"
+    tectonicRegion="Subduction IntraSlab"
+    >
+        
+        <areaGeometry>
+            
+            <gml:Polygon>
+                
+                <gml:exterior>
+                    
+                    <gml:LinearRing>
+                        
+                        <gml:posList>
+56.29910 28.76088 57.05101 28.84892 57.53642 28.92030 57.81334 28.74964 58.06942 27.91141 58.05990 27.42981 56.96595 26.91326 56.16770 26.47439 55.75481 26.25049 55.00316 26.20248 53.97125 26.28128 53.04921 26.50138 52.25209 26.84640 51.57989 27.47101 51.11344 27.89556 50.59481 28.74222 49.84846 30.01674 49.22639 31.10465 51.92089 31.09989 51.97203 30.96407 52.62521 30.17190 53.22414 29.62284 53.80103 29.27646 54.40735 29.06517 55.56147 28.81323
+</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+            </gml:Polygon>
+            <upperSeismoDepth>
+                35.0
+            </upperSeismoDepth>
+            <lowerSeismoDepth>
+                58.0
+            </lowerSeismoDepth>
+        </areaGeometry>
+        <magScaleRel>
+            StrasserIntraslab
+        </magScaleRel>
+        <ruptAspectRatio>
+            1.5
+        </ruptAspectRatio>
+        <truncGutenbergRichterMFD aValue="5.1997" bValue="1.03" maxMag="6.80" minMag="4.0"/>
+        <nodalPlaneDist>
+            
+            <nodalPlane dip="90.0" probability="1.0" rake="0.0" strike="0.0"/>
+        </nodalPlaneDist>
+        <hypoDepthDist>
+            
+            <hypoDepth depth="46.0" probability="1.0"/>
+        </hypoDepthDist>
+    </areaSource>
+<areaSource
+    id="IN-02"
+    name="IN-02"
+    tectonicRegion="Subduction IntraSlab"
+    >
+        
+        <areaGeometry>
+            
+            <gml:Polygon>
+                
+                <gml:exterior>
+                    
+                    <gml:LinearRing>
+                        
+                        <gml:posList>
+58.06942 27.91141 57.81334 28.74964 59.41886 28.58339 61.55152 28.36874 62.49222 28.34972 63.47642 28.31035 64.15457 28.35794 64.91600 28.36984 65.64173 28.44122 66.24849 28.51260 66.28948 27.14740 66.27521 25.28428 65.53228 24.70309 65.15913 24.57679 64.54391 24.42899 63.78019 24.34576 62.78176 24.31471 61.77134 24.36639 60.47453 24.47942 59.11824 24.69357 58.22000 24.96721 57.58167 25.19579 57.11901 26.98553 58.05990 27.42981
+</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+            </gml:Polygon>
+            <upperSeismoDepth>
+                35.0
+            </upperSeismoDepth>
+            <lowerSeismoDepth>
+                62.4
+            </lowerSeismoDepth>
+        </areaGeometry>
+        <magScaleRel>
+            StrasserIntraslab
+        </magScaleRel>
+        <ruptAspectRatio>
+            1.5
+        </ruptAspectRatio>
+        <truncGutenbergRichterMFD aValue="3.8365" bValue="0.86" maxMag="7.70" minMag="4.0"/>
+        <nodalPlaneDist>
+            
+            <nodalPlane dip="60.0" probability="1.0" rake="-90.0" strike="0.0"/>
+        </nodalPlaneDist>
+        <hypoDepthDist>
+            
+            <hypoDepth depth="49.4" probability="1.0"/>
+        </hypoDepthDist>
+    </areaSource>
+</sourceGroup>
+</sourceModel>
+</nrml>

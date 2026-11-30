@@ -50,8 +50,12 @@ MTYPE_LABEL = {'3d': 'Makran 3-D', 'line': 'Makran line (Barakat)',
 # weight sets as (crustal model weights, Makran type weights)
 SCENARIOS = {
     'S1 tested (this study)': (None, None),
-    'S2 Sawires-type': ({'A_zones': .5, 'C_adaptive': .5}, {'area': 1.}),
-    'S3 Barakat-type': ({'A_zones': .6, 'D_zones_faults': .4}, {'line': 1.}),
+    # Sawires et al. (2020): Sawires zones 0.4 + El-Hussain zones 0.2 (both area zones -> A),
+    # smoothed seismicity 0.4 (-> C)
+    'S2 Sawires-type': ({'A_zones': .6, 'C_adaptive': .4}, {'area': 1.}),
+    # Barakat et al. (2024), first scenario: area-zone model 0.8 (Makran as area
+    # zones), line-fault model 0.2 (Makran interface as a line fault)
+    'S3 Barakat-type': ({'A_zones': .8, 'D_zones_faults': .2}, {'area': .8, 'line': .2}),
     'S4 Aldama-Bustos-type': ({'A_zones': 1.}, {'3d': 1.}),
     'S5 equal weights': ({c: .25 for c in CRUST}, {t: 1 / 3. for t in MTYPES}),
     'S6 fault-dominant': ({'A_zones': .1, 'B_faults_smoothed': .4,
@@ -254,7 +258,7 @@ def main(calc, out=None):
         d = rt[rt.city == city].set_index('imt')
         ss, s1 = d.loc['SA(0.2)', 'MCER_maxdir'], d.loc['SA(1.0)', 'MCER_maxdir']
         design.append(dict(city=city, PGA_M_2475=d.loc['PGA', 'UHGM_2475'],
-                           Ss=ss, S1=s1, SDS=2 / 3. * ss, SD1=2 / 3. * s1))
+                           Ss=ss, S1=s1))   # S_DS, S_D1 need the site coefficients: make_design_values.py (R4)
     design = pd.DataFrame(design)
     design.round(4).to_csv(os.path.join(out, '4_design_parameters_rock.csv'),
                            index=False)

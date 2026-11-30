@@ -40,7 +40,7 @@ CITY = {'AbuDhabi': 'Abu Dhabi', 'Dubai': 'Dubai', 'Sharjah': 'Sharjah',
         'RasAlKhaimah': 'Ras Al Khaimah', 'Fujairah': 'Fujairah',
         'AlAin': 'Al Ain'}
 POE = {'10% in 50 yr (475 yr)': 475, '5% in 50 yr (975 yr)': 975,
-       '2% in 50 yr (2475 yr, MCE)': 2475}
+       '2% in 50 yr (2475 yr)': 2475}
 
 # ASCE 7-16 Table 11.4-1 (F_a) and 11.4-2 (F_v)
 SS_PTS = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
@@ -51,10 +51,16 @@ FV = {'B': [0.8] * 6, 'C': [1.5, 1.5, 1.5, 1.5, 1.5, 1.4],
       'D': [2.4, 2.2, 2.0, 1.9, 1.8, 1.7]}
 
 
-def sdc(sds, sd1):
-    """Seismic Design Category, Risk Category I, II or III"""
-    a = 'A' if sds < 0.167 else 'B' if sds < 0.33 else 'C' if sds < 0.5 else 'D'
-    b = 'A' if sd1 < 0.067 else 'B' if sd1 < 0.133 else 'C' if sd1 < 0.2 else 'D'
+def sdc(sds, sd1, rc4=False):
+    """Seismic Design Category (ASCE 7-16 Tables 11.6-1 and 11.6-2), the more
+    severe of the S_DS and S_D1 categories; Risk Category I-III, or IV.
+    (S_1 >= 0.75 g, which gives E / F, does not occur in the UAE.)"""
+    if rc4:
+        a = 'A' if sds < 0.167 else 'C' if sds < 0.33 else 'D'
+        b = 'A' if sd1 < 0.067 else 'C' if sd1 < 0.133 else 'D'
+    else:
+        a = 'A' if sds < 0.167 else 'B' if sds < 0.33 else 'C' if sds < 0.5 else 'D'
+        b = 'A' if sd1 < 0.067 else 'B' if sd1 < 0.133 else 'C' if sd1 < 0.2 else 'D'
     return max(a, b)
 
 
@@ -129,7 +135,8 @@ def main(calc, out=None):
                            S_S=r.S_S, S_1=r.S_1, F_a=fa, F_v=fv, S_MS=sms,
                            S_M1=sm1, S_DS=sds, S_D1=sd1,
                            T_0=0.2 * sd1 / sds, T_S=sd1 / sds,
-                           SDC_RiskCat_I_II_III=sdc(sds, sd1)))
+                           SDC_RiskCat_I_II_III=sdc(sds, sd1),
+                           SDC_RiskCat_IV=sdc(sds, sd1, rc4=True)))
     r4 = pd.DataFrame(r4)
     r4.round(3).to_csv(os.path.join(out, 'R4_site_classes_SDS_SD1_SDC.csv'), index=False)
     figures(out, cities, r2, r3, r4, imts)

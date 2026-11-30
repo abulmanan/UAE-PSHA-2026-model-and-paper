@@ -1,0 +1,9 @@
+===== start sens\crust_cut200\job.ini 
+===== end sens\crust_cut200\job.ini 
+===== start sens\trace_ne\job.ini 
+===== end sens\trace_ne\job.ini 
+===== start sens\trace_sw\job.ini 
+===== end sens\trace_sw\job.ini 
+===== start job_longperiod_rlzs.ini 
+===== end job_longperiod_rlzs.ini 
+ALL DONE R2 

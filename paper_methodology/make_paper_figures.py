@@ -34,8 +34,8 @@ COUNTRIES = {'IRAN': (55.5, 32.6), 'SAUDI ARABIA': (47.9, 25.4), 'OMAN': (56.8, 
              'Persian Gulf': (52.3, 25.75)}
 # label anchors of the zones, placed away from the zone boundaries
 ZONE_LABEL = {'Sh-01': (50.2, 27.6), 'Sh-02': (51.1, 28.75), 'Sh-03': (52.25, 29.35),
-              'Sh-04': (53.4, 30.35), 'Sh-05': (59.3, 30.2), 'Sh-06': (57.8, 26.35),
-              'Sh-07': (59.3, 25.75), 'Sh-08': (63.3, 25.35), 'Sh-09': (56.75, 23.6),
+              'Sh-04': (53.4, 30.35), 'Sh-05': (59.3, 30.2), 'Sh-06': (57.9, 26.85),
+              'Sh-07': (59.3, 25.75), 'Sh-08': (63.3, 25.35), 'Sh-09': (58.2, 23.25),
               'Sh-10': (63.0, 22.4), 'IN-01': (55.3, 27.25), 'IN-02': (61.3, 27.65)}
 DEEP = '#8a5a2b'      # intermediate-depth zones (neutral brown, dashed)
 
@@ -80,9 +80,10 @@ def fig_sources(work):
     mk = {m: gpd.read_file(os.path.join(OUT, '..', 'faults_shapefile', 'UAE2026_makran_%s.shp' % m))
           for m in ('3d', 'line', 'area')}
     _, (m1, m2, m3), _, _ = weights(work)
-    fig = plt.figure(figsize=(ps.DOUBLE, 3.6))
-    ax = fig.add_axes([0.0, 0.17, 0.545, 0.83])
-    ps.basemap(ax, EXTENT, COUNTRIES)
+    fig = plt.figure(figsize=(ps.DOUBLE, 3.9))
+    ax = fig.add_axes([0.0, 0.33, 0.47, 0.67])
+    ps.basemap(ax, EXTENT, {'IRAN': (55.5, 32.6), 'SAUDI ARABIA': (49.1, 23.3), 'OMAN': (56.8, 20.0),
+                               'UAE': (53.9, 23.35), 'PAKISTAN': (65.2, 31.0)})
     for zid, p in Z.items():
         deep = zid.startswith('IN')
         x, y = p.exterior.xy
@@ -99,7 +100,7 @@ def fig_sources(work):
         dibba = 'Dibba' in r.source_id
         xy = r.geometry.coords[0] if dibba else r.geometry.coords[-1]
         ax.annotate('Dibba fault' if dibba else 'Oman Range\nFrontal fault', xy,
-                    xytext=(50.3, 24.3) if dibba else (58.9, 21.4), fontsize=6,
+                    xytext=(52.0, 24.9) if dibba else (58.9, 21.4), fontsize=6,
                     color=ps.INK, ha='left', va='center', zorder=6,
                     bbox=dict(fc='white', ec='none', alpha=0.8, pad=0.3),
                     arrowprops=dict(arrowstyle='-', color=ps.INK2, lw=0.5,
@@ -114,20 +115,20 @@ def fig_sources(work):
     ax.set_xticks(range(46, 69, 4))
     ax.set_yticks(range(20, 35, 2))
     ax.set_anchor('N')
-    ps.panel(ax, 'a', x=-0.1, y=1.0)
-    fig.legend(handles=hdl_a, loc='upper left', bbox_to_anchor=(0.02, 0.135), ncol=2,
-               fontsize=6, handlelength=2.2, columnspacing=1.2)
+    ps.panel(ax, 'a', x=-0.02, y=1.035)
+    fig.legend(handles=hdl_a, loc='upper left', bbox_to_anchor=(0.0, 0.3), ncol=1,
+               handlelength=2.2, labelspacing=0.3)
 
-    ax = fig.add_axes([0.6, 0.17, 0.4, 0.83])
-    ext = (54, 68, 21.5, 30)
+    ax = fig.add_axes([0.535, 0.33, 0.465, 0.67])
+    ext = (54, 68, 21.0, 30.5)
     ps.basemap(ax, ext, {'IRAN': (59.0, 29.3), 'PAKISTAN': (66.4, 28.7),
                          'OMAN': (57.3, 22.2), 'Gulf of Oman': (59.0, 23.6)})
     mk['3d'].plot(ax=ax, color=ps.BLUE, alpha=0.18, edgecolor=ps.BLUE, lw=0.8, zorder=2)
     mk['area'].plot(ax=ax, facecolor='none', edgecolor=ps.AQUA, lw=1.1, hatch='////', zorder=3)
     mk['line'].plot(ax=ax, color=ps.ORANGE, lw=2.0, zorder=4)
     ax.axvline(60.7, color=ps.INK2, ls=(0, (1, 1.5)), lw=0.7, zorder=4)
-    ax.text(60.85, 29.75, 'W | E segment\nboundary 60.7°E', fontsize=5.5, color=ps.INK2,
-            va='top')
+    ax.text(60.85, 30.3, 'W | E segment\nboundary 60.7°E', fontsize=5.5, color=ps.INK2,
+            va='top', bbox=dict(fc='white', ec='none', alpha=0.8, pad=0.4))
     ax.plot(63.47, 25.02, '*', color=ps.INK, mec='white', mew=0.5, ms=9, zorder=6)
     cities(ax, ms=2.8)
     hdl = [Patch(fc=ps.BLUE, alpha=0.3, ec=ps.BLUE, lw=0.8,
@@ -135,11 +136,11 @@ def fig_sources(work):
            Line2D([], [], color=ps.ORANGE, lw=2, label='M2 line fault (w = %.2f)' % m2),
            Patch(fc='none', ec=ps.AQUA, hatch='////', label='M3 area zone Sh-08 (w = %.2f)' % m3)]
     hdl.append(Line2D([], [], marker='*', color=ps.INK, lw=0, ms=6, label='1945 $M_w$ 8.1 earthquake'))
-    fig.legend(handles=hdl, loc='upper left', bbox_to_anchor=(0.6, 0.135), ncol=1, fontsize=6)
+    fig.legend(handles=hdl, loc='upper left', bbox_to_anchor=(0.535, 0.3), ncol=1, labelspacing=0.3)
     ax.set_xticks(range(54, 69, 3))
     ax.set_yticks(range(22, 31, 2))
     ax.set_anchor('N')
-    ps.panel(ax, 'b', x=-0.14, y=1.0)
+    ps.panel(ax, 'b', x=-0.02, y=1.035)
     ps.save(fig, OUT, 'Fig1_sources')
 
 
@@ -148,7 +149,7 @@ def fig_seismicity(work):
     Z = zones(work)
     cat = pd.read_csv(os.path.join(work, 'scripts', 'data', 'catalogue_declustered.csv'))
     fig, ax = plt.subplots(figsize=(ps.DOUBLE, 4.3))
-    ps.basemap(ax, EXTENT, COUNTRIES)
+    ps.basemap(ax, EXTENT, dict(COUNTRIES, **{'SAUDI ARABIA': (48.8, 24.6)}))
     for zid, p in Z.items():
         x, y = p.exterior.xy
         ax.plot(x, y, color=ps.INK2, lw=0.45, ls='-' if zid.startswith('Sh') else (0, (3, 1.5)),
@@ -173,18 +174,20 @@ def fig_seismicity(work):
         Line2D([], [], marker='o', lw=0, mfc='none', mec=ps.INK, ms=4.5,
                label='Historical, before 1900'),
         Line2D([], [], marker='*', lw=0, color=ps.INK, ms=7, label='$M_w$ ≥ 7.0')],
-        loc='lower left', title='Focal depth', frameon=True, framealpha=0.92,
-        edgecolor='none', fontsize=6)
+        loc='upper left', bbox_to_anchor=(1.01, 1.0), title='Focal depth', handletextpad=0.4,
+        borderaxespad=0.0)
     leg1._legend_box.align = 'left'
     ax.add_artist(leg1)
-    ax.legend(handles=[plt.scatter([], [], s=size(m), c=ps.INK2, edgecolors='white')
-                       for m in (4, 5, 6, 7, 8)],
-              labels=['4', '5', '6', '7', '8'], title='$M_w$', loc='lower right',
-              frameon=True, framealpha=0.92, edgecolor='none', fontsize=6,
-              scatterpoints=1, labelspacing=0.9, borderpad=0.7)
+    leg2 = ax.legend(handles=[Line2D([], [], marker='o', lw=0, color=ps.INK2, mec='white', mew=0.2,
+                              ms=math.sqrt(size(m)), label='%d' % m) for m in (4, 5, 6, 7, 8)],
+              title='$M_w$', loc='lower left', bbox_to_anchor=(1.01, 0.0), borderaxespad=0.0,
+              edgecolor='none', fontsize=6, labelspacing=0.9, borderpad=0.7, handletextpad=1.0)
     ax.set_xticks(range(46, 69, 2))
     ax.set_yticks(range(20, 35, 2))
-    ps.save(fig, OUT, 'Fig2_seismicity')
+    # both legends stand outside the map and must be part of the bounding box
+    for ext in ('png', 'pdf'):
+        fig.savefig(os.path.join(OUT, 'Fig2_seismicity.' + ext), bbox_extra_artists=(leg1, leg2))
+    plt.close(fig)
     return len(cat), int(cat.year.min())
 
 
@@ -195,8 +198,8 @@ COMPLETENESS = [(4.5, 2007), (5.0, 1960), (5.5, 1920), (6.0, 1920), (6.5, 1920)]
 def fig_completeness(work):
     cat = pd.read_csv(os.path.join(work, 'scripts', 'data', 'catalogue_shallow.csv'))
     t = cat.year + (cat.month - 1) / 12.
-    fig, axs = plt.subplots(1, 2, figsize=(ps.DOUBLE, 2.6),
-                            gridspec_kw=dict(width_ratios=[1.25, 1], wspace=0.28))
+    fig, axs = plt.subplots(1, 2, figsize=(ps.DOUBLE, 3.0),
+                            gridspec_kw=dict(width_ratios=[1.25, 1], wspace=0.32))
     ax = axs[0]
     sel = t >= 1900
     ax.scatter(t[sel], cat.mw[sel], s=2.2, c=ps.BLUE, alpha=0.55, edgecolors='none')
@@ -205,17 +208,19 @@ def fig_completeness(work):
         xs += [xs[-1], y]
         ys += [m, m]
     ax.plot(xs[1:], ys[1:], color=ps.INK, lw=1.1, drawstyle='default')
-    for m, y in COMPLETENESS:
-        ax.text(y + 1.5, m + 0.06, str(y), fontsize=5.5, color=ps.INK, va='bottom')
+    for y in sorted({y for _, y in COMPLETENESS}):
+        m = min(mm for mm, yy in COMPLETENESS if yy == y)
+        ax.text(y + 1.5, m + 0.06, 'from %d' % y, fontsize=5.5, color=ps.INK, va='bottom',
+                bbox=dict(fc='white', ec='none', alpha=0.8, pad=0.3))
     ax.set_xlim(1900, 2020)
-    ax.set_ylim(4.0, 8.3)
+    ax.set_ylim(4.0, 8.8)
     ax.set_xlabel('Year')
     ax.set_ylabel('$M_w$')
     n_pre = int((~sel).sum())
     if n_pre:
-        ax.text(0.99, 0.98, 'Black line: completeness periods\n'
-                '%d shallow historical events before 1900 not shown' % n_pre,
-                transform=ax.transAxes, fontsize=5.5, color=ps.INK2, ha='right', va='top')
+        ax.text(0.02, 0.98, 'Black line: completeness periods\n'
+                '%d historical events before 1900 not shown' % n_pre,
+                transform=ax.transAxes, fontsize=5.5, color=ps.INK2, ha='left', va='top')
     ps.panel(ax, 'a', x=-0.1)
     # (b) annual cumulative rates with completeness
     ax = axs[1]
@@ -226,17 +231,18 @@ def fig_completeness(work):
         n = ((cat.mw >= m) & (cat.year >= y0)).sum()
         rate.append(n / (2019.36 - y0))
     rate = np.array(rate)
-    ok = rate > 0
+    # one symbol per magnitude at which the cumulative count changes
+    ok = (rate > 0) & np.append(np.diff(rate) != 0, True)
     ax.semilogy(ms[ok], rate[ok], 'o', ms=2.8, mfc='white', mec=ps.INK, mew=0.6,
                 label='Observed, completeness-corrected')
-    fit = (ms >= 5.0) & (ms <= 6.8) & ok
+    fit = (ms >= 5.0) & (ms <= 6.8) & (rate > 0)
     b, a = np.polyfit(ms[fit], np.log10(rate[fit]), 1)
     xx = np.linspace(4.5, 8.0, 50)
     ax.semilogy(xx, 10 ** (a + b * xx), color=ps.ORANGE, lw=1.2,
                 label='log$_{10}$N = %.2f − %.2f $M_w$' % (a, -b))
     ax.set_xlabel('$M_w$')
     ax.set_ylabel('Annual rate of events ≥ $M_w$')
-    ax.legend(loc='lower left')
+    ax.legend(loc='lower left', handlelength=1.4, borderaxespad=0.2)
     ax.grid(which='major', color=ps.GRID, lw=0.4)
     ax.set_axisbelow(True)
     ps.panel(ax, 'b', x=-0.12)
@@ -286,58 +292,86 @@ def fig_smoothed(work):
 
 # --------------------------------------------------------------------- Fig. 5
 def fig_logic_tree(work):
-    """conventional logic tree: bracket connectors, the top branch of each
-    level is expanded to the next level"""
-    w, (m1, m2, m3), seg, cpl = weights(work)
-    ww = w['weights']
+    """complete logic tree in one row: every branch of every level is shown,
+    the top branch of each level is expanded to the next level; source-model
+    weights are read from model/ssmLT.xml"""
+    txt = open(os.path.join(work, 'model', 'ssmLT.xml'), encoding='utf8').read()
+    lt = dict(re.findall(r'branchID="([^"]+)">\s*<uncertaintyModel>[^<]*</uncertaintyModel>'
+                         r'\s*<uncertaintyWeight>([^<]+)<', txt))
+    lt = {k: float(v) for k, v in lt.items()}
+    mk = [('mk_seg_c005', 'M1', '3-D, segmented, c = 0.05'), ('mk_full_c005', 'M1', '3-D, full margin, c = 0.05'),
+          ('mk_seg_c015', 'M1', '3-D, segmented, c = 0.15'), ('mk_full_c015', 'M1', '3-D, full margin, c = 0.15'),
+          ('mk_full_c030', 'M1', '3-D, full margin, c = 0.30'),
+          ('mk_line_c005', 'M2', 'line fault, c = 0.05'), ('mk_line_c015', 'M2', 'line fault, c = 0.15'),
+          ('mk_line_c030', 'M2', 'line fault, c = 0.30'), ('mk_area', 'M3', 'area zone')]
     levels = [
-        ('Crustal source\nmodel', [('A  Area zones', ww['A']), ('B  Faults + smoothed', ww['B']),
-                                   ('C  Adaptive smoothed', ww['C']), ('D  Zones + faults', ww['D'])]),
-        ('Makran\nrepresentation', [('M1  3-D interface', m1), ('M2  Line fault', m2),
-                                    ('M3  Area zone', m3)]),
-        ('Segmentation\n(M1)', [('Segmented, $M_{max}$ 8.3', seg),
-                                ('Full margin, $M_{max}$ 8.9', 1 - seg)]),
-        ('Coupling\n(M1, M2)', [('0.05', cpl[0]), ('0.15', cpl[1]), ('0.30', cpl[2])]),
-        ('GMPE\nshallow crust', [('Zafarani et al. (2018)', 0.33),
-                                 ('Abrahamson et al. (2014)', 0.33),
-                                 ('Kotha et al. (2020), −1.28σ', 0.068),
-                                 ('Kotha et al. (2020), 0', 0.204),
-                                 ('Kotha et al. (2020), +1.28σ', 0.068)]),
-        ('GMPE\ninterface', [('Parker et al. (2020)', 0.34), ('Kuehn et al. (2020)', 0.33),
-                             ('Abrahamson & Gülerce (2020)', 0.33)]),
-        ('GMPE\nintraslab', [('Zhao et al. (2006)', 0.25), ('Parker et al. (2020)', 0.25),
-                             ('Kuehn et al. (2020)', 0.25),
-                             ('Abrahamson & Gülerce (2020)', 0.25)]),
+        ('Crustal source model', [('A  Area zones', lt['A_zones']),
+                                  ('B  Faults + smoothed', lt['B_faults_smoothed']),
+                                  ('C  Adaptive smoothed', lt['C_adaptive']),
+                                  ('D  Zones + faults', lt['D_zones_faults'])]),
+        ('Makran subduction', [('%s  %s' % (g, lab), lt[k]) for k, g, lab in mk]),
+        ('GMPE shallow crust', [('Zafarani et al. (2018)', 0.33),
+                                ('Abrahamson et al. (2014)', 0.33),
+                                ('Kotha et al. (2020), −1.28σ', 0.068),
+                                ('Kotha et al. (2020), 0', 0.204),
+                                ('Kotha et al. (2020), +1.28σ', 0.068)]),
+        ('GMPE interface', [('Parker et al. (2020)', 0.34), ('Kuehn et al. (2020)', 0.33),
+                            ('Abrahamson & Gülerce (2020)', 0.33)]),
+        ('GMPE intraslab', [('Zhao et al. (2006)', 0.25), ('Parker et al. (2020)', 0.25),
+                            ('Kuehn et al. (2020)', 0.25),
+                            ('Abrahamson & Gülerce (2020)', 0.25)]),
     ]
-    fig, axs = plt.subplots(2, 1, figsize=(ps.DOUBLE, 3.9),
-                            gridspec_kw=dict(height_ratios=[4.2, 5.2], hspace=0.12))
-    # (a) seismic source model; (b) ground-motion models, applied to every
-    # source branch by tectonic region
-    rows = [(levels[:4], [1.55, 1.45, 1.6, 1.2]), (levels[4:], [2.1, 2.1, 2.1])]
-    for ax, (lv, widths), letter in zip(axs, rows, 'ab'):
-        ax.axis('off')
-        x0s = np.concatenate([[0], np.cumsum(widths)[:-1]]) + 0.35
-        col, H = ps.INK, 1.0
-        py, px = 0.0, 0.0
+    assert abs(sum(w for _, w in levels[0][1]) - 1) < 1e-3
+    assert abs(sum(w for _, w in levels[1][1]) - 1) < 1e-3
+    # axes span the whole figure in inches, so that every column starts where
+    # the widest text of the column before it ends (measured, not guessed);
+    # (a) source models and (b) ground-motion models in two rows
+    W, dy, head = ps.DOUBLE, 0.36, 0.66
+    rows = [('a', levels[:2]), ('b', levels[2:])]
+    hrow = [head + (max(len(br) for _, br in lv) - 1) * dy + 0.34 for _, lv in rows]
+    Hfig = sum(hrow)
+    fig = plt.figure(figsize=(W, Hfig))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.axis('off')
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, Hfig)
+    rend = fig.canvas.get_renderer()
+    inv = ax.transData.inverted()
+
+    def right(t):
+        bb = t.get_window_extent(rend)
+        return inv.transform((bb.x1, bb.y1))[0]
+
+    col = ps.INK
+    tick, pad, gap = 0.05, 0.04, 0.14
+    ytop, run = Hfig, 1
+    for (letter, lv), hr in zip(rows, hrow):
+        ax.text(0.0, ytop - 0.03, '(%s)' % letter, fontsize=10, fontweight='bold', va='top')
+        px, py = 0.42, ytop - head
         ax.plot(px, py, 's', color=col, ms=3.5)
-        ymin = 0
-        for (title, br), x0 in zip(lv, x0s):
-            ys = [py - k * H for k in range(len(br))]
+        x0 = px + 0.10
+        for title, br in lv:
+            run *= len(br)
+            ys = [py - k * dy for k in range(len(br))]
             ax.plot([px, x0], [py, py], color=col, lw=0.6)
             ax.plot([x0, x0], [ys[-1], ys[0]], color=col, lw=0.6)
+            texts = []
             for (lab, wt), y in zip(br, ys):
-                ax.plot([x0, x0 + 0.07], [y, y], color=col, lw=0.6)
-                ax.plot(x0 + 0.07, y, 'o', color=col, ms=1.8)
-                ax.text(x0 + 0.12, y + 0.07, lab, fontsize=6, va='bottom')
-                ax.text(x0 + 0.12, y - 0.07, 'w = %s' % ('%.3f' % wt).rstrip('0'),
-                        fontsize=6, va='top', color=ps.INK2)
-            ax.text(x0 + 0.12, 0.8, title.replace('\n', ' '), ha='left', va='bottom',
-                    fontsize=6.5, fontweight='bold')
-            px, py = x0 + 0.07, ys[0]
-            ymin = min(ymin, ys[-1])
-        ax.set_xlim(-0.25, 0.35 + 6.3)
-        ax.set_ylim(-4.6 if letter == 'b' else -3.6, 1.5)
-        ps.panel(ax, letter, x=0.0, y=0.97)
+                ax.plot([x0, x0 + tick], [y, y], color=col, lw=0.6)
+                ax.plot(x0 + tick, y, 'o', color=col, ms=1.8)
+                texts.append(ax.text(x0 + tick + pad, y + 0.02, lab, va='bottom', fontsize=8))
+                texts.append(ax.text(x0 + tick + pad, y - 0.03, 'w = %s' % ('%.4f' % wt).rstrip('0'),
+                                     va='top', color=ps.INK2, fontsize=8))
+            texts.append(ax.text(x0 + tick + pad, ytop - 0.03, title, ha='left', va='top',
+                                 fontsize=8.5, fontweight='bold'))
+            texts.append(ax.text(x0 + tick + pad, ytop - 0.20, '%d branches, total %s'
+                                 % (len(br), format(run, ',')), ha='left', va='top',
+                                 color=ps.INK2, fontsize=8))
+            xr = max(right(t) for t in texts)
+            px, py = x0 + tick, ys[0]
+            x0 = xr + gap
+            assert xr < W, 'logic tree wider than the page: %.2f in' % xr
+        ytop -= hr
     ps.save(fig, OUT, 'Fig5_logic_tree')
 
 
@@ -347,8 +381,8 @@ def fig_tests(work):
     models learnt before 2011, tested on 2011-May 2019 Mw >= 5"""
     t = pd.read_csv(os.path.join(work, 'scripts', 'model_test_results.csv'))
     lab = ['A', 'B', 'C', 'D']
-    fig, axs = plt.subplots(1, 3, figsize=(ps.DOUBLE, 2.2),
-                            gridspec_kw=dict(wspace=0.45))
+    fig, axs = plt.subplots(1, 3, figsize=(ps.DOUBLE, 2.9),
+                            gridspec_kw=dict(wspace=0.8))
     x = np.arange(4)
     bw = 0.36
     ax = axs[0]
@@ -361,10 +395,10 @@ def fig_tests(work):
     ax.set_xlabel('Crustal source model')
     ax.set_ylabel('Earthquakes in 2011–2019')
     # head-room above the observed line for the legend, clear of the bars
-    ax.set_ylim(0, max(t.N_obs[0], t.N_fc.max()) * 1.9)
+    ax.set_ylim(0, max(t.N_obs[0], t.N_fc.max()) * 1.15)
     ax.set_xlim(-0.6, 3.6)
-    ax.legend(loc='upper left', ncol=1, handlelength=1.6,
-              fontsize=5.6, frameon=True, framealpha=0.9, edgecolor='none')
+    ax.legend(loc='lower left', bbox_to_anchor=(-0.3, 1.14), ncol=2, handlelength=1.4,
+              columnspacing=0.8, handletextpad=0.5)
     ps.ygrid(ax)
     ps.panel(ax, 'a', x=-0.2, y=1.02)
     ax = axs[1]
@@ -378,24 +412,21 @@ def fig_tests(work):
                 ha='center', va='bottom' if v >= 0 else 'top', fontsize=6)
     ax.set_xticks(x, lab, fontsize=6)
     ax.set_xlabel('Crustal source model')
-    ax.set_ylabel('Information gain per earthquake\nrelative to model A')
+    ax.set_ylabel('Information gain per\nearthquake, relative to A')
     ax.set_ylim(min(lo, -0.01) - pad, max(hi, 0.01) + 2 * pad)
     ps.ygrid(ax)
     ps.panel(ax, 'b', x=-0.2, y=1.02)
     ax = axs[2]
     ax.bar(x, t.weight, 0.6, color=ps.BLUE, label='Test-based weight')
     ax.axhline(0.25, color=ps.INK, lw=0.9, ls=(0, (4, 2)), label='Equal weight (0.25)')
-    # earlier weights from two overlapping tests, for comparison
-    v1 = [0.205, 0.272, 0.298, 0.225]
-    ax.plot(x, v1, 'o', mfc='white', mec=ps.ORANGE, mew=1.0, ms=4,
-            label='Overlapping tests (earlier version)')
     for i, v in enumerate(t.weight):
-        ax.text(i, 0.012, '%.3f' % v, ha='center', va='bottom', fontsize=6, color='white')
+        ax.text(i, 0.012, '%.3f' % v, ha='center', va='bottom', rotation=90, color='white')
     ax.set_xticks(x, lab, fontsize=6)
     ax.set_xlabel('Crustal source model')
     ax.set_ylabel('Logic-tree weight')
-    ax.set_ylim(0, 0.46)
-    ax.legend(loc='upper left', ncol=1, handlelength=1.6, fontsize=5.6)
+    ax.set_ylim(0, 0.30)
+    ax.legend(loc='lower right', bbox_to_anchor=(1.05, 1.14), ncol=1, handlelength=1.4,
+              handletextpad=0.5)
     ps.ygrid(ax)
     ps.panel(ax, 'c', x=-0.2, y=1.02)
     ps.save(fig, OUT, 'Fig6_model_tests')
@@ -427,12 +458,16 @@ def fig_makran_mfd(work):
     area = 10 ** (a - b3 * ms) - 10 ** (a - b3 * m3)
     ax.semilogy(ms, np.where(area > 0, area, np.nan), color=ps.AQUA, lw=1.6,
                 ls=(0, (5, 1.5, 1, 1.5)))
-    obs = 1 / 126.9
-    ax.errorbar([6.5], [obs], yerr=[[obs * 0.83], [obs * 4.6]], fmt='o', color=ps.INK,
+    # observed: one event of Mw >= 6.5 (1945) in 1920.0-2019.36, with the exact 95 % Poisson
+    # interval of one event (0.0253 to 5.572 events)
+    from scipy.stats import chi2
+    obs = 1 / (2019.36 - 1920.0)
+    lo, hi = chi2.ppf(0.025, 2) / 2, chi2.ppf(0.975, 4) / 2
+    ax.errorbar([6.5], [obs], yerr=[[obs * (1 - lo)], [obs * (hi - 1)]], fmt='o', color=ps.INK,
                 mfc='white', ms=4.5, mew=0.9, capsize=2.5, lw=0.9, zorder=6)
     ax.annotate('Observed: one event $M_w$ ≥ 6.5\n(1945, $M_w$ 8.1) in 1920–2019,\n'
-                'with 95 % Poisson interval', (6.5, obs * 0.2), xytext=(6.6, 2.0e-4),
-                fontsize=6, va='center', color=ps.INK)
+                'with 95 % Poisson interval', (6.5, obs * 0.2), xytext=(6.6, 3.6e-4),
+                va='center', color=ps.INK)
     ax.legend(handles=[
         Line2D([], [], color=ps.BLUE, label='M1 3-D, segmented W + E'),
         Line2D([], [], color=ps.BLUE, ls=(0, (4, 1.5)), label='M1 3-D, full margin'),
@@ -441,7 +476,7 @@ def fig_makran_mfd(work):
         Line2D([], [], color=ps.INK2, lw=lws['c005'], label='Coupling 0.05'),
         Line2D([], [], color=ps.INK2, lw=lws['c015'], label='Coupling 0.15'),
         Line2D([], [], color=ps.INK2, lw=lws['c030'], label='Coupling 0.30')],
-        loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=4, columnspacing=1.0,
+        loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, columnspacing=1.2,
         handlelength=2.4)
     ax.set_xlabel('$M_w$')
     ax.set_ylabel('Annual rate of events ≥ $M_w$')

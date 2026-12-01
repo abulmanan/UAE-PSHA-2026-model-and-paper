@@ -52,15 +52,14 @@ def fig_uhs(res):
     r2 = pd.read_csv(os.path.join(res, 'R2_UHS_mean.csv'))
     imts = [c for c in r2.columns if c == 'PGA' or c.startswith('SA(')]
     T = np.array([period(i) for i in imts])
-    fig, axs = plt.subplots(2, 4, figsize=(ps.DOUBLE, 3.6), sharex=True,
-                            gridspec_kw=dict(hspace=0.32, wspace=0.32))
+    fig, axs = plt.subplots(2, 4, figsize=(ps.DOUBLE, 4.2), sharex=True,
+                            gridspec_kw=dict(hspace=0.36, wspace=0.5))
     for ax, c in zip(axs.flat, ORDER):
         for k, lvl in enumerate(LEVELS):
             d = r2[(r2.City == c) & (r2.Hazard_level == lvl)][imts].values[0]
             ax.plot(T, d, color=ORDINAL[k], lw=1.1, marker=MARKERS[k], ms=2.4,
                     mec='white', mew=0.3)
-        ax.text(0.97, 0.95, c, transform=ax.transAxes, ha='right', va='top', fontsize=7,
-                fontweight='bold')
+        ax.set_title(c, loc='right', fontweight='bold', pad=3)
         ax.set_ylim(0, None)
         ax.set_xlim(0, 4)
         ps.ygrid(ax)
@@ -70,7 +69,7 @@ def fig_uhs(res):
         ax.set_ylabel('Spectral acceleration (g)')
     fig.legend(handles=[Line2D([], [], color=ORDINAL[k], marker=MARKERS[k], ms=3, label=l)
                         for k, l in enumerate(LEVEL_LABEL)],
-               loc='lower center', bbox_to_anchor=(0.5, 0.97), ncol=3)
+               loc='lower center', bbox_to_anchor=(0.5, 0.9), ncol=3)
     ps.save(fig, OUT, 'FigR1_UHS_10_5_2pct')
 
 
@@ -108,8 +107,8 @@ def fig_maps(res):
               ('S_1', 'S$_1$ (MCE$_R$, 1.0 s)', np.arange(0, 0.20001, 0.02))]
     assert g.PGA_2475.max() <= pga_levels[-1] and g.S_S.max() <= 0.7 and g.S_1.max() <= 0.2, \
         'extend the contour levels'
-    fig = plt.figure(figsize=(ps.DOUBLE, 4.7))
-    W, H, dx, dy = 0.29, 0.40, 0.335, 0.535
+    fig = plt.figure(figsize=(ps.DOUBLE, 5.2))
+    W, H, dx, dy = 0.285, 0.38, 0.345, 0.545
     pos = [(0.0, dy), (dx, dy), (2 * dx, dy), (0.0, 0.0), (dx, 0.0)]
     cs = {}
     for i, ((k, title, lev), (x, y)) in enumerate(zip(panels, pos)):
@@ -144,22 +143,23 @@ def fig_maps(res):
     ax = fig.add_axes([2 * dx, 0.06, W, H])
     ps.basemap(ax, ext)
     em.plot(ax=ax, color='white', edgecolor=ps.INK2, lw=0.4, zorder=1)
-    lab = {'Abu Dhabi': (53.6, 23.6), 'Dubai': (54.6, 24.95), 'Sharjah': (56.15, 24.45),
-           'Ajman': (55.0, 25.55), 'Umm Al Quwain': (55.0, 25.85),
-           'Ras Al Khaimah': (55.4, 26.1), 'Fujairah': (56.45, 25.55)}
+    lab = {'Abu Dhabi': (53.6, 23.6), 'Dubai': (54.25, 24.72), 'Sharjah': (54.45, 25.07),
+           'Ajman': (54.75, 25.42), 'Umm Al Quwain': (54.45, 25.77),
+           'Ras Al Khaimah': (54.75, 26.12), 'Fujairah': (56.02, 23.45)}
     anchor = {'Ajman': (55.48, 25.40), 'Umm Al Quwain': (55.62, 25.52),
-              'Ras Al Khaimah': (55.95, 25.75), 'Sharjah': (55.7, 25.15),
-              'Dubai': (55.3, 25.0)}
+              'Ras Al Khaimah': (55.95, 25.75), 'Sharjah': (55.45, 25.33),
+              'Dubai': (55.3, 25.0), 'Fujairah': (56.3, 25.2)}
     for n, (x, y) in lab.items():
         if n in anchor:
             ax.annotate(n, anchor[n], xytext=(x, y), fontsize=5.5, ha='center', va='center',
-                        arrowprops=dict(arrowstyle='-', color=ps.INK2, lw=0.4))
+                        arrowprops=dict(arrowstyle='-', color=ps.INK2, lw=0.4,
+                                        relpos=(0.5, 1.0) if n == 'Fujairah' else (1.0, 0.5)))
         else:
             ax.text(x, y, n, fontsize=5.5, ha='center', va='center')
     for n, (x, y) in {'Abu Dhabi': (54.377, 24.454), 'Dubai': (55.271, 25.205),
                       'Al Ain': (55.760, 24.208), 'Fujairah': (56.327, 25.129)}.items():
         ax.plot(x, y, '^', color=ps.INK, mec='white', mew=0.3, ms=3, zorder=5)
-    ax.annotate('Al Ain', (55.76, 24.208), xytext=(55.3, 23.85), fontsize=5.5, ha='center',
+    ax.annotate('Al Ain', (55.76, 24.208), xytext=(55.42, 23.8), fontsize=5.5, ha='right',
                 arrowprops=dict(arrowstyle='-', color=ps.INK2, lw=0.4))
     ax.set_xticks(range(52, 57, 2))
     ax.set_yticks(range(23, 27, 1))
@@ -176,8 +176,8 @@ def fig_ensemble(ppd):
     en = pd.read_csv(os.path.join(ppd, '2_ensemble_range.csv'))
     en['city'] = en.city.map(PPCITY)
     imts = [('PGA', 'PGA'), ('SA(0.2)', 'SA(0.2 s)'), ('SA(1.0)', 'SA(1.0 s)'), ('SA(3.0)', 'SA(3.0 s)')]
-    fig, axs = plt.subplots(1, 4, figsize=(ps.DOUBLE, 2.5), sharey=True,
-                            gridspec_kw=dict(wspace=0.12))
+    fig, axs = plt.subplots(1, 4, figsize=(ps.DOUBLE, 3.0), sharey=True,
+                            gridspec_kw=dict(wspace=0.16))
     y = np.arange(len(ORDER))[::-1]
     for i, (ax, (imt, lab)) in enumerate(zip(axs, imts)):
         d = en[(en.imt == imt) & (en.return_period == 2475)].set_index('city').loc[ORDER]
@@ -185,7 +185,7 @@ def fig_ensemble(ppd):
         ax.plot(d.p50, y, '|', color=ps.BLUE, ms=6, mew=1)
         ax.plot(d.tested, y, 'o', color=ps.INK, mfc='white', ms=3.6, mew=0.8, zorder=5)
         ax.set_xlim(0, d.p95.max() * 1.12)
-        ax.set_xlabel(lab + ', 2475 yr (g)')
+        ax.set_xlabel(lab + ' (g)')
         ax.grid(axis='x', color=ps.GRID, lw=0.4)
         ax.set_axisbelow(True)
         ps.panel(ax, 'abcd'[i], x=0.0, y=1.02)
@@ -197,7 +197,7 @@ def fig_ensemble(ppd):
                                label='Ensemble median'),
                         Line2D([], [], color=ps.INK, marker='o', mfc='white', lw=0, ms=3.6,
                                label='Test-based weights')],
-               loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=3)
+               loc='lower center', bbox_to_anchor=(0.5, 0.97), ncol=3)
     ps.save(fig, OUT, 'fig2_ensemble_range')
 
 
@@ -233,8 +233,8 @@ def branch_name(b):
 
 def fig_tornado(ppd, mean_rows):
     t = pd.read_csv(os.path.join(ppd, '3_tornado_branches.csv'))
-    fig, axs = plt.subplots(2, 2, figsize=(ps.DOUBLE, 4.1),
-                            gridspec_kw=dict(hspace=0.55, wspace=0.75))
+    fig, axs = plt.subplots(2, 2, figsize=(ps.DOUBLE, 5.2),
+                            gridspec_kw=dict(hspace=0.6, wspace=0.95))
     for r, city in enumerate(('Dubai', 'RasAlKhaimah')):
         for c, (col, lab) in enumerate((('PGA_2475', 'PGA'), ('SA(1.0)_2475', 'SA(1.0 s)'))):
             ax = axs[r, c]
@@ -255,12 +255,12 @@ def fig_tornado(ppd, mean_rows):
                     ax.text(hi, k, ' ' + nhi, ha='left', va='center', fontsize=5.3,
                             color=ps.INK2)
             ax.axvline(mean, color=ps.INK, lw=0.8)
-            ax.set_yticks(range(len(rows)), [x[0] for x in rows], fontsize=6.3)
-            ax.tick_params(axis='y', length=0)
+            ax.set_yticks(range(len(rows)), [x[0] for x in rows])
+            ax.tick_params(axis='y', length=0, pad=16)
             lo_all = min(x[1] for x in rows)
             hi_all = max(x[2] for x in rows)
             span = hi_all - lo_all
-            ax.set_xlim(max(0, lo_all - 0.3 * span), hi_all + 0.3 * span)
+            ax.set_xlim(max(0, lo_all - 0.45 * span), hi_all + 0.75 * span)
             ax.set_xlabel('%s, 2475 yr (g)' % lab)
             ax.grid(axis='x', color=ps.GRID, lw=0.4)
             ax.set_axisbelow(True)
@@ -271,7 +271,7 @@ def fig_tornado(ppd, mean_rows):
     fig.legend(handles=[Patch(color=ps.BLUE, label='Branch below the mean'),
                         Patch(color=ps.ORANGE, label='Branch above the mean'),
                         Line2D([], [], color=ps.INK, lw=0.8, label='Mean, test-based weights')],
-               loc='lower center', bbox_to_anchor=(0.5, 0.97), ncol=3)
+               loc='lower center', bbox_to_anchor=(0.5, 0.93), ncol=3)
     ps.save(fig, OUT, 'fig3_tornado')
 
 
@@ -279,7 +279,7 @@ def fig_tornado(ppd, mean_rows):
 def fig_ss_s1(res):
     r3 = pd.read_csv(os.path.join(res, 'R3_ASCE7-16_Ss_S1_PGAM.csv'))
     r3 = r3.set_index('City').loc[ORDER].reset_index()
-    fig, ax = plt.subplots(figsize=(ps.ONEHALF, 2.3))
+    fig, ax = plt.subplots(figsize=(ps.DOUBLE, 2.9))
     x = np.arange(len(r3))
     bw = 0.38
     ax.bar(x - bw / 2 - 0.01, r3.S_S, bw, color=ps.BLUE, label='S$_S$ (0.2 s)')
@@ -299,8 +299,8 @@ def fig_ss_s1(res):
 # --------------------------------------------------------------------- R3
 def fig_design_spectra(res):
     r4 = pd.read_csv(os.path.join(res, 'R4_site_classes_SDS_SD1_SDC.csv'))
-    fig, axs = plt.subplots(2, 4, figsize=(ps.DOUBLE, 3.7), sharex=True,
-                            gridspec_kw=dict(hspace=0.32, wspace=0.32))
+    fig, axs = plt.subplots(2, 4, figsize=(ps.DOUBLE, 4.3), sharex=True,
+                            gridspec_kw=dict(hspace=0.36, wspace=0.5))
     tt = np.linspace(0, 4, 801)
     for ax, c in zip(axs.flat, ORDER):
         sdc = []
@@ -310,10 +310,10 @@ def fig_design_spectra(res):
                           np.where(tt <= d.T_S, d.S_DS, d.S_D1 / np.maximum(tt, 1e-6)))
             ax.plot(tt, sa, color=ORDINAL[k], lw=1.1)
             sdc.append('%s: %s' % (scl, d.SDC_RiskCat_I_II_III))
-        ax.text(0.97, 0.95, c, transform=ax.transAxes, ha='right', va='top', fontsize=7,
-                fontweight='bold')
-        ax.text(0.97, 0.80, 'SDC  ' + '   '.join(sdc), transform=ax.transAxes, ha='right',
-                va='top', fontsize=5.5, color=ps.INK2)
+        ax.set_title(c, loc='right', fontweight='bold', pad=3)
+        ax.text(0.97, 0.96, 'SDC  ' + ' / '.join(x.split(': ')[1] for x in sdc), transform=ax.transAxes, ha='right',
+                va='top', fontsize=5.5, color=ps.INK2,
+                bbox=dict(fc='white', ec='none', alpha=0.85, pad=0.6))
         ax.set_ylim(0, None)
         ax.set_xlim(0, 4)
         ps.ygrid(ax)
@@ -323,7 +323,7 @@ def fig_design_spectra(res):
         ax.set_ylabel('S$_a$ (g)')
     fig.legend(handles=[Line2D([], [], color=ORDINAL[k], lw=1.1, label='Site Class %s' % s)
                         for k, s in enumerate('BCD')],
-               loc='lower center', bbox_to_anchor=(0.5, 0.97), ncol=3)
+               loc='lower center', bbox_to_anchor=(0.5, 0.9), ncol=3)
     ps.save(fig, OUT, 'FigR3_design_spectra')
 
 
@@ -350,18 +350,19 @@ def fig_source_contributions(extra):
             ax.barh(y, v, left=left, height=0.62, color=col, edgecolor='white', linewidth=0.6, label=lab)
             left += v
         ax.set_xlim(0, 100)
-        ax.set_xlabel('Contribution to the 2475-year hazard, %s (%%)' % ('PGA' if imt == 'PGA' else 'SA(1.0 s)'))
+        ax.set_xlabel('Contribution, %s (%%)' % ('PGA' if imt == 'PGA' else 'SA(1.0 s)'))
         ax.grid(axis='x', color=ps.GRID, lw=0.4)
         ax.set_axisbelow(True)
         ps.panel(ax, 'ab'[i], x=0.0, y=1.02)
     axs[0].set_yticks(y, ORDER)
     axs[0].tick_params(axis='y', length=0)
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc='lower center', bbox_to_anchor=(0.5, 0.98), ncol=3)
+    fig.legend(h, l, loc='lower center', bbox_to_anchor=(0.5, 0.96), ncol=2)
     ps.save(fig, OUT, 'FigR5_source_contributions')
 
 
 DEAGG_CITIES = ['AbuDhabi', 'Dubai', 'RasAlKhaimah', 'Fujairah']
+DEAGG_MIN = 0.0025    # magnitude-distance bins below 0.25 % of the hazard are not drawn
 # epsilon classes: one sequential hue, light (low epsilon) to dark (high epsilon)
 EPS_RAMP = ['#e6f0fd', '#b4d2f5', '#6fa8ea', '#2a78d6', '#17509e', '#0a2a5c']
 
@@ -374,16 +375,21 @@ def fig_deagg3d(extra, rp=2475, r_max=400.):
     d = d[d.return_period == rp]
     summ = pd.read_csv(os.path.join(extra, 'deagg_summary.csv'))
     eps = sorted(d[['eps_lo', 'eps_hi']].drop_duplicates().itertuples(index=False))
-    fig = plt.figure(figsize=(ps.DOUBLE, 4.3))
+    fig = plt.figure(figsize=(ps.DOUBLE, 8.9))
     zmax = {}
     for row, imt in enumerate(('PGA', 'SA(1.0)')):
         z = d[d.imt == imt].groupby(['city', 'M_lo', 'R_lo']).share.sum()
         zmax[imt] = 100 * z.max() * 1.05
     for row, imt in enumerate(('PGA', 'SA(1.0)')):
         for col, city in enumerate(DEAGG_CITIES):
-            ax = fig.add_subplot(2, 4, 4 * row + col + 1, projection='3d')
+            # overlapping, transparent axes: a 3-D axes uses only part of its box
+            # (row, col) of the loop = (ground-motion measure, city); drawn as city rows
+            ax = fig.add_axes([0.03 + 0.45 * row, 0.71 - 0.224 * col, 0.33, 0.30],
+                              projection='3d')
             g = d[(d.city == city) & (d.imt == imt) & (d.R_lo < r_max)]
             mr = g.groupby(['M_lo', 'R_lo', 'M_hi', 'R_hi']).share.sum().reset_index()
+            mr = mr[mr.share >= DEAGG_MIN]       # smaller bins are not drawn
+            g = g.merge(mr[['M_lo', 'R_lo']], on=['M_lo', 'R_lo'])
             base = {(m, r): 0. for m, r in zip(mr.M_lo, mr.R_lo)}
             for k, (e0, e1) in enumerate(eps):
                 ge = g[(g.eps_lo == e0)]
@@ -403,13 +409,16 @@ def fig_deagg3d(extra, rp=2475, r_max=400.):
             ax.set_ylim(4.0, 9.0)
             ax.set_zlim(0, zmax[imt])
             ax.view_init(elev=26, azim=-58)
-            ax.tick_params(labelsize=4.8, pad=-1.5)
-            ax.set_xlabel('R (km)', fontsize=5.5, labelpad=-6)
-            ax.set_ylabel('M$_w$', fontsize=5.5, labelpad=-7)
-            if col == 3:
-                ax.set_zlabel('Contribution (%)', fontsize=5.5, labelpad=-5)
-            ax.set_xticks([0, 100, 200, 300, 400])
-            ax.set_yticks([4, 5, 6, 7, 8])
+            ax.set_box_aspect((1.25, 1.0, 0.85), zoom=0.8)
+            ax.patch.set_alpha(0)
+            ax.tick_params(labelsize=8, pad=-3)
+            ax.set_xlabel('Distance (km)', labelpad=-3)
+            ax.set_ylabel('$M_w$', labelpad=-6)
+            ax.zaxis.set_rotate_label(False)
+            ax.set_zlabel('Contribution (%)', labelpad=-5, rotation=90)
+            ax.set_xticks([0, 200, 400])
+            ax.set_yticks([5, 6, 7, 8])
+            ax.zaxis.set_major_locator(plt.MultipleLocator(10))
             for a in (ax.xaxis, ax.yaxis, ax.zaxis):
                 a.pane.set_facecolor('white')
                 a.pane.set_edgecolor(ps.GRID)
@@ -418,15 +427,17 @@ def fig_deagg3d(extra, rp=2475, r_max=400.):
             sm = summ[(summ.city == city) & (summ.imt == imt) & (summ.return_period == rp)].iloc[0]
             ax.set_title('%s, %s\n' % (PPCITY[city], 'PGA' if imt == 'PGA' else 'SA(1.0 s)')
                          + r'$\bar{M}$ %.1f, $\bar{R}$ %.0f km' % (sm.M_mean, sm.R_mean),
-                         fontsize=6, pad=-2)
-            ax.text2D(0.04, 0.93, '(%s)' % 'abcdefgh'[4 * row + col], transform=ax.transAxes,
-                      fontsize=9, fontweight='bold', ha='left', va='bottom', color=ps.INK)
+                         fontsize=8.5, y=0.84, pad=0)
+            ax.text2D(0.03, 0.85, '(%s)' % 'abcdefgh'[2 * col + row], transform=ax.transAxes,
+                      fontsize=10, fontweight='bold', ha='left', va='bottom', color=ps.INK)
     handles = [Patch(color=EPS_RAMP[k], label=('ε %+.0f to %+.0f' % (e0, e1)).replace('-', '−'))
                for k, (e0, e1) in enumerate(eps)]
-    fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=len(eps), fontsize=5.6,
+    fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.43, 0.012), ncol=len(eps),
                handlelength=1.2, columnspacing=1.0)
-    fig.subplots_adjust(left=0.0, right=1.0, top=0.95, bottom=0.07, wspace=0.0, hspace=0.12)
-    ps.save(fig, OUT, 'FigR6_deaggregation_3d')
+    # the whole canvas is saved: a tight bounding box cuts the labels of 3-D axes
+    for ext in ('png', 'pdf'):
+        fig.savefig(os.path.join(OUT, 'FigR6_deaggregation_3d.' + ext), bbox_inches=fig.bbox_inches)
+    plt.close(fig)
 
 
 def main(res, ppd, extra=None):

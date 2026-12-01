@@ -7,3 +7,5 @@ model_v2/model/sens/
 model_v2/model/out_*/
 # OpenQuake engine logs
 model_v2/model/*_engine.txt
+# intermediate HTML of the Word build (absolute image paths)
+paper_methodology/word_build/*_in.html

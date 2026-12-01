@@ -1,7 +1,8 @@
 """
 Common figure style for the UAE-PSHA-2026 paper (journal print).
 
-- Arial 8 pt (labels) / 7 pt (ticks, legends); no titles inside the figures,
+- Arial 9 pt (labels) / 8 pt (ticks, legends, notes); no lettering below 8 pt
+  (journal guide: 8-12 pt at final size); no titles inside the figures,
   the caption carries the description; panels are labelled (a), (b), ...
 - widths of Springer / Elsevier journals: single column 84 mm, 1.5 column
   129 mm, double column 174 mm
@@ -18,6 +19,23 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 MM = 1 / 25.4
+MIN_PT = 8.0     # smallest lettering in any figure
+
+from matplotlib.font_manager import FontProperties as _FP      # noqa: E402
+
+_set_size = _FP.set_size
+
+
+def _min_size(self, size):
+    """every explicit font size is raised to MIN_PT"""
+    try:
+        size = max(float(size), MIN_PT)
+    except (TypeError, ValueError):
+        pass
+    _set_size(self, size)
+
+
+_FP.set_size = _min_size
 SINGLE, ONEHALF, DOUBLE = 84 * MM, 129 * MM, 174 * MM
 
 BLUE, ORANGE, AQUA = '#2a78d6', '#eb6834', '#1baf7a'
@@ -35,9 +53,9 @@ WORLD = r'C:/Program Files/QGIS 4.2.2/apps/qgis/resources/data/world_map.gpkg'
 plt.rcParams.update({
     'font.family': 'sans-serif',
     'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
-    'font.size': 8, 'axes.labelsize': 8, 'axes.titlesize': 8,
-    'xtick.labelsize': 7, 'ytick.labelsize': 7, 'legend.fontsize': 7,
-    'legend.title_fontsize': 7, 'legend.frameon': False,
+    'font.size': 9, 'axes.labelsize': 9, 'axes.titlesize': 9,
+    'xtick.labelsize': 8, 'ytick.labelsize': 8, 'legend.fontsize': 8,
+    'legend.title_fontsize': 8, 'legend.frameon': False,
     'axes.linewidth': 0.6, 'axes.edgecolor': INK, 'axes.labelcolor': INK,
     'xtick.color': INK, 'ytick.color': INK,
     'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
@@ -62,7 +80,7 @@ G = 'g'
 
 def panel(ax, letter, x=-0.02, y=1.02, **kw):
     """bold panel label (a), (b), ... above the top-left corner"""
-    ax.text(x, y, '(%s)' % letter, transform=ax.transAxes, fontsize=9,
+    ax.text(x, y, '(%s)' % letter, transform=ax.transAxes, fontsize=10,
             fontweight='bold', ha='right', va='bottom', color=INK, **kw)
 
 

@@ -44,6 +44,12 @@ def no_rlzs(text):
 # ------------------------------------------------------------ grid chunks
 with zipfile.ZipFile(os.path.join(REPO, 'build_scripts_and_data.zip')) as z:
     grid = z.read('job_chunk_00.ini').decode('utf8')
+    # the template predates the reference basin depths of job.ini (without them the
+    # engine sets z1pt0 and z2pt5 to NaN): take the site settings of the city job
+    SITE = r'(?ms)^\[site_params\].*?(?=^\[)'
+    site = re.search(SITE, CITY).group(0)
+    grid, n = re.subn(SITE, lambda m: site, grid)
+    assert n == 1
     os.makedirs(os.path.join(MODEL, 'chunks'), exist_ok=True)
     for i in range(10):
         open(os.path.join(MODEL, 'chunks', 'sites_%02d.csv' % i), 'wb').write(

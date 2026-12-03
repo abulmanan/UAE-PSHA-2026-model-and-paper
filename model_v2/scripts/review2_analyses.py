@@ -83,6 +83,10 @@ def deagg_shares(calc):
 
 
 def faults():
+    if not os.path.exists(s2.FAULTS):
+        # the table depends only on the GEM fault database, not on a hazard run
+        print('GEM fault database not found: fault_selection.csv is left as it is')
+        return
     zones = s2.read_zones()
     crust = {k: z for k, z in zones.items() if z['trt'] == 'Active Shallow Crust'}
     region = unary_union([z['poly'].buffer(0) for z in crust.values()])

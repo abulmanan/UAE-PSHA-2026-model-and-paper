@@ -16,6 +16,11 @@ their shared sources.
      catalogue, moment balance of every fault, return periods of the UAE
      faults and of the Makran sources against uae_faults_barakat.csv and
      makran_alternatives.csv.
+  5  every ground-motion model of the logic trees returns finite values at
+     the sites as the engine prepares them (with sites_csv the engine
+     replaces vs30, z1pt0 and z2pt5 by the reference values of the job
+     file; a reference depth left out becomes NaN and the models that
+     need it then contribute no hazard, without any message).
 
 Usage (OpenQuake python):  python verify_model.py [model dir]
 Exit code 0 = all checks passed. The report is written to verify_model_report.txt.
@@ -174,6 +179,39 @@ def main(model):
             ok = ok and abs(moment(rates) / float(r.Mo_rate) - 1) < 0.01
         check(ok, '%-22s %-2s return periods Mw>=6.5 / >=8.0: %4.0f / %5.0f yr (table %d / %d)' % (
             fn, r.segment, rp65, rp8, r['RP_M6.5plus_yr'], r['RP_M8plus_yr']))
+
+    say('\n5  ground-motion models at the sites as the engine prepares them')
+    from openquake.hazardlib.contexts import ContextMaker
+    probe = {}                                   # one small source per tectonic region
+    for fn, key in (('sm_A_zones.xml', 'F_BAR_Dibba'), ('sm_A_zones.xml', 'IN-01'), ('makran_line_c015.xml', 'MKRN')):
+        src = next(x for x in srcs[fn] if key in x.source_id)
+        if src.code == b'A':                  # the point of the zone nearest to Dubai
+            src = min(src, key=lambda q: (q.location.longitude - 55.27) ** 2 + (q.location.latitude - 25.20) ** 2)
+        probe[src.tectonic_region_type] = src
+    for job in ('job.ini', 'job_grid_00.ini', 'job_longperiod.ini', 'job_deagg.ini'):
+        if not os.path.exists(os.path.join(model, job)):
+            continue
+        oqj = readinput.get_oqparam(os.path.join(model, job))
+        sc = readinput.get_site_collection(oqj)
+        if oqj.prefer_global_site_params and not np.isnan(oqj.reference_vs30_value):
+            sc.set_global_params(oqj)             # what calculators/base.py does with sites_csv
+        nanpar = [n for n in sc.array.dtype.names if sc.array[n].dtype.kind == 'f' and np.isnan(sc.array[n]).any()]
+        check(not nanpar, '%s: site parameters %s' % (job, 'all defined (vs30 %g, z1pt0 %g, z2pt5 %g)' % (
+            sc.array['vs30'][0], sc.array['z1pt0'][0], sc.array['z2pt5'][0]) if not nanpar else 'NaN in ' + ', '.join(nanpar)))
+        glt = readinput.get_gsim_lt(oqj)
+        for trt, gsims in glt.values.items():
+            cm = ContextMaker(trt, gsims, oqj)
+            ctxs = cm.from_srcs([probe[trt]], sc)
+            ctxs = ctxs if isinstance(ctxs, list) else [ctxs]
+            if not ctxs:
+                check(False, '%s: %s: the test source is out of reach of every site' % (job, trt))
+                continue
+            mean = cm.get_mean_stds(ctxs)[0]
+            for i, g in enumerate(gsims):
+                n_bad = int((~np.isfinite(mean[i])).sum())
+                check(n_bad == 0, '%s: %-22s %-48s %s' % (
+                    job, trt, str(g).replace('\n', ' ')[:48],
+                    'finite for %d IMTs' % mean.shape[1] if not n_bad else '%d of %d values not finite' % (n_bad, mean[i].size)))
 
     say('\n' + ('ALL CHECKS PASSED' if not FAIL else '%d CHECK(S) FAILED' % len(FAIL)))
     open(os.path.join(HERE, 'verify_model_report.txt'), 'w', encoding='utf8').write('\n'.join(LINES) + '\n')

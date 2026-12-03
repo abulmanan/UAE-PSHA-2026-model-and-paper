@@ -47,6 +47,23 @@ described in the paper:
    term of the Gutenberg-Richter relation, so that models B and C carry the
    observed rate of Mw ≥ 5.0 (before 3-11 % low, depending on the zone).
 
+6. **One ground-motion model gave no crustal hazard (found on 3 December from
+   the first run of the rebuilt model).** With `sites_csv` the engine does not
+   use the vs30, z1pt0 and z2pt5 columns of the sites file: it replaces them
+   by the reference values of the job file (`calculators/base.py`,
+   `prefer_global_site_params`). The job files gave `reference_vs30_value`
+   but no reference depths, so z1pt0 and z2pt5 became NaN, the mean of
+   Abrahamson et al. (2014) became NaN, and that branch (weight 0.33 of the
+   crustal ground-motion models; 0.49 in the long-period tree) contributed
+   **no hazard from crustal sources**, without any message. All earlier runs
+   were affected, including the run of 30 November: at Al Ain the 2475-year
+   PGA of that branch was 0.026 g against about 0.2 g for the other two
+   models. **Fix:** `reference_depth_to_1pt0km_per_sec = -999` and
+   `reference_depth_to_2pt5km_per_sec = -999` in every job file (basin depth
+   not known: each model uses its own reference depth for Vs30 760 m/s, no
+   basin term). `verify_model.py` now checks that every ground-motion model
+   returns finite values at the sites as the engine prepares them.
+
 New crustal weights from the test: A 0.248, B 0.243, C 0.260, D 0.249
 (`scripts/model_test_results.csv`). Fault coupling unchanged (0.659, 8 events).
 
@@ -68,7 +85,8 @@ the engine sets `pointsource_distance = 40 km`.
 `run_all.bat` rebuilds the sensitivity copies (`sens\`, not kept in git), runs
 `scripts\verify_model.py` and stops if a check fails. The check confirms, among
 other things, that each of the 36 source-model paths carries exactly the sources
-of its two files (17 source groups; the defective model had 14). Progress:
+of its two files (17 source groups; the defective model had 14) and that every
+ground-motion model returns finite values at the sites. Progress:
 `run_all_log.txt`; calculation ids: `run_all_calcs.txt` (or `oq engine --lhc`).
 
 To rebuild the model from the data: `python scripts\build_model.py` (OpenQuake

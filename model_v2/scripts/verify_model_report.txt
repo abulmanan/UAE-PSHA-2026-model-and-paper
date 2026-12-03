@@ -54,4 +54,56 @@
   ok    makran_line_c030.xml   WE return periods Mw>=6.5 / >=8.0:   61 /   231 yr (table 61 / 231)
   ok    makran_area.xml        E  return periods Mw>=6.5 / >=8.0:   27 /  2173 yr (table 27 / 2173)
 
+5  ground-motion models at the sites as the engine prepares them
+  ok    job.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 11 IMTs
+  ok    job_grid_00.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_grid_00.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 3 IMTs
+  ok    job_longperiod.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_longperiod.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 6 IMTs
+  ok    job_deagg.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_deagg.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 4 IMTs
+
 ALL CHECKS PASSED

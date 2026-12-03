@@ -1,225 +1,225 @@
 group,branch,city,PGA_2475,SA(0.2)_2475,SA(1.0)_2475,SA(3.0)_2475
-Crustal source model,A_zones,AbuDhabi,0.0433,0.1194,0.0491,0.0154
-Crustal source model,A_zones,Dubai,0.091,0.2416,0.0824,0.0251
-Crustal source model,A_zones,Sharjah,0.1135,0.2968,0.0914,0.0272
-Crustal source model,A_zones,Ajman,0.1303,0.336,0.0975,0.0285
-Crustal source model,A_zones,UmmAlQuwain,0.1836,0.45,0.1109,0.03
-Crustal source model,A_zones,RasAlKhaimah,0.2086,0.5097,0.145,0.0403
-Crustal source model,A_zones,Fujairah,0.1795,0.4341,0.1261,0.0374
-Crustal source model,A_zones,AlAin,0.1785,0.437,0.1248,0.0369
-Crustal source model,B_faults_smoothed,AbuDhabi,0.0381,0.106,0.0434,0.0139
-Crustal source model,B_faults_smoothed,Dubai,0.0788,0.2109,0.0717,0.0218
-Crustal source model,B_faults_smoothed,Sharjah,0.108,0.2826,0.0814,0.0235
-Crustal source model,B_faults_smoothed,Ajman,0.1357,0.3446,0.0881,0.0245
-Crustal source model,B_faults_smoothed,UmmAlQuwain,0.1729,0.434,0.1014,0.0269
-Crustal source model,B_faults_smoothed,RasAlKhaimah,0.2182,0.5308,0.1226,0.031
-Crustal source model,B_faults_smoothed,Fujairah,0.2084,0.4801,0.107,0.0264
-Crustal source model,B_faults_smoothed,AlAin,0.0731,0.1749,0.0495,0.0142
-Crustal source model,C_adaptive,AbuDhabi,0.0384,0.1076,0.0397,0.0103
-Crustal source model,C_adaptive,Dubai,0.0809,0.2168,0.0681,0.0174
-Crustal source model,C_adaptive,Sharjah,0.1132,0.2962,0.0784,0.0191
-Crustal source model,C_adaptive,Ajman,0.144,0.3651,0.086,0.0203
-Crustal source model,C_adaptive,UmmAlQuwain,0.1819,0.4563,0.0996,0.0223
-Crustal source model,C_adaptive,RasAlKhaimah,0.2211,0.5373,0.1199,0.0265
-Crustal source model,C_adaptive,Fujairah,0.2044,0.4717,0.1039,0.0235
-Crustal source model,C_adaptive,AlAin,0.1167,0.2783,0.0598,0.0144
-Crustal source model,D_zones_faults,AbuDhabi,0.0298,0.0846,0.0348,0.0084
-Crustal source model,D_zones_faults,Dubai,0.0492,0.1365,0.0565,0.0136
-Crustal source model,D_zones_faults,Sharjah,0.0547,0.151,0.0612,0.0147
-Crustal source model,D_zones_faults,Ajman,0.0574,0.158,0.0634,0.0153
-Crustal source model,D_zones_faults,UmmAlQuwain,0.0653,0.179,0.0689,0.0164
-Crustal source model,D_zones_faults,RasAlKhaimah,0.0823,0.2213,0.0807,0.0195
-Crustal source model,D_zones_faults,Fujairah,0.0661,0.159,0.069,0.0194
-Crustal source model,D_zones_faults,AlAin,0.0313,0.0819,0.0378,0.0117
-Makran representation,3d,AbuDhabi,0.04,0.1091,0.0464,0.0151
-Makran representation,3d,Dubai,0.0869,0.2237,0.0812,0.0248
-Makran representation,3d,Sharjah,0.1136,0.2882,0.092,0.0271
-Makran representation,3d,Ajman,0.1365,0.3395,0.0994,0.0285
-Makran representation,3d,UmmAlQuwain,0.1758,0.4298,0.1132,0.0306
-Makran representation,3d,RasAlKhaimah,0.2338,0.557,0.151,0.0395
-Makran representation,3d,Fujairah,0.224,0.5152,0.1458,0.0393
-Makran representation,3d,AlAin,0.1226,0.2907,0.0872,0.0266
-Makran representation,line,AbuDhabi,0.0377,0.1053,0.0413,0.0119
-Makran representation,line,Dubai,0.0754,0.2033,0.068,0.0194
-Makran representation,line,Sharjah,0.0987,0.2608,0.0761,0.0209
-Makran representation,line,Ajman,0.1196,0.3065,0.0817,0.0219
-Makran representation,line,UmmAlQuwain,0.1567,0.3913,0.0924,0.0235
-Makran representation,line,RasAlKhaimah,0.1826,0.4461,0.1104,0.0283
-Makran representation,line,Fujairah,0.1645,0.3853,0.0961,0.026
-Makran representation,line,AlAin,0.1137,0.2729,0.0702,0.0204
-Makran representation,area,AbuDhabi,0.0374,0.1049,0.0396,0.0103
-Makran representation,area,Dubai,0.0742,0.2015,0.0647,0.0168
-Makran representation,area,Sharjah,0.0975,0.2587,0.0723,0.0182
-Makran representation,area,Ajman,0.1184,0.3045,0.0775,0.0191
-Makran representation,area,UmmAlQuwain,0.1558,0.3898,0.0884,0.0209
-Makran representation,area,RasAlKhaimah,0.1801,0.4414,0.1034,0.0244
-Makran representation,area,Fujairah,0.157,0.3703,0.0813,0.0192
-Makran representation,area,AlAin,0.1128,0.2711,0.0635,0.0157
-Makran branch,mk_area,AbuDhabi,0.0374,0.1049,0.0396,0.0103
-Makran branch,mk_area,Dubai,0.0742,0.2015,0.0647,0.0168
-Makran branch,mk_area,Sharjah,0.0975,0.2587,0.0723,0.0182
-Makran branch,mk_area,Ajman,0.1184,0.3045,0.0775,0.0191
-Makran branch,mk_area,UmmAlQuwain,0.1558,0.3898,0.0884,0.0209
-Makran branch,mk_area,RasAlKhaimah,0.1801,0.4414,0.1034,0.0244
-Makran branch,mk_area,Fujairah,0.157,0.3703,0.0813,0.0192
-Makran branch,mk_area,AlAin,0.1128,0.2711,0.0635,0.0157
-Makran branch,mk_full_c005,AbuDhabi,0.0384,0.1067,0.0425,0.0122
-Makran branch,mk_full_c005,Dubai,0.0791,0.2101,0.0709,0.0199
-Makran branch,mk_full_c005,Sharjah,0.1038,0.2706,0.0797,0.0216
-Makran branch,mk_full_c005,Ajman,0.1256,0.3186,0.0857,0.0226
-Makran branch,mk_full_c005,UmmAlQuwain,0.1638,0.4059,0.0975,0.0244
-Makran branch,mk_full_c005,RasAlKhaimah,0.1992,0.4834,0.1197,0.0298
-Makran branch,mk_full_c005,Fujairah,0.1828,0.4251,0.104,0.0267
-Makran branch,mk_full_c005,AlAin,0.1175,0.2806,0.0744,0.0209
-Makran branch,mk_full_c015,AbuDhabi,0.0407,0.1104,0.0481,0.016
-Makran branch,mk_full_c015,Dubai,0.0894,0.2285,0.0845,0.0263
-Makran branch,mk_full_c015,Sharjah,0.1166,0.2943,0.0957,0.0285
-Makran branch,mk_full_c015,Ajman,0.1401,0.3468,0.1034,0.0299
-Makran branch,mk_full_c015,UmmAlQuwain,0.1798,0.4378,0.1173,0.032
-Makran branch,mk_full_c015,RasAlKhaimah,0.2396,0.5694,0.1561,0.0411
-Makran branch,mk_full_c015,Fujairah,0.2368,0.5419,0.1568,0.0424
-Makran branch,mk_full_c015,AlAin,0.1264,0.2982,0.0933,0.0288
-Makran branch,mk_full_c030,AbuDhabi,0.0442,0.1154,0.0561,0.0208
-Makran branch,mk_full_c030,Dubai,0.1054,0.2569,0.1053,0.0344
-Makran branch,mk_full_c030,Sharjah,0.1357,0.3299,0.1199,0.0376
-Makran branch,mk_full_c030,Ajman,0.1605,0.3863,0.1299,0.0394
-Makran branch,mk_full_c030,UmmAlQuwain,0.2021,0.484,0.1466,0.0421
-Makran branch,mk_full_c030,RasAlKhaimah,0.2991,0.699,0.2086,0.0557
-Makran branch,mk_full_c030,Fujairah,0.3121,0.7083,0.2234,0.0603
-Makran branch,mk_full_c030,AlAin,0.1383,0.3221,0.1154,0.037
-Makran branch,mk_line_c005,AbuDhabi,0.0375,0.105,0.0401,0.0108
-Makran branch,mk_line_c005,Dubai,0.0745,0.202,0.0657,0.0175
-Makran branch,mk_line_c005,Sharjah,0.0978,0.2593,0.0733,0.019
-Makran branch,mk_line_c005,Ajman,0.1187,0.3051,0.0787,0.02
-Makran branch,mk_line_c005,UmmAlQuwain,0.156,0.3902,0.0895,0.0216
-Makran branch,mk_line_c005,RasAlKhaimah,0.1808,0.4427,0.1054,0.0256
-Makran branch,mk_line_c005,Fujairah,0.1592,0.3746,0.0856,0.0212
-Makran branch,mk_line_c005,AlAin,0.1131,0.2716,0.0655,0.0172
-Makran branch,mk_line_c015,AbuDhabi,0.0376,0.1052,0.041,0.0117
-Makran branch,mk_line_c015,Dubai,0.0752,0.203,0.0675,0.019
-Makran branch,mk_line_c015,Sharjah,0.0985,0.2605,0.0755,0.0206
-Makran branch,mk_line_c015,Ajman,0.1194,0.3062,0.081,0.0215
-Makran branch,mk_line_c015,UmmAlQuwain,0.1565,0.3911,0.0918,0.0231
-Makran branch,mk_line_c015,RasAlKhaimah,0.1822,0.4454,0.1094,0.0277
-Makran branch,mk_line_c015,Fujairah,0.1633,0.3831,0.0939,0.025
-Makran branch,mk_line_c015,AlAin,0.1136,0.2726,0.0693,0.0198
-Makran branch,mk_line_c030,AbuDhabi,0.0379,0.1056,0.0424,0.013
-Makran branch,mk_line_c030,Dubai,0.0763,0.2045,0.0703,0.021
-Makran branch,mk_line_c030,Sharjah,0.0996,0.2622,0.0787,0.0226
-Makran branch,mk_line_c030,Ajman,0.1204,0.3078,0.0843,0.0236
-Makran branch,mk_line_c030,UmmAlQuwain,0.1573,0.3924,0.0951,0.0253
-Makran branch,mk_line_c030,RasAlKhaimah,0.1843,0.4492,0.1149,0.0305
-Makran branch,mk_line_c030,Fujairah,0.1694,0.3952,0.1058,0.0299
-Makran branch,mk_line_c030,AlAin,0.1144,0.2741,0.0743,0.0226
-Makran branch,mk_seg_c005,AbuDhabi,0.0393,0.1079,0.0451,0.0144
-Makran branch,mk_seg_c005,Dubai,0.0851,0.2197,0.0787,0.0238
-Makran branch,mk_seg_c005,Sharjah,0.1113,0.2833,0.0893,0.0261
-Makran branch,mk_seg_c005,Ajman,0.1336,0.3334,0.0965,0.0275
-Makran branch,mk_seg_c005,UmmAlQuwain,0.1726,0.4232,0.1105,0.0297
-Makran branch,mk_seg_c005,RasAlKhaimah,0.2308,0.5502,0.1483,0.0387
-Makran branch,mk_seg_c005,Fujairah,0.2147,0.496,0.1382,0.0373
-Makran branch,mk_seg_c005,AlAin,0.1189,0.2832,0.0819,0.0244
-Makran branch,mk_seg_c015,AbuDhabi,0.0431,0.1131,0.0537,0.0198
-Makran branch,mk_seg_c015,Dubai,0.1048,0.2548,0.1029,0.0335
-Makran branch,mk_seg_c015,Sharjah,0.1348,0.3275,0.1183,0.0371
-Makran branch,mk_seg_c015,Ajman,0.1588,0.383,0.1284,0.0391
-Makran branch,mk_seg_c015,UmmAlQuwain,0.2009,0.4825,0.1468,0.0423
-Makran branch,mk_seg_c015,RasAlKhaimah,0.3157,0.7386,0.217,0.058
-Makran branch,mk_seg_c015,Fujairah,0.3023,0.6942,0.2145,0.0582
-Makran branch,mk_seg_c015,AlAin,0.1289,0.3036,0.1043,0.0333
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],AbuDhabi,0.0476,0.133,0.0561,0.0166
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],Dubai,0.0966,0.2622,0.0886,0.0262
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],Sharjah,0.1263,0.3354,0.098,0.0282
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],Ajman,0.1529,0.393,0.1045,0.0293
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],UmmAlQuwain,0.1966,0.4906,0.1177,0.0312
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],RasAlKhaimah,0.2346,0.5595,0.1404,0.0379
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],Fujairah,0.2175,0.4986,0.1226,0.0341
-GMPE Active Shallow Crust,[ZafaraniEtAl2018],AlAin,0.1519,0.3596,0.0918,0.0288
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],AbuDhabi,0.0127,0.0287,0.0153,0.0063
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Dubai,0.0343,0.0789,0.0329,0.0113
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Sharjah,0.0413,0.0952,0.0372,0.0123
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Ajman,0.0451,0.1039,0.0396,0.0129
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],UmmAlQuwain,0.0549,0.127,0.0442,0.0138
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],RasAlKhaimah,0.0794,0.1826,0.0595,0.0174
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Fujairah,0.0682,0.1505,0.063,0.0195
-GMPE Active Shallow Crust,[AbrahamsonEtAl2014],AlAin,0.0242,0.0515,0.0302,0.0115
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,AbuDhabi,0.016,0.0364,0.0195,0.0076
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Dubai,0.0625,0.158,0.0509,0.0147
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Sharjah,0.0956,0.2445,0.065,0.0168
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Ajman,0.127,0.3192,0.0752,0.0184
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,UmmAlQuwain,0.1799,0.4485,0.0928,0.0208
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,RasAlKhaimah,0.2183,0.5513,0.1266,0.028
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Fujairah,0.1961,0.4733,0.1103,0.0261
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,AlAin,0.1257,0.3134,0.0829,0.0209
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,AbuDhabi,0.019,0.0445,0.0229,0.0092
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Dubai,0.0653,0.1669,0.0537,0.0161
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Sharjah,0.0956,0.2451,0.0667,0.0181
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Ajman,0.1238,0.3111,0.0761,0.0195
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,UmmAlQuwain,0.1718,0.4264,0.0925,0.0217
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,RasAlKhaimah,0.2092,0.5251,0.1248,0.0283
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Fujairah,0.1882,0.4519,0.1096,0.0263
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,AlAin,0.1219,0.3028,0.0826,0.021
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,AbuDhabi,0.0256,0.0617,0.0293,0.0122
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Dubai,0.0694,0.1797,0.0581,0.019
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Sharjah,0.0965,0.2487,0.0697,0.0207
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Ajman,0.1215,0.3059,0.0782,0.0219
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,UmmAlQuwain,0.1648,0.4079,0.0932,0.0239
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,RasAlKhaimah,0.201,0.5023,0.1236,0.0298
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Fujairah,0.1807,0.4338,0.1091,0.0273
-GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,AlAin,0.1186,0.2944,0.0825,0.0213
-GMPE Subduction Interface,[ParkerEtAl2020SInter],AbuDhabi,0.0379,0.1056,0.0408,0.0112
-GMPE Subduction Interface,[ParkerEtAl2020SInter],Dubai,0.0773,0.2057,0.0686,0.0185
-GMPE Subduction Interface,[ParkerEtAl2020SInter],Sharjah,0.1014,0.2647,0.0772,0.0201
-GMPE Subduction Interface,[ParkerEtAl2020SInter],Ajman,0.1227,0.3112,0.0831,0.0211
-GMPE Subduction Interface,[ParkerEtAl2020SInter],UmmAlQuwain,0.1605,0.3974,0.0946,0.0229
-GMPE Subduction Interface,[ParkerEtAl2020SInter],RasAlKhaimah,0.1926,0.4644,0.116,0.0278
-GMPE Subduction Interface,[ParkerEtAl2020SInter],Fujairah,0.1746,0.4021,0.1005,0.0244
-GMPE Subduction Interface,[ParkerEtAl2020SInter],AlAin,0.1154,0.2752,0.0702,0.0186
-GMPE Subduction Interface,[KuehnEtAl2020SInter],AbuDhabi,0.0385,0.1064,0.042,0.0128
-GMPE Subduction Interface,[KuehnEtAl2020SInter],Dubai,0.0792,0.2099,0.0705,0.0209
-GMPE Subduction Interface,[KuehnEtAl2020SInter],Sharjah,0.1038,0.2704,0.0794,0.0227
-GMPE Subduction Interface,[KuehnEtAl2020SInter],Ajman,0.1253,0.3183,0.0853,0.0238
-GMPE Subduction Interface,[KuehnEtAl2020SInter],UmmAlQuwain,0.1633,0.4057,0.0971,0.0257
-GMPE Subduction Interface,[KuehnEtAl2020SInter],RasAlKhaimah,0.2,0.4883,0.1202,0.0317
-GMPE Subduction Interface,[KuehnEtAl2020SInter],Fujairah,0.1833,0.43,0.1064,0.0298
-GMPE Subduction Interface,[KuehnEtAl2020SInter],AlAin,0.1166,0.2785,0.0732,0.0221
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],AbuDhabi,0.0383,0.1068,0.0442,0.0133
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Dubai,0.0784,0.2097,0.0729,0.0213
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Sharjah,0.1027,0.2694,0.0818,0.023
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Ajman,0.1241,0.3166,0.0876,0.0241
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],UmmAlQuwain,0.1619,0.4027,0.0992,0.0259
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],RasAlKhaimah,0.196,0.4761,0.1214,0.0315
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Fujairah,0.1795,0.4191,0.1088,0.0296
-GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],AlAin,0.1163,0.2793,0.0777,0.0227
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],AbuDhabi,0.0382,0.1061,0.0423,0.0124
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Dubai,0.0781,0.208,0.0705,0.0202
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Sharjah,0.1024,0.2677,0.0792,0.0219
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Ajman,0.1239,0.3148,0.0851,0.0229
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],UmmAlQuwain,0.1617,0.4013,0.0967,0.0248
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],RasAlKhaimah,0.1959,0.4752,0.1187,0.0303
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Fujairah,0.1789,0.4163,0.1048,0.0279
-GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],AlAin,0.1161,0.2775,0.0736,0.0212
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],AbuDhabi,0.0383,0.1064,0.0423,0.0124
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Dubai,0.0785,0.2091,0.0708,0.0202
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Sharjah,0.1029,0.2692,0.0797,0.0219
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Ajman,0.1244,0.3165,0.0856,0.023
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],UmmAlQuwain,0.1623,0.4036,0.0974,0.0248
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],RasAlKhaimah,0.1968,0.4795,0.1199,0.0303
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Fujairah,0.1795,0.4181,0.1055,0.0279
-GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],AlAin,0.1162,0.2779,0.0738,0.0212
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],AbuDhabi,0.0383,0.1064,0.0423,0.0124
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Dubai,0.0785,0.209,0.0708,0.0203
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Sharjah,0.1028,0.2687,0.0796,0.022
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Ajman,0.1241,0.3159,0.0855,0.023
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],UmmAlQuwain,0.1619,0.4023,0.0971,0.0249
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],RasAlKhaimah,0.196,0.4766,0.1194,0.0304
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Fujairah,0.1792,0.417,0.1056,0.0281
-GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],AlAin,0.1161,0.2777,0.0738,0.0213
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],AbuDhabi,0.0382,0.1061,0.0423,0.0124
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Dubai,0.078,0.2074,0.0705,0.0202
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Sharjah,0.1023,0.2669,0.0792,0.0219
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Ajman,0.1238,0.3141,0.0851,0.0229
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],UmmAlQuwain,0.1617,0.4003,0.0966,0.0247
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],RasAlKhaimah,0.1958,0.4736,0.1187,0.0302
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Fujairah,0.1788,0.4158,0.1048,0.0278
-GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],AlAin,0.1161,0.2775,0.0736,0.0212
+Crustal source model,A_zones,AbuDhabi,0.0456,0.1217,0.0513,0.0161
+Crustal source model,A_zones,Dubai,0.1141,0.2754,0.0875,0.0265
+Crustal source model,A_zones,Sharjah,0.1459,0.3487,0.0976,0.0288
+Crustal source model,A_zones,Ajman,0.1669,0.3963,0.1049,0.0303
+Crustal source model,A_zones,UmmAlQuwain,0.2271,0.5274,0.1184,0.0318
+Crustal source model,A_zones,RasAlKhaimah,0.2667,0.638,0.1703,0.0463
+Crustal source model,A_zones,Fujairah,0.2156,0.5063,0.1389,0.0402
+Crustal source model,A_zones,AlAin,0.2398,0.5717,0.1551,0.0437
+Crustal source model,B_faults_smoothed,AbuDhabi,0.0448,0.1191,0.0535,0.0182
+Crustal source model,B_faults_smoothed,Dubai,0.1108,0.2689,0.09,0.029
+Crustal source model,B_faults_smoothed,Sharjah,0.1549,0.3707,0.1018,0.0313
+Crustal source model,B_faults_smoothed,Ajman,0.1903,0.4495,0.1113,0.0328
+Crustal source model,B_faults_smoothed,UmmAlQuwain,0.2354,0.5543,0.1238,0.0346
+Crustal source model,B_faults_smoothed,RasAlKhaimah,0.3175,0.7555,0.1837,0.0485
+Crustal source model,B_faults_smoothed,Fujairah,0.2624,0.6027,0.1485,0.0412
+Crustal source model,B_faults_smoothed,AlAin,0.2065,0.5018,0.1502,0.0435
+Crustal source model,C_adaptive,AbuDhabi,0.0454,0.1208,0.05,0.0159
+Crustal source model,C_adaptive,Dubai,0.1145,0.2771,0.0869,0.0263
+Crustal source model,C_adaptive,Sharjah,0.1629,0.3887,0.0996,0.0287
+Crustal source model,C_adaptive,Ajman,0.2008,0.4756,0.1101,0.0303
+Crustal source model,C_adaptive,UmmAlQuwain,0.2467,0.5798,0.1232,0.0318
+Crustal source model,C_adaptive,RasAlKhaimah,0.3204,0.7619,0.1832,0.0468
+Crustal source model,C_adaptive,Fujairah,0.2586,0.5944,0.1471,0.0405
+Crustal source model,C_adaptive,AlAin,0.2306,0.5545,0.1539,0.0436
+Crustal source model,D_zones_faults,AbuDhabi,0.0461,0.1226,0.0542,0.0182
+Crustal source model,D_zones_faults,Dubai,0.114,0.2754,0.0903,0.029
+Crustal source model,D_zones_faults,Sharjah,0.1458,0.3485,0.1004,0.0312
+Crustal source model,D_zones_faults,Ajman,0.1667,0.396,0.1076,0.0327
+Crustal source model,D_zones_faults,UmmAlQuwain,0.2269,0.5271,0.1208,0.0345
+Crustal source model,D_zones_faults,RasAlKhaimah,0.2663,0.6372,0.1714,0.048
+Crustal source model,D_zones_faults,Fujairah,0.2156,0.5063,0.1398,0.0409
+Crustal source model,D_zones_faults,AlAin,0.2398,0.5717,0.1552,0.0437
+Makran representation,3d,AbuDhabi,0.0471,0.1234,0.0557,0.0192
+Makran representation,3d,Dubai,0.1193,0.2857,0.0975,0.0312
+Makran representation,3d,Sharjah,0.1598,0.3792,0.1107,0.034
+Makran representation,3d,Ajman,0.1904,0.4475,0.12,0.0358
+Makran representation,3d,UmmAlQuwain,0.2435,0.5673,0.1349,0.0379
+Makran representation,3d,RasAlKhaimah,0.3237,0.7661,0.2035,0.0544
+Makran representation,3d,Fujairah,0.2735,0.6313,0.174,0.0491
+Makran representation,3d,AlAin,0.2317,0.5548,0.1585,0.0459
+Makran representation,line,AbuDhabi,0.045,0.1204,0.0514,0.0167
+Makran representation,line,Dubai,0.1116,0.2708,0.0864,0.027
+Makran representation,line,Sharjah,0.1503,0.3605,0.097,0.0291
+Makran representation,line,Ajman,0.1794,0.4253,0.1052,0.0306
+Makran representation,line,UmmAlQuwain,0.2315,0.5422,0.1179,0.0321
+Makran representation,line,RasAlKhaimah,0.2864,0.6847,0.1695,0.0454
+Makran representation,line,Fujairah,0.2294,0.5323,0.1357,0.0388
+Makran representation,line,AlAin,0.2293,0.5502,0.1522,0.0431
+Makran representation,area,AbuDhabi,0.0448,0.1201,0.0504,0.0159
+Makran representation,area,Dubai,0.1111,0.27,0.0845,0.0257
+Makran representation,area,Sharjah,0.1499,0.3598,0.0948,0.0278
+Makran representation,area,Ajman,0.1791,0.4246,0.1029,0.0292
+Makran representation,area,UmmAlQuwain,0.2313,0.5418,0.1158,0.0307
+Makran representation,area,RasAlKhaimah,0.2858,0.6834,0.1664,0.0438
+Makran representation,area,Fujairah,0.2262,0.5258,0.1282,0.0358
+Makran representation,area,AlAin,0.2293,0.5502,0.1513,0.0424
+Makran branch,mk_area,AbuDhabi,0.0448,0.1201,0.0504,0.0159
+Makran branch,mk_area,Dubai,0.1111,0.27,0.0845,0.0257
+Makran branch,mk_area,Sharjah,0.1499,0.3598,0.0948,0.0278
+Makran branch,mk_area,Ajman,0.1791,0.4246,0.1029,0.0292
+Makran branch,mk_area,UmmAlQuwain,0.2313,0.5418,0.1158,0.0307
+Makran branch,mk_area,RasAlKhaimah,0.2858,0.6834,0.1664,0.0438
+Makran branch,mk_area,Fujairah,0.2262,0.5258,0.1282,0.0358
+Makran branch,mk_area,AlAin,0.2293,0.5502,0.1513,0.0424
+Makran branch,mk_full_c005,AbuDhabi,0.0458,0.1216,0.0527,0.0173
+Makran branch,mk_full_c005,Dubai,0.1145,0.2765,0.0897,0.028
+Makran branch,mk_full_c005,Sharjah,0.1541,0.368,0.1011,0.0303
+Makran branch,mk_full_c005,Ajman,0.1839,0.4344,0.1099,0.0319
+Makran branch,mk_full_c005,UmmAlQuwain,0.2365,0.5526,0.1232,0.0335
+Makran branch,mk_full_c005,RasAlKhaimah,0.3002,0.7148,0.1807,0.0481
+Makran branch,mk_full_c005,Fujairah,0.2456,0.5673,0.1463,0.0411
+Makran branch,mk_full_c005,AlAin,0.2306,0.5527,0.1549,0.0441
+Makran branch,mk_full_c015,AbuDhabi,0.0478,0.1246,0.0572,0.02
+Makran branch,mk_full_c015,Dubai,0.1216,0.2899,0.1006,0.0324
+Makran branch,mk_full_c015,Sharjah,0.1625,0.3844,0.114,0.0353
+Makran branch,mk_full_c015,Ajman,0.1932,0.4537,0.1236,0.0372
+Makran branch,mk_full_c015,UmmAlQuwain,0.2469,0.5739,0.1388,0.0392
+Makran branch,mk_full_c015,RasAlKhaimah,0.3297,0.779,0.209,0.056
+Makran branch,mk_full_c015,Fujairah,0.2843,0.6544,0.1837,0.0518
+Makran branch,mk_full_c015,AlAin,0.2332,0.5576,0.1618,0.0473
+Makran branch,mk_full_c030,AbuDhabi,0.0506,0.1291,0.0636,0.0233
+Makran branch,mk_full_c030,Dubai,0.1322,0.3103,0.117,0.0386
+Makran branch,mk_full_c030,Sharjah,0.1749,0.4088,0.1329,0.0419
+Makran branch,mk_full_c030,Ajman,0.2062,0.4817,0.1445,0.0441
+Makran branch,mk_full_c030,UmmAlQuwain,0.2609,0.6052,0.1616,0.0468
+Makran branch,mk_full_c030,RasAlKhaimah,0.3703,0.8744,0.2473,0.0666
+Makran branch,mk_full_c030,Fujairah,0.3426,0.782,0.2368,0.0655
+Makran branch,mk_full_c030,AlAin,0.237,0.5647,0.1714,0.0515
+Makran branch,mk_line_c005,AbuDhabi,0.0449,0.1202,0.0507,0.0162
+Makran branch,mk_line_c005,Dubai,0.1112,0.2702,0.085,0.0261
+Makran branch,mk_line_c005,Sharjah,0.15,0.36,0.0955,0.0282
+Makran branch,mk_line_c005,Ajman,0.1791,0.4248,0.1035,0.0296
+Makran branch,mk_line_c005,UmmAlQuwain,0.2313,0.5419,0.1164,0.0311
+Makran branch,mk_line_c005,RasAlKhaimah,0.286,0.6838,0.1673,0.0442
+Makran branch,mk_line_c005,Fujairah,0.2271,0.5276,0.1303,0.0368
+Makran branch,mk_line_c005,AlAin,0.2293,0.5502,0.1515,0.0426
+Makran branch,mk_line_c015,AbuDhabi,0.045,0.1203,0.0513,0.0166
+Makran branch,mk_line_c015,Dubai,0.1115,0.2706,0.0861,0.0268
+Makran branch,mk_line_c015,Sharjah,0.1503,0.3604,0.0967,0.0289
+Makran branch,mk_line_c015,Ajman,0.1793,0.4252,0.1049,0.0304
+Makran branch,mk_line_c015,UmmAlQuwain,0.2314,0.5422,0.1176,0.0319
+Makran branch,mk_line_c015,RasAlKhaimah,0.2863,0.6845,0.1691,0.0452
+Makran branch,mk_line_c015,Fujairah,0.2289,0.5313,0.1346,0.0384
+Makran branch,mk_line_c015,AlAin,0.2293,0.5502,0.152,0.043
+Makran branch,mk_line_c030,AbuDhabi,0.0452,0.1205,0.0521,0.0173
+Makran branch,mk_line_c030,Dubai,0.1119,0.2713,0.0877,0.0279
+Makran branch,mk_line_c030,Sharjah,0.1506,0.361,0.0985,0.03
+Makran branch,mk_line_c030,Ajman,0.1796,0.4257,0.1068,0.0315
+Makran branch,mk_line_c030,UmmAlQuwain,0.2316,0.5425,0.1194,0.033
+Makran branch,mk_line_c030,RasAlKhaimah,0.2869,0.6856,0.1716,0.0465
+Makran branch,mk_line_c030,Fujairah,0.2316,0.5367,0.1407,0.0407
+Makran branch,mk_line_c030,AlAin,0.2293,0.5503,0.1528,0.0435
+Makran branch,mk_seg_c005,AbuDhabi,0.0464,0.1223,0.0543,0.0184
+Makran branch,mk_seg_c005,Dubai,0.1174,0.282,0.0949,0.0302
+Makran branch,mk_seg_c005,Sharjah,0.1574,0.3746,0.1079,0.0329
+Makran branch,mk_seg_c005,Ajman,0.1876,0.4419,0.1171,0.0347
+Makran branch,mk_seg_c005,UmmAlQuwain,0.2405,0.5613,0.1319,0.037
+Makran branch,mk_seg_c005,RasAlKhaimah,0.3192,0.7567,0.1994,0.0533
+Makran branch,mk_seg_c005,Fujairah,0.2648,0.6119,0.1667,0.0469
+Makran branch,mk_seg_c005,AlAin,0.2301,0.5519,0.1552,0.0445
+Makran branch,mk_seg_c015,AbuDhabi,0.0493,0.1265,0.0612,0.0222
+Makran branch,mk_seg_c015,Dubai,0.1293,0.305,0.1137,0.0374
+Makran branch,mk_seg_c015,Sharjah,0.1711,0.4023,0.1297,0.0409
+Makran branch,mk_seg_c015,Ajman,0.2019,0.4743,0.1413,0.0432
+Makran branch,mk_seg_c015,UmmAlQuwain,0.2567,0.5978,0.1598,0.0464
+Makran branch,mk_seg_c015,RasAlKhaimah,0.3753,0.8899,0.2492,0.0672
+Makran branch,mk_seg_c015,Fujairah,0.3311,0.7608,0.2265,0.0629
+Makran branch,mk_seg_c015,AlAin,0.2318,0.5552,0.1622,0.0481
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],AbuDhabi,0.0551,0.1526,0.0686,0.0232
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],Dubai,0.1131,0.3049,0.1086,0.0369
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],Sharjah,0.1449,0.3853,0.1197,0.0396
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],Ajman,0.173,0.4494,0.128,0.0415
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],UmmAlQuwain,0.2234,0.5589,0.1419,0.0429
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],RasAlKhaimah,0.2854,0.6857,0.1911,0.0602
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],Fujairah,0.2454,0.5753,0.1626,0.0528
+GMPE Active Shallow Crust,[ZafaraniEtAl2018],AlAin,0.2232,0.5423,0.1683,0.0586
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],AbuDhabi,0.0378,0.0751,0.0385,0.0119
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Dubai,0.1338,0.2836,0.0756,0.0209
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Sharjah,0.186,0.395,0.0867,0.0229
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Ajman,0.2159,0.4626,0.0938,0.0242
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],UmmAlQuwain,0.2678,0.5738,0.1036,0.0257
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],RasAlKhaimah,0.3312,0.7412,0.1588,0.0392
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],Fujairah,0.2563,0.5609,0.1281,0.0327
+GMPE Active Shallow Crust,[AbrahamsonEtAl2014],AlAin,0.2665,0.6032,0.1411,0.0352
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,AbuDhabi,0.0207,0.048,0.0243,0.0091
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Dubai,0.0753,0.1924,0.0639,0.0182
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Sharjah,0.1117,0.2875,0.0798,0.0208
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Ajman,0.146,0.3712,0.0917,0.0227
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,UmmAlQuwain,0.2099,0.5271,0.1116,0.0251
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,RasAlKhaimah,0.2782,0.7227,0.1848,0.0405
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,Fujairah,0.2197,0.5423,0.1365,0.0326
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,AlAin,0.2005,0.5238,0.1523,0.0355
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,AbuDhabi,0.0247,0.0578,0.0289,0.0114
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Dubai,0.0796,0.2046,0.0679,0.0203
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Sharjah,0.1125,0.29,0.0828,0.0225
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Ajman,0.1431,0.364,0.0937,0.0242
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,UmmAlQuwain,0.2006,0.5017,0.1118,0.0264
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,RasAlKhaimah,0.2658,0.6854,0.1803,0.0402
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,Fujairah,0.2115,0.5221,0.1366,0.033
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,AlAin,0.1941,0.5047,0.1504,0.0352
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,AbuDhabi,0.0331,0.0789,0.0369,0.0154
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Dubai,0.0854,0.2212,0.0734,0.0237
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Sharjah,0.1144,0.2964,0.0867,0.0257
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Ajman,0.1413,0.3608,0.0967,0.0271
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,UmmAlQuwain,0.1927,0.4811,0.1129,0.0291
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,RasAlKhaimah,0.2547,0.6526,0.1765,0.0408
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,Fujairah,0.2045,0.5058,0.137,0.0342
+GMPE Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,AlAin,0.1882,0.4881,0.1486,0.0352
+GMPE Subduction Interface,[ParkerEtAl2020SInter],AbuDhabi,0.0453,0.1206,0.0512,0.0164
+GMPE Subduction Interface,[ParkerEtAl2020SInter],Dubai,0.1128,0.2726,0.0872,0.0267
+GMPE Subduction Interface,[ParkerEtAl2020SInter],Sharjah,0.152,0.3631,0.0984,0.0288
+GMPE Subduction Interface,[ParkerEtAl2020SInter],Ajman,0.1815,0.4284,0.1069,0.0303
+GMPE Subduction Interface,[ParkerEtAl2020SInter],UmmAlQuwain,0.2338,0.546,0.1201,0.0319
+GMPE Subduction Interface,[ParkerEtAl2020SInter],RasAlKhaimah,0.2932,0.6971,0.1755,0.0457
+GMPE Subduction Interface,[ParkerEtAl2020SInter],Fujairah,0.2371,0.5453,0.1409,0.0386
+GMPE Subduction Interface,[ParkerEtAl2020SInter],AlAin,0.2298,0.551,0.1529,0.0429
+GMPE Subduction Interface,[KuehnEtAl2020SInter],AbuDhabi,0.0457,0.1212,0.052,0.0174
+GMPE Subduction Interface,[KuehnEtAl2020SInter],Dubai,0.1139,0.2754,0.0885,0.0283
+GMPE Subduction Interface,[KuehnEtAl2020SInter],Sharjah,0.1532,0.3666,0.0998,0.0306
+GMPE Subduction Interface,[KuehnEtAl2020SInter],Ajman,0.1828,0.4327,0.1085,0.0322
+GMPE Subduction Interface,[KuehnEtAl2020SInter],UmmAlQuwain,0.2353,0.5509,0.1217,0.0339
+GMPE Subduction Interface,[KuehnEtAl2020SInter],RasAlKhaimah,0.2983,0.714,0.1783,0.0486
+GMPE Subduction Interface,[KuehnEtAl2020SInter],Fujairah,0.2427,0.5643,0.1445,0.042
+GMPE Subduction Interface,[KuehnEtAl2020SInter],AlAin,0.23,0.5515,0.1533,0.044
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],AbuDhabi,0.0455,0.1215,0.0536,0.0177
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Dubai,0.1134,0.2751,0.0903,0.0285
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Sharjah,0.1527,0.3658,0.1015,0.0307
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Ajman,0.1821,0.4314,0.1102,0.0323
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],UmmAlQuwain,0.2345,0.5488,0.123,0.0339
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],RasAlKhaimah,0.2954,0.7038,0.1785,0.048
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],Fujairah,0.2402,0.5558,0.1456,0.0415
+GMPE Subduction Interface,[AbrahamsonGulerce2020SInter],AlAin,0.2299,0.5516,0.1547,0.0441
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],AbuDhabi,0.0454,0.1208,0.0522,0.0172
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Dubai,0.113,0.2733,0.0883,0.0278
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Sharjah,0.1523,0.364,0.0994,0.03
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Ajman,0.1817,0.4296,0.1079,0.0315
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],UmmAlQuwain,0.234,0.547,0.1209,0.0332
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],RasAlKhaimah,0.2949,0.7022,0.1765,0.0474
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],Fujairah,0.2396,0.5539,0.1428,0.0406
+GMPE Subduction IntraSlab,[ZhaoEtAl2006SSlab],AlAin,0.2299,0.5513,0.1535,0.0436
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],AbuDhabi,0.0456,0.1214,0.0523,0.0172
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Dubai,0.114,0.2762,0.0891,0.0278
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Sharjah,0.1533,0.3676,0.1005,0.03
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Ajman,0.1828,0.4335,0.1092,0.0316
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],UmmAlQuwain,0.2355,0.5526,0.1227,0.0332
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],RasAlKhaimah,0.2973,0.7122,0.179,0.0474
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],Fujairah,0.2408,0.558,0.1444,0.0406
+GMPE Subduction IntraSlab,[ParkerEtAl2020SSlab],AlAin,0.2299,0.5515,0.1537,0.0436
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],AbuDhabi,0.0456,0.1215,0.0523,0.0172
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Dubai,0.1137,0.2755,0.089,0.0279
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Sharjah,0.1528,0.3661,0.1003,0.0301
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Ajman,0.1823,0.4317,0.109,0.0317
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],UmmAlQuwain,0.2345,0.5492,0.122,0.0334
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],RasAlKhaimah,0.2953,0.705,0.1778,0.0477
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],Fujairah,0.2401,0.5553,0.1446,0.041
+GMPE Subduction IntraSlab,[KuehnEtAl2020SSlab],AlAin,0.2299,0.5514,0.1537,0.0437
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],AbuDhabi,0.0453,0.1207,0.0522,0.0172
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Dubai,0.1129,0.2722,0.0883,0.0278
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Sharjah,0.1522,0.3627,0.0994,0.0299
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Ajman,0.1817,0.4283,0.1079,0.0315
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],UmmAlQuwain,0.234,0.5454,0.1208,0.0331
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],RasAlKhaimah,0.295,0.7,0.1763,0.0473
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],Fujairah,0.2394,0.5528,0.1427,0.0405
+GMPE Subduction IntraSlab,[AbrahamsonGulerce2020SSlab],AlAin,0.2299,0.5513,0.1535,0.0436

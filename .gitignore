@@ -14,3 +14,5 @@ paper_methodology/word_build/*_in.html
 model_v2/model/run_all_*.txt
 model_v2/model/verify_model_output.txt
 model_v2/scripts/build_log.txt
+# superseded engine logs kept locally
+model_v2/model/run_*_run1_*.txt

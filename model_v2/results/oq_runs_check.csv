@@ -1,12 +1,12 @@
 calc,description,sites,vs30,n_groups,n_sources,n_rlzs,path,same_smlt,same_gmlt
-156,"UAE-PSHA-2026 v2 (leakage-free weights, uniform fault coupli",8,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-157,UAE rock grid chunk 00 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-158,UAE rock grid chunk 01 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-159,UAE rock grid chunk 02 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-160,UAE rock grid chunk 03 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-161,UAE rock grid chunk 04 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-162,UAE rock grid chunk 05 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-163,UAE rock grid chunk 06 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-164,UAE rock grid chunk 07 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-165,UAE rock grid chunk 08 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
-166,UAE rock grid chunk 09 (v2),281,"(760.0, 760.0)",14,6436,2160,classical_disagg,True,True
+86,UAE-PSHA-2026 model of 3 Dec 2026 (source ids unique per mod,8,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+87,UAE rock grid chunk 00 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+88,UAE rock grid chunk 01 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+89,UAE rock grid chunk 02 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+90,UAE rock grid chunk 03 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+91,UAE rock grid chunk 04 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+92,UAE rock grid chunk 05 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+93,UAE rock grid chunk 06 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+94,UAE rock grid chunk 07 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+95,UAE rock grid chunk 08 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True
+96,UAE rock grid chunk 09 (v2),281,"(760.0, 760.0)",17,10651,2160,classical_disagg,True,True

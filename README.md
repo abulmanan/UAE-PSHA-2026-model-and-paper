@@ -1,5 +1,8 @@
 # UAE-PSHA-2026: a tested ensemble of the published UAE source models
 
+> **Current model and results: [model_v2/](model_v2/README.md), run of 3 December 2026.**
+> The text below describes the first version of the model; its weights, numbers and file names are superseded.
+
 OpenQuake-engine model (engine 3.26.2) for the United Arab Emirates.
 
 ## Idea of the study

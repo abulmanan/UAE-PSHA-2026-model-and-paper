@@ -1,8 +1,8 @@
 ,A,B,C,D
-"Tempered information gain, equal priors (adopted)",0.253,0.238,0.256,0.253
-"Untempered likelihood ratio, equal priors",0.23,0.008,0.511,0.25
-"Rate-normalised (location and magnitude only), tempered",0.245,0.245,0.264,0.246
-"Number only (N-test likelihood), tempered",0.258,0.243,0.242,0.257
-"Tempered, prior zones favoured (A, D 0.35; B, C 0.15)",0.352,0.142,0.153,0.353
-"Tempered, prior smoothed favoured (B, C 0.35; A, D 0.15)",0.152,0.335,0.36,0.152
-"Tempered, prior Sawires-type (A 0.6, C 0.4)",0.597,0.0,0.403,0.0
+"Tempered information gain, equal priors (adopted)",0.248,0.243,0.26,0.249
+"Untempered likelihood ratio, equal priors",0.06,0.015,0.859,0.066
+"Rate-normalised (location and magnitude only), tempered",0.244,0.247,0.265,0.244
+"Number only (N-test likelihood), tempered",0.255,0.245,0.245,0.255
+"Tempered, prior zones favoured (A, D 0.35; B, C 0.15)",0.349,0.146,0.156,0.349
+"Tempered, prior smoothed favoured (B, C 0.35; A, D 0.15)",0.149,0.339,0.363,0.149
+"Tempered, prior Sawires-type (A 0.6, C 0.4)",0.589,0.0,0.411,0.0

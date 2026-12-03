@@ -1,9 +1,25 @@
 # CURRENT MODEL: 3 December 2026 (corrected after the audit)
 
-**The results in this folder (`results/`, `results_cities/`, `results_design_values*/`,
-`model/results_design_values/`, `model/postprocess_results/`) are from the run of
-30 November and are superseded. They must be regenerated from a new run of this
-model; do not quote them.**
+**The result tables in `results/`, `model/results_design_values/` and
+`model/postprocess_results/` are from the run of 3 December 2026 with this model
+(OpenQuake 3.26.2, calculations 86-110, listed in `results/calculations_used.csv`).**
+The folders `results_cities/`, `results_design_values/` and
+`results_design_values_grid/` next to this file, and every run described in the
+lower part of this file, are from the defective model of 30 November and are
+superseded; do not quote them.
+
+Mean hazard on rock (Vs30 = 760 m/s) from this run:
+
+| City | PGA 475 yr (g) | PGA 2475 yr (g) | S_S (g) | S_1 (g) |
+|---|---|---|---|---|
+| Abu Dhabi | 0.029 | 0.045 | 0.132 | 0.064 |
+| Al Ain | 0.107 | 0.230 | 0.538 | 0.176 |
+| Dubai | 0.067 | 0.113 | 0.295 | 0.111 |
+| Sharjah | 0.086 | 0.153 | 0.384 | 0.125 |
+| Ajman | 0.099 | 0.182 | 0.449 | 0.134 |
+| Umm Al Quwain | 0.125 | 0.235 | 0.566 | 0.151 |
+| Ras Al Khaimah | 0.148 | 0.296 | 0.709 | 0.211 |
+| Fujairah | 0.122 | 0.240 | 0.564 | 0.171 |
 
 ## Why the model was rebuilt
 
@@ -93,22 +109,19 @@ To rebuild the model from the data: `python scripts\build_model.py` (OpenQuake
 python; about one minute). The catalogue is rebuilt separately with
 `python scripts\make_catalogue_sawires.py <Sawires .xls>` (needs xlrd).
 
-## After the run (replace the ids by those of `run_all_calcs.txt`)
+## After the run
 
-    python postprocess.py <cities>
-    python make_design_values.py <cities>
-    python make_design_maps.py <grid00>,...,<grid09>
-    python model_v2\scripts\weight_sensitivity.py <cities>
-    python model_v2\scripts\rtgm_check.py <cities>
-    python model_v2\scripts\oq_verification.py <cities> <grid00>,...,<grid09>
-    python model_v2\scripts\v2_summaries.py lp <longperiod> <cities>
-    python model_v2\scripts\v2_summaries.py sens <cities> coupling_low=<id> coupling_high=<id> fault_mmax_minus=<id> fault_mmax_plus=<id> reestimated_rates=<id> elhussain_sh09=<id>
-    python model_v2\scripts\v2_summaries.py deagg <deagg>
-    python model_v2\scripts\v2_summaries.py src <cities> <no_uae_faults> <no_faults>
-    python model_v2\scripts\review2_tests.py
-    python model_v2\scripts\review2_analyses.py <cities> <deagg>
-    python model_v2\scripts\review2_runs.py <cities> <crust_cut200> <trace_ne> <trace_sw> <longperiod_rlzs>
-    python model_v2\scripts\reconcile_sawires.py <cities>
+    python model_v2\scripts\postprocess_all.py
+
+(OpenQuake python, from any folder.) The script reads the calculation ids from
+the engine log of the run (`model\run_all_engine.txt`; for every job the newest
+calculation that was stored completely), runs every post-processing script
+(`postprocess.py`, `make_design_values.py`, `make_design_maps.py` and the
+scripts in `scripts/`), writes the ids to `results/calculations_used.csv` and
+ends with a check that all crustal ground-motion branches contribute at every
+city. Exit code 0 = all tables written and the check passed. On another PC the
+calculation ids differ; the result tables must agree with the ones in git to
+the printed precision.
 
 The sections below describe the earlier versions and are kept for the record.
 

@@ -4,7 +4,7 @@
 <sourceModel name="Makran line fault c015">
 <!-- M2 line fault as Barakat et al. (2024): 13 mm/yr, Mmax 8.55 -->
 <sourceGroup name="Subduction Interface" tectonicRegion="Subduction Interface">
-    <simpleFaultSource id="MKRN_LINE" name="Makran line fault (Barakat)">
+    <simpleFaultSource id="MKRN_LINE_c015" name="Makran line fault (Barakat)">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>66.45000 24.90000 65.45000 24.40000 62.95000 24.40000 60.90884 24.42356 58.51390 24.43599 57.31258 24.58269</gml:posList></gml:LineString>
             <dip>10.0</dip>
@@ -13,7 +13,9 @@
         </simpleFaultGeometry>
         <magScaleRel>StrasserInterface</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.50" bValue="0.85" characteristicMag="8.30" totalMomentRate="9.3951e+18" binWidth="0.1"/>
+        <incrementalMFD minMag="6.55" binWidth="0.1">
+            <occurRates>1.120561e-03 9.213734e-04 7.575925e-04 6.229249e-04 5.121954e-04 4.211489e-04 3.462866e-04 2.847316e-04 2.341185e-04 1.925022e-04 1.582835e-04 1.301475e-04 1.070128e-04 8.799048e-05 7.234952e-05 5.948886e-05 4.204775e-04 4.204775e-04 4.204775e-04 4.204775e-04 4.204775e-04</occurRates>
+        </incrementalMFD>
         <rake>90.0</rake>
     </simpleFaultSource>
 </sourceGroup>

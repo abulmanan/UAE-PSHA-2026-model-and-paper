@@ -38,6 +38,22 @@ Final source models: the zones with the published parameters of Sawires et
 al. (2019); smoothed seismicity (1975-T_END) and fault coupling (1920-T_END)
 from the whole catalogue. Catalogue: Sawires et al. (2019) only (no ComCat).
 
+Version 3 (2026-12-03), after the audit of the model:
+  - every source id carries the letter of its crustal model (Sh-01_A, IN-01_B,
+    F_ME_IR122_D, ...). OpenQuake 3.26.2 attaches a source that is identical
+    in several sourceModel files to the FIRST file only when the logic tree
+    also has an extendModel level (hazardlib/source_reader.reduce_sources), so
+    with shared ids models B, C and D were computed without the intraslab
+    zones, the UAE faults and (D) most of their sources;
+  - the smoothed rates are normalised with the truncation term of the
+    Gutenberg-Richter relation, so that each cell carries the observed rate of
+    Mw >= 5.0 (before: 3-11 % too low, depending on b and Mmax);
+  - the 40 faults are read from data/faults_gem_emme.json when the GEM
+    database file is not present;
+  - the catalogue is the published one, not declustered a second time
+    (make_catalogue_sawires.py);
+  - the information gain is computed from the unrounded log-likelihoods.
+
 Run with the OpenQuake python:  python step2_sources_v2.py
 """
 import json
@@ -61,6 +77,7 @@ ZONES_XML = os.path.join(HERE, 'sawires_zones_revised.xml')
 FAULTS = os.environ.get('GEM_FAULTS', os.path.join(
     ROOT, '..', '..', 'gem-global-active-faults-master', 'geojson',
     'gem_active_faults_harmonized.geojson'))
+FAULTS_JSON = os.path.join(DATA, 'faults_gem_emme.json')   # the selected faults, kept in the repository
 
 # ----------------------------------------------------------------------------
 # PARAMETERS
@@ -179,6 +196,12 @@ def first(v):
 
 
 def read_faults(region, zones, makran_poly):
+    if not os.path.exists(FAULTS):
+        d = json.load(open(FAULTS_JSON, encoding='utf8'))
+        print('GEM database file not found: %d faults read from data/faults_gem_emme.json'
+              % len(d['faults']))
+        return [dict(f, trace=[tuple(c) for c in f['trace']], mid=tuple(f['mid']))
+                for f in d['faults']]
     d = json.load(open(FAULTS, encoding='utf8'))
     out = []
     for f in d['features']:
@@ -221,6 +244,12 @@ def read_faults(region, zones, makran_poly):
         seen[f['id']] = seen.get(f['id'], 0) + 1
         if seen[f['id']] > 1:
             f['id'] += '_%d' % seen[f['id']]
+    # keep the selection in the repository (traces already oriented)
+    json.dump(dict(note='faults selected from the GEM Global Active Faults database (EMME) by '
+                        'step2_sources_v2.read_faults; traces ordered so that the fault dips to the right',
+                   faults=[dict(f, trace=[list(c) for c in orient(f['trace'], f['dip_dir'])],
+                                dip_dir=None, mid=list(f['mid'])) for f in out]),
+              open(FAULTS_JSON, 'w', encoding='utf8'), indent=0)
     return out
 
 
@@ -319,15 +348,32 @@ FAULT = '''    <simpleFaultSource id="{id}" name="{id}">
 '''
 
 
+SRC_ID = re.compile(r'(<(?:areaSource|simpleFaultSource|complexFaultSource|'
+                    r'characteristicFaultSource)\s+id=")([^"]+)(")')
+
+
+def tag_ids(xml, letter):
+    """source ids made unique to one crustal model: Sh-01 -> Sh-01_A (see the
+    docstring: sources shared between sourceModel files are lost by the engine)"""
+    return SRC_ID.sub(lambda m: '%s%s_%s%s' % (m.group(1), m.group(2), letter, m.group(3)), xml)
+
+
+def a_from_rate(rate, b, mmax):
+    """a-value of a doubly truncated G-R (up to the zone Mmax) whose annual rate
+    of Mw >= M_TEST is `rate`"""
+    return math.log10(rate / (1 - 10 ** (-b * (mmax - M_TEST)))) + M_TEST * b
+
+
 def group(trt, body):
     return ('<sourceGroup name="{0}" tectonicRegion="{0}">\n'.format(trt)
             + body + '</sourceGroup>\n')
 
 
-def write_model(fname, name, crust_body, zones, comment):
+def write_model(fname, name, crust_body, zones, comment, letter):
     deep = ''.join(z['xml'] + '\n' for z in zones.values()
                    if z['trt'] != 'Active Shallow Crust')
-    deep = deep.replace('\n        ', '\n    ')
+    deep = tag_ids(deep.replace('\n        ', '\n    '), letter)
+    crust_body = tag_ids(crust_body, letter)
     with open(os.path.join(SSM, fname), 'w', encoding='utf8') as f:
         f.write(HEAD.format(name=name))
         f.write('<!-- %s -->\n' % comment)
@@ -345,7 +391,7 @@ def point_sources(prefix, cells, rate45, zone_of, zones, mcap=None):
         mmax = z['mmax'] if mcap is None else min(z['mmax'], mcap)
         out.append(POINT.format(
             sid='%s%05d' % (prefix, i), lon=lo, lat=la, upper=z['upper'],
-            lower=z['lower'], a=math.log10(rate45[i]) + M_TEST * z['b'],
+            lower=z['lower'], a=a_from_rate(rate45[i], z['b'], z['mmax']),
             b=z['b'], mmax=mmax, dip=z['dip'], rake=z['rake'], hypo=z['hypo']))
     return ''.join(out)
 
@@ -376,7 +422,7 @@ def smooth_forecast(pdf, total45, zone_of, zones, m, mcap=None):
     for i, zid in enumerate(zone_of):
         z = zones[zid]
         mmax = z['mmax'] if mcap is None else min(z['mmax'], mcap)
-        a = math.log10(total45 * pdf[i]) + M_TEST * z['b']
+        a = a_from_rate(total45 * pdf[i], z['b'], z['mmax'])
         r[i] = rate_above(a, z['b'], mmax, m)
     return r
 
@@ -495,7 +541,7 @@ def main():
     test = sub(M_BINS[0], T_TRAIN, T_END)
     dur = T_END - T_TRAIN
     mbin = np.digitize(test.mw.values, M_BINS) - 1
-    rows = []
+    rows, l_raw = [], {}
     for k, f in fc.items():
         rate = [f(m) for m in M_BINS[:-1]] + [np.zeros(len(cells))]
         L = 0.
@@ -503,6 +549,7 @@ def main():
             lam = (rate[j] - rate[j + 1]) * dur
             L += poisson_ll(lam, test.cell.values[mbin == j])
         lam_all = rate[0] * dur
+        l_raw[k] = L
         rows.append(dict(model=k, N_obs=len(test), N_fc=round(lam_all.sum(), 1),
                          N_quantile=round(float(poisson.cdf(len(test), lam_all.sum())), 3),
                          N_obs_M6=int((test.mw >= 6.0).sum()),
@@ -510,7 +557,7 @@ def main():
                          L=round(L, 1),
                          S=round(s_ll(lam_all, test.cell.values), 1)))
     res = pd.DataFrame(rows).set_index('model')
-    ig = (res.L - res.L['A']) / len(test)
+    ig = (pd.Series(l_raw) - l_raw['A']) / len(test)     # from the unrounded log-likelihoods
     w = np.exp(ig) / np.exp(ig).sum()
     res['IG_per_eq_vs_A'] = ig.round(3)
     res['weight'] = w.round(3)
@@ -544,23 +591,23 @@ def main():
     write_model('sm_A_zones.xml', 'A: Sawires zones',
                 ''.join(z['xml'] + '\n' for z in zones_fin.values()), zones,
                 'Sawires et al. (2019) zones with their published geometry, '
-                'activity rates, b and Mmax (Sh-08 Mmax 6.5)')
+                'activity rates, b and Mmax (Sh-08 Mmax 6.5)', 'A')
     write_model('sm_B_faults_smoothed.xml', 'B: faults + smoothed background',
                 fault_sources(faults, coupling)
                 + point_sources('BG', cells, tot45 * pg, zone_of, zones_fin,
                                 M_BACKGROUND_MAX), zones,
                 'EMME faults (coupling %.3f) + ' % coupling
-                + cmt.format('Gaussian c=%g km' % tune['gauss']))
+                + cmt.format('Gaussian c=%g km' % tune['gauss']), 'B')
     write_model('sm_C_adaptive_smoothed.xml', 'C: adaptive smoothed seismicity',
                 point_sources('AS', cells, tot45 * pa, zone_of, zones_fin), zones,
-                cmt.format('adaptive n=%d' % tune['adaptive']))
+                cmt.format('adaptive n=%d' % tune['adaptive']), 'C')
     zd = ''.join(re.sub(r'maxMag="([\d.]+)"', lambda mm: 'maxMag="%.2f"' % min(
         float(mm.group(1)), M_BACKGROUND_MAX), z['xml']) + '\n'
         for z in zones_fin.values())
     write_model('sm_D_zones_faults.xml', 'D: Sawires zones + faults',
                 zd + fault_sources(faults, coupling), zones,
                 'zones truncated at Mw %.1f + EMME faults (coupling %.3f)'
-                % (M_BACKGROUND_MAX, coupling))
+                % (M_BACKGROUND_MAX, coupling), 'D')
     pd.DataFrame([{k: v for k, v in f.items() if k != 'trace'} for f in faults]
                  ).assign(aValue=[round(fault_a(f, coupling), 4) for f in faults]
                           ).to_csv(os.path.join(HERE, 'faults_used.csv'),

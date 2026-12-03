@@ -4,7 +4,7 @@
 <sourceModel name="D: Sawires zones + faults">
 <!-- zones truncated at Mw 6.5 + EMME faults (coupling 0.659) -->
 <sourceGroup name="Active Shallow Crust" tectonicRegion="Active Shallow Crust">
-    <simpleFaultSource id="F_BAR_Dibba" name="Dibba (Barakat 2024)">
+    <simpleFaultSource id="F_BAR_Dibba_D" name="Dibba (Barakat 2024)">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.8200 26.3000 56.3800 25.7600 56.0000 25.2900 55.6700 24.6500 55.3000 24.0500</gml:posList></gml:LineString>
             <dip>90.0</dip>
@@ -13,10 +13,12 @@
         </simpleFaultGeometry>
         <magScaleRel>WC1994</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.74" totalMomentRate="3.4724e+16" binWidth="0.1"/>
+        <incrementalMFD minMag="6.05" binWidth="0.1">
+            <occurRates>1.367111e-04 1.129285e-04 9.328324e-05 7.705550e-05 6.365076e-05 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04</occurRates>
+        </incrementalMFD>
         <rake>0.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_BAR_OmanRangeFrontal" name="OmanRangeFrontal (Barakat 2024)">
+    <simpleFaultSource id="F_BAR_OmanRangeFrontal_D" name="OmanRangeFrontal (Barakat 2024)">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.0700 25.9300 56.0100 25.3100 55.9200 24.2600 56.0800 23.6400 56.8100 22.4800</gml:posList></gml:LineString>
             <dip>90.0</dip>
@@ -25,11 +27,13 @@
         </simpleFaultGeometry>
         <magScaleRel>WC1994</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.60" totalMomentRate="7.9752e+16" binWidth="0.1"/>
+        <incrementalMFD minMag="6.05" binWidth="0.1">
+            <occurRates>5.219781e-04 4.311737e-04 3.561658e-04 2.942065e-04 1.986056e-03 1.986056e-03 1.986056e-03 1.986056e-03</occurRates>
+        </incrementalMFD>
         <rake>0.0</rake>
     </simpleFaultSource>
 <areaSource
-        id="Sh-01"
+        id="Sh-01_D"
         name="Sh-01"
         tectonicRegion="Active Shallow Crust"
         >
@@ -72,7 +76,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-02"
+        id="Sh-02_D"
         name="Sh-02"
         tectonicRegion="Active Shallow Crust"
         >
@@ -115,7 +119,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-03"
+        id="Sh-03_D"
         name="Sh-03"
         tectonicRegion="Active Shallow Crust"
         >
@@ -158,7 +162,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-04"
+        id="Sh-04_D"
         name="Sh-04"
         tectonicRegion="Active Shallow Crust"
         >
@@ -201,7 +205,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-05"
+        id="Sh-05_D"
         name="Sh-05"
         tectonicRegion="Active Shallow Crust"
         >
@@ -244,7 +248,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-06"
+        id="Sh-06_D"
         name="Sh-06"
         tectonicRegion="Active Shallow Crust"
         >
@@ -287,7 +291,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-07"
+        id="Sh-07_D"
         name="Sh-07"
         tectonicRegion="Active Shallow Crust"
         >
@@ -330,7 +334,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-08"
+        id="Sh-08_D"
         name="Sh-08"
         tectonicRegion="Active Shallow Crust"
         >
@@ -373,7 +377,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-09"
+        id="Sh-09_D"
         name="Sh-09"
         tectonicRegion="Active Shallow Crust"
         >
@@ -416,7 +420,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-10"
+        id="Sh-10_D"
         name="Sh-10"
         tectonicRegion="Active Shallow Crust"
         >
@@ -458,7 +462,7 @@
                 <hypoDepth depth="16.9" probability="1.0"/>
             </hypoDepthDist>
         </areaSource>
-    <simpleFaultSource id="F_ME_IR122" name="F_ME_IR122">
+    <simpleFaultSource id="F_ME_IR122_D" name="F_ME_IR122">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>57.5432 27.3284 57.5602 27.3624 57.5771 27.4062 57.5984 27.4487 57.6097 27.4841 57.6182 27.5365 57.6267 27.5818 57.6338 27.6370 57.6394 27.6993 57.6518 27.7523 57.6593 27.8112 57.6712 27.8684 57.6789 27.9149 57.6808 27.9688 57.6944 28.0658 57.7021 28.1161 57.7060 28.1587 57.7137 28.2129 57.7173 28.2557 57.7230 28.2982 57.7301 28.3421 57.7343 28.3902 57.7370 28.4336 57.7292 28.4839</gml:posList></gml:LineString>
             <dip>78.0</dip>
@@ -470,7 +474,7 @@
         <truncGutenbergRichterMFD aValue="2.2002" bValue="0.73" maxMag="7.45" minMag="6.5"/>
         <rake>0.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR40s1" name="F_ME_IR40s1">
+    <simpleFaultSource id="F_ME_IR40s1_D" name="F_ME_IR40s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.3118 28.7348 51.3043 28.7735 51.2953 28.8098 51.3019 28.8485 51.3043 28.8830 51.3043 28.9226 51.2928 28.9612 51.2912 28.9909 51.2951 29.0276 51.2951 29.0937 51.2982 29.1283 51.2982 29.1692 51.2969 29.2148 51.2871 29.2543 51.2829 29.2840 51.2862 29.3218 51.2838 29.3663 51.2912 29.4107 51.2994 29.4379 51.2825 29.4808 51.2667 29.5060 51.2401 29.5359</gml:posList></gml:LineString>
             <dip>73.5</dip>
@@ -482,7 +486,7 @@
         <truncGutenbergRichterMFD aValue="3.0413" bValue="0.86" maxMag="7.32" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR79s1" name="F_ME_IR79s1">
+    <simpleFaultSource id="F_ME_IR79s1_D" name="F_ME_IR79s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.5062 29.5855 51.5147 29.6412 51.5197 29.6840 51.5266 29.7348 51.5389 29.7839 51.5614 29.8319 51.5798 29.8759 51.5870 29.9045 51.6003 29.9250 51.6003 29.9454 51.5900 29.9608 51.5686 30.0016 51.5491 30.0620 51.5399 30.1192 51.5277 30.1693 51.5223 30.2078 51.5046 30.2430 51.4971 30.2883 51.5078 30.3254 51.5180 30.3779 51.5214 30.4254 51.5163 30.4763 51.5366 30.5153</gml:posList></gml:LineString>
             <dip>73.5</dip>
@@ -494,7 +498,7 @@
         <truncGutenbergRichterMFD aValue="2.2031" bValue="0.73" maxMag="7.39" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR69s1" name="F_ME_IR69s1">
+    <simpleFaultSource id="F_ME_IR69s1_D" name="F_ME_IR69s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>57.7785 28.0479 57.7884 28.0132 57.7958 27.9810 57.8107 27.9413 57.8132 27.9166 57.8206 27.8893 57.8206 27.8497 57.8181 27.8125 57.8083 27.7242 57.7983 27.6218 57.7983 27.5004 57.8058 27.4550 57.8164 27.4244 57.8391 27.3837 57.8660 27.3488 57.8910 27.3212 57.9263 27.2927 57.9616 27.2792 57.9969 27.2670 58.0267 27.2507 58.0634 27.2262 58.0864 27.2100 58.1204 27.1869 58.1489 27.1557 58.1746 27.1258 58.2045 27.0946 58.2493 27.0729 58.2954 27.0512 58.3307 27.0336 58.3700 27.0200 58.4148 27.0078 58.4590 26.9984</gml:posList></gml:LineString>
             <dip>80.0</dip>
@@ -506,7 +510,7 @@
         <truncGutenbergRichterMFD aValue="2.2793" bValue="0.73" maxMag="7.52" minMag="6.5"/>
         <rake>45.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR20s5" name="F_ME_IR20s5">
+    <simpleFaultSource id="F_ME_IR20s5_D" name="F_ME_IR20s5">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>57.3221 30.4843 57.3195 30.3032 57.3767 30.1667 57.4400 30.0321 57.5434 29.9570 57.7602 29.7498 57.8236 29.5378 57.9086 29.3705</gml:posList></gml:LineString>
             <dip>60.0</dip>
@@ -518,7 +522,7 @@
         <truncGutenbergRichterMFD aValue="2.7986" bValue="0.82" maxMag="7.57" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR20s6" name="F_ME_IR20s6">
+    <simpleFaultSource id="F_ME_IR20s6_D" name="F_ME_IR20s6">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>58.7848 28.2752 58.1359 28.7886 57.9350 29.0109 57.8861 29.2249 57.7659 29.3066</gml:posList></gml:LineString>
             <dip>60.0</dip>
@@ -530,7 +534,7 @@
         <truncGutenbergRichterMFD aValue="2.8101" bValue="0.82" maxMag="7.61" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR98s4" name="F_ME_IR98s4">
+    <simpleFaultSource id="F_ME_IR98s4_D" name="F_ME_IR98s4">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.9532 27.6690 57.0228 27.5581 57.0407 27.5182 57.1194 27.4045 57.2267 27.2543</gml:posList></gml:LineString>
             <dip>60.0</dip>
@@ -542,7 +546,7 @@
         <truncGutenbergRichterMFD aValue="1.8418" bValue="0.73" maxMag="7.01" minMag="6.5"/>
         <rake>45.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR98s1" name="F_ME_IR98s1">
+    <simpleFaultSource id="F_ME_IR98s1_D" name="F_ME_IR98s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>57.2327 26.9932 57.2247 27.0326 57.1773 27.1458 57.1487 27.1940 57.1147 27.2342 57.0915 27.2771 57.0346 27.3686 56.8855 27.5310</gml:posList></gml:LineString>
             <dip>35.0</dip>
@@ -554,7 +558,7 @@
         <truncGutenbergRichterMFD aValue="1.9736" bValue="0.73" maxMag="7.26" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR16s2" name="F_ME_IR16s2">
+    <simpleFaultSource id="F_ME_IR16s2_D" name="F_ME_IR16s2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.3561 30.9896 51.5120 30.8584 51.7977 30.6896 51.8276 30.5519 51.8913 30.3778 52.0342 30.2466 52.2316 30.1055 52.3466 30.0368 52.4873 29.9201 52.5662 29.8652 52.7138 29.7177 52.9540 29.5993 53.0792 29.5581 53.1990 29.5347</gml:posList></gml:LineString>
             <dip>46.5</dip>
@@ -566,7 +570,7 @@
         <truncGutenbergRichterMFD aValue="4.1316" bValue="1.0" maxMag="7.68" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR74" name="F_ME_IR74">
+    <simpleFaultSource id="F_ME_IR74_D" name="F_ME_IR74">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>52.0798 29.8277 52.0845 29.7935 52.0886 29.7636 52.1117 29.7309 52.1337 29.7138 52.1440 29.6789 52.1964 29.5895 52.2321 29.1117 52.3549 28.8340</gml:posList></gml:LineString>
             <dip>77.5</dip>
@@ -578,7 +582,7 @@
         <truncGutenbergRichterMFD aValue="2.2008" bValue="0.73" maxMag="7.42" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR97s31" name="F_ME_IR97s31">
+    <simpleFaultSource id="F_ME_IR97s31_D" name="F_ME_IR97s31">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.6407 28.2508 52.0457 27.9123 52.2692 27.7049 52.6372 27.5049 52.9347 27.2939 53.4029 27.1610 53.5047 27.1883 53.7146 27.1407 53.7857 27.1132 53.8030 27.0798 53.8578 27.0387 53.9521 26.9990 54.1469 26.9680</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -590,7 +594,7 @@
         <truncGutenbergRichterMFD aValue="3.0343" bValue="0.86" maxMag="7.75" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR23" name="F_ME_IR23">
+    <simpleFaultSource id="F_ME_IR23_D" name="F_ME_IR23">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>49.2133 31.1898 49.2349 31.1484 49.2614 31.1153 49.2912 31.0804 49.3310 31.0423 49.3725 31.0108 49.5221 30.9856 49.5568 30.9469 49.5929 30.9148 49.6276 30.8788 49.6637 30.8467 49.7037 30.8013 49.7305 30.7559 49.7587 30.7224 49.7892 30.6904 49.8280 30.6490 49.8621 30.6169</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -602,7 +606,7 @@
         <truncGutenbergRichterMFD aValue="2.9061" bValue="0.86" maxMag="7.3" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR115" name="F_ME_IR115">
+    <simpleFaultSource id="F_ME_IR115_D" name="F_ME_IR115">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>49.7785 30.6138 49.7848 30.5603 49.7879 30.5036 49.7910 30.4564 49.7973 30.4061 49.8162 30.3494 49.8571 30.3211 49.9064 30.3032 49.9591 30.2834 50.0118 30.2636 50.0571 30.2464 50.1156 30.2274 50.1608 30.2118 50.2102 30.1937 50.2621 30.1731 50.3702 30.1259</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -614,7 +618,7 @@
         <truncGutenbergRichterMFD aValue="2.9072" bValue="0.86" maxMag="7.28" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR99" name="F_ME_IR99">
+    <simpleFaultSource id="F_ME_IR99_D" name="F_ME_IR99">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>50.6586 30.5837 50.6902 30.5447 50.7106 30.5150 50.7273 30.4909 50.7421 30.4612 50.7625 30.4352 50.7941 30.4166 50.8201 30.4018 50.9222 30.3610 50.9667 30.3424 51.0001 30.3183 51.0446 30.2997 51.0873 30.2830 51.1300 30.2552 51.1746 30.2292 51.2247 30.2125 51.2729 30.1939</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -626,7 +630,7 @@
         <truncGutenbergRichterMFD aValue="1.8454" bValue="0.73" maxMag="7.22" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR97s5" name="F_ME_IR97s5">
+    <simpleFaultSource id="F_ME_IR97s5_D" name="F_ME_IR97s5">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>50.2169 30.7841 50.2559 30.7470 50.2893 30.7210 50.3301 30.6876 50.3672 30.6728 50.4136 30.6486 50.4619 30.6245 50.5027 30.6059 50.5510 30.5837 50.5955 30.5633</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -638,7 +642,7 @@
         <truncGutenbergRichterMFD aValue="2.0687" bValue="0.73" maxMag="7.02" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR30" name="F_ME_IR30">
+    <simpleFaultSource id="F_ME_IR30_D" name="F_ME_IR30">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.4901 29.1549 53.5253 29.1373 53.5695 29.1282 53.6241 29.1178 53.6630 29.1061 53.7111 29.0880 53.7527 29.0672 53.7955 29.0464 53.8332 29.0217 53.8825 29.0117 53.9723 28.9871 54.1008 28.9446 54.1477 28.9084</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -650,7 +654,7 @@
         <truncGutenbergRichterMFD aValue="3.9624" bValue="1.0" maxMag="7.2" minMag="6.5"/>
         <rake>135.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR16s4" name="F_ME_IR16s4">
+    <simpleFaultSource id="F_ME_IR16s4_D" name="F_ME_IR16s4">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>54.6104 28.4543 54.7629 28.3611 54.8929 28.3092 54.9349 28.2829 54.9832 28.2679 55.0197 28.2623 55.1646 28.2730 55.2181 28.2664 55.3133 28.2375 55.3620 28.2335 55.6152 28.2558 55.8059 28.2071 55.8430 28.1824 55.9291 28.0735 56.0061 28.0168 56.0628 28.0005 56.1074 27.9762 56.2127 27.8689 56.2573 27.8425 56.4052 27.8122 56.4517 27.7879 56.4801 27.7554 56.5747 27.7416 56.7882 27.7849</gml:posList></gml:LineString>
             <dip>46.5</dip>
@@ -662,7 +666,7 @@
         <truncGutenbergRichterMFD aValue="4.1285" bValue="1.0" maxMag="7.66" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR112" name="F_ME_IR112">
+    <simpleFaultSource id="F_ME_IR112_D" name="F_ME_IR112">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>52.3549 28.8340 52.3793 28.8077 52.3981 28.7777 52.4150 28.7439 52.4300 28.7100 52.4375 28.6725 52.4488 28.6349 52.4563 28.5973 52.4675 28.5545 52.5221 28.5109 52.7663 28.4715 52.8038 28.4677 52.8564 28.4621 52.9053 28.4508 52.9184 28.4446 52.9447 28.4320 52.9766 28.4170 53.0048 28.4020 53.0367 28.3813 53.0762 28.3663 53.1232 28.3475 53.1626 28.3344 53.2020 28.3175 53.2396 28.2968 53.2753 28.2799 53.3260 28.2705 53.3692 28.2592</gml:posList></gml:LineString>
             <dip>40.0</dip>
@@ -674,7 +678,7 @@
         <truncGutenbergRichterMFD aValue="2.2881" bValue="0.73" maxMag="7.58" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR8s1" name="F_ME_IR8s1">
+    <simpleFaultSource id="F_ME_IR8s1_D" name="F_ME_IR8s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.3507 31.2182 56.7069 30.7742 56.8920 30.6738</gml:posList></gml:LineString>
             <dip>70.0</dip>
@@ -686,7 +690,7 @@
         <truncGutenbergRichterMFD aValue="2.6284" bValue="0.82" maxMag="7.19" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS013" name="F_ME_IRCS013">
+    <simpleFaultSource id="F_ME_IRCS013_D" name="F_ME_IRCS013">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.9594 27.9164 54.1922 27.8418 54.4248 27.7673</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -698,7 +702,7 @@
         <truncGutenbergRichterMFD aValue="2.2428" bValue="0.73" maxMag="7.05" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS018" name="F_ME_IRCS018">
+    <simpleFaultSource id="F_ME_IRCS018_D" name="F_ME_IRCS018">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.9372 30.5746 57.0365 30.4573 57.1832 30.3926</gml:posList></gml:LineString>
             <dip>80.0</dip>
@@ -710,7 +714,7 @@
         <truncGutenbergRichterMFD aValue="2.4657" bValue="0.82" maxMag="6.86" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS032" name="F_ME_IRCS032">
+    <simpleFaultSource id="F_ME_IRCS032_D" name="F_ME_IRCS032">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>61.8506 27.0302 62.1141 27.0208 62.4665 26.9483 62.7125 26.9525 62.9857 26.9341 63.4241 27.0094 63.7355 27.0312</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -722,7 +726,7 @@
         <truncGutenbergRichterMFD aValue="2.8077" bValue="0.83" maxMag="7.69" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS038" name="F_ME_IRCS038">
+    <simpleFaultSource id="F_ME_IRCS038_D" name="F_ME_IRCS038">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.5285 29.4730 56.7807 29.4862 57.0329 29.4994</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -734,7 +738,7 @@
         <truncGutenbergRichterMFD aValue="2.4099" bValue="0.82" maxMag="7.17" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS039" name="F_ME_IRCS039">
+    <simpleFaultSource id="F_ME_IRCS039_D" name="F_ME_IRCS039">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.8748 27.6787 54.1809 27.5561 54.5126 27.5651 54.8358 27.6283</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -746,7 +750,7 @@
         <truncGutenbergRichterMFD aValue="2.2502" bValue="0.73" maxMag="7.32" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS041" name="F_ME_IRCS041">
+    <simpleFaultSource id="F_ME_IRCS041_D" name="F_ME_IRCS041">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>60.3456 26.8324 60.4909 26.9081 60.6104 26.9340 60.7477 26.9994 60.9456 27.0416 61.0916 27.1063 61.1925 27.1152</gml:posList></gml:LineString>
             <dip>60.0</dip>
@@ -758,7 +762,7 @@
         <truncGutenbergRichterMFD aValue="2.5741" bValue="0.83" maxMag="7.37" minMag="6.5"/>
         <rake>45.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS043" name="F_ME_IRCS043">
+    <simpleFaultSource id="F_ME_IRCS043_D" name="F_ME_IRCS043">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.3569 28.7286 51.6281 28.5633 51.8963 28.3508</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -770,7 +774,7 @@
         <truncGutenbergRichterMFD aValue="2.8828" bValue="0.86" maxMag="7.18" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS044" name="F_ME_IRCS044">
+    <simpleFaultSource id="F_ME_IRCS044_D" name="F_ME_IRCS044">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>55.5074 27.3036 55.6204 27.2873 55.8863 27.2770 56.0246 27.3369 56.1819 27.3704 56.3044 27.4374 56.3949 27.4874 56.4851 27.5415 56.6023 27.5712 56.6811 27.5756 56.8212 27.5564</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -782,7 +786,7 @@
         <truncGutenbergRichterMFD aValue="2.0935" bValue="0.73" maxMag="7.45" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS050" name="F_ME_IRCS050">
+    <simpleFaultSource id="F_ME_IRCS050_D" name="F_ME_IRCS050">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>52.4103 29.6982 52.4403 29.6259 52.5139 29.3807 52.5676 29.2941 52.6523 29.1579 52.7130 29.0010 52.7712 28.9383 52.9248 28.8750 53.0796 28.8837 53.2534 28.8375</gml:posList></gml:LineString>
             <dip>80.0</dip>
@@ -794,7 +798,7 @@
         <truncGutenbergRichterMFD aValue="2.2046" bValue="0.73" maxMag="7.51" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS054" name="F_ME_IRCS054">
+    <simpleFaultSource id="F_ME_IRCS054_D" name="F_ME_IRCS054">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.2570 29.4824 53.2795 29.4279 53.3426 29.2743 53.4097 29.1273 53.4691 28.9972 53.5610 28.8905 53.6283 28.8124</gml:posList></gml:LineString>
             <dip>80.0</dip>
@@ -806,7 +810,7 @@
         <truncGutenbergRichterMFD aValue="3.7707" bValue="1.0" maxMag="7.27" minMag="6.5"/>
         <rake>180.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS058" name="F_ME_IRCS058">
+    <simpleFaultSource id="F_ME_IRCS058_D" name="F_ME_IRCS058">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>55.9407 27.1552 56.0544 27.2018 56.1304 27.2123 56.2409 27.2444 56.3191 27.2785 56.4455 27.3406 56.5130 27.3569</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -818,7 +822,7 @@
         <truncGutenbergRichterMFD aValue="2.0580" bValue="0.73" maxMag="7.14" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS059s1" name="F_ME_IRCS059s1">
+    <simpleFaultSource id="F_ME_IRCS059s1_D" name="F_ME_IRCS059s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.0787 28.8975 51.1107 28.6012 51.1282 28.4834 51.2242 28.3107 51.3847 28.1773</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -830,7 +834,7 @@
         <truncGutenbergRichterMFD aValue="2.9013" bValue="0.86" maxMag="7.28" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS060" name="F_ME_IRCS060">
+    <simpleFaultSource id="F_ME_IRCS060_D" name="F_ME_IRCS060">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.0864 27.1342 53.3810 27.0423 53.6075 27.0099 53.7728 26.9699 53.9059 26.9083 54.0742 26.8912 54.2632 26.8646 54.4084 26.8916 54.5115 26.8527</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -842,7 +846,7 @@
         <truncGutenbergRichterMFD aValue="2.9452" bValue="0.86" maxMag="7.48" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR146s4" name="F_ME_IR146s4">
+    <simpleFaultSource id="F_ME_IR146s4_D" name="F_ME_IR146s4">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>50.3702 30.1259 50.3716 30.0644 50.3971 30.0224 50.4243 29.9911 50.4301 29.9895 50.4709 29.9780 50.5119 29.9591 50.5528 29.9276 50.5906 29.8206 50.5874 29.7797 50.5898 29.7450 50.5958 29.7417 50.6260 29.7252 50.6567 29.7041 50.6913 29.6884 50.7330 29.6585 50.7832 29.6306 50.8376 29.6141 50.8812 29.6026 50.9289 29.5729 50.9866 29.5293 51.0195 29.4955 51.0524 29.4667 51.0837 29.4437 51.1166 29.4190 51.1520 29.3910 51.1800 29.3638</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -854,7 +858,7 @@
         <truncGutenbergRichterMFD aValue="2.9328" bValue="0.86" maxMag="7.41" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS059s2" name="F_ME_IRCS059s2">
+    <simpleFaultSource id="F_ME_IRCS059s2_D" name="F_ME_IRCS059s2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>51.5704 28.1690 51.5122 28.0713 51.5083 27.9999 51.5505 27.9404 51.5826 27.9099 51.6233 27.8825 51.6583 27.8573 51.7061 27.8465 51.7563 27.8540</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -866,7 +870,7 @@
         <truncGutenbergRichterMFD aValue="2.8829" bValue="0.86" maxMag="7.07" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR97s32" name="F_ME_IR97s32">
+    <simpleFaultSource id="F_ME_IR97s32_D" name="F_ME_IR97s32">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>54.0446 27.0972 54.1377 27.0753 54.4636 27.1455 54.7634 27.0570 54.8835 27.0991 55.0719 27.0588 55.2361 27.0731 55.5479 26.9599 55.5943 26.9766 55.6259 26.9951 55.6667 27.0155 55.7057 27.0378 55.7576 27.0638</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -878,7 +882,7 @@
         <truncGutenbergRichterMFD aValue="2.9661" bValue="0.86" maxMag="7.56" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR101s2" name="F_ME_IR101s2">
+    <simpleFaultSource id="F_ME_IR101s2_D" name="F_ME_IR101s2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>55.2720 28.5394 55.3718 28.5133 55.4171 28.5090 55.4983 28.4528 55.5534 28.4248 55.7236 28.3494 55.8520 28.3338 55.8894 28.3338 55.9509 28.3190 55.9952 28.3315 56.0416 28.3435 56.0951 28.3517 56.1446 28.3455 56.2031 28.3323 56.2439 28.2849 56.2716 28.2511 56.3101 28.2264 56.3382 28.2137 56.3917 28.1941 56.4268 28.1766 56.4721 28.1684 56.5288 28.1540 56.5812 28.1386 56.6184 28.1251 56.6720 28.1032 56.7321 28.0709 56.7798 28.0493 56.8718 28.0139</gml:posList></gml:LineString>
             <dip>70.0</dip>
@@ -890,7 +894,7 @@
         <truncGutenbergRichterMFD aValue="4.0754" bValue="1.0" maxMag="7.55" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR30_2" name="F_ME_IR30_2">
+    <simpleFaultSource id="F_ME_IR30_2_D" name="F_ME_IR30_2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>54.0098 28.8726 54.0495 28.8495 54.0956 28.8334 54.1469 28.8033 54.2178 28.8145 54.3204 28.8100 54.4060 28.7775 54.4528 28.7606 54.5035 28.7463 54.5528 28.7333 54.5905 28.7191 54.6398 28.7009 54.6762 28.6827 54.7178 28.6671 54.7619 28.6476 54.7970 28.6320 54.8451 28.6125 54.8788 28.5996 54.9230 28.5840 54.9620 28.5619 55.0138 28.5531</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -902,7 +906,7 @@
         <truncGutenbergRichterMFD aValue="4.0050" bValue="1.0" maxMag="7.36" minMag="6.5"/>
         <rake>135.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS060s2" name="F_ME_IRCS060s2">
+    <simpleFaultSource id="F_ME_IRCS060s2_D" name="F_ME_IRCS060s2">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>53.6384 26.7738 53.8104 26.7267 53.9124 26.7383 53.9886 26.7600 54.1225 26.7286 54.2344 26.7219 54.3011 26.7631 54.3865 26.7857 54.4725 26.7676 54.5295 26.7617</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -914,7 +918,7 @@
         <truncGutenbergRichterMFD aValue="2.9000" bValue="0.86" maxMag="7.3" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IRCS060s1" name="F_ME_IRCS060s1">
+    <simpleFaultSource id="F_ME_IRCS060s1_D" name="F_ME_IRCS060s1">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>54.5295 26.7617 54.5927 26.7551 54.7362 26.8055 54.7583 26.8087 54.8577 26.7814 55.0478 26.7922 55.2196 26.7794 55.3371 26.7880</gml:posList></gml:LineString>
             <dip>45.0</dip>
@@ -926,7 +930,7 @@
         <truncGutenbergRichterMFD aValue="2.8955" bValue="0.86" maxMag="7.25" minMag="6.5"/>
         <rake>90.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_ME_IR20s7" name="F_ME_IR20s7">
+    <simpleFaultSource id="F_ME_IR20s7_D" name="F_ME_IR20s7">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>58.3822 29.1966 58.1776 29.3270 57.9627 29.5883 57.9276 29.6851 57.8637 29.8555 57.7389 30.0897 57.6284 30.2312 57.5716 30.2839</gml:posList></gml:LineString>
             <dip>60.0</dip>
@@ -941,7 +945,7 @@
 </sourceGroup>
 <sourceGroup name="Subduction IntraSlab" tectonicRegion="Subduction IntraSlab">
 <areaSource
-    id="IN-01"
+    id="IN-01_D"
     name="IN-01"
     tectonicRegion="Subduction IntraSlab"
     >
@@ -984,7 +988,7 @@
         </hypoDepthDist>
     </areaSource>
 <areaSource
-    id="IN-02"
+    id="IN-02_D"
     name="IN-02"
     tectonicRegion="Subduction IntraSlab"
     >

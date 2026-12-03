@@ -96,8 +96,9 @@ def set_a(d, a_new):
     for fn in ('sm_A_zones.xml', 'sm_D_zones_faults.xml'):
         p = os.path.join(d, 'ssm', fn)
         s = open(p, encoding='utf8').read()
-        f = lambda m: (re.sub(r'aValue="[\d.\-]+"', 'aValue="%.4f"' % a_new[m.group(1)], m.group(0))
-                       if m.group(1) in a_new else m.group(0))
+        zid = lambda m: re.sub(r'_[A-D]$', '', m.group(1))      # Sh-09_A -> Sh-09
+        f = lambda m: (re.sub(r'aValue="[\d.\-]+"', 'aValue="%.4f"' % a_new[zid(m)], m.group(0))
+                       if zid(m) in a_new else m.group(0))
         s = re.sub(r'<areaSource\s+id="([^"]+)".*?</areaSource>', f, s, flags=re.S)
         open(p, 'w', encoding='utf8').write(s)
     if 'Sh-08' in a_new:

@@ -9,3 +9,8 @@ model_v2/model/out_*/
 model_v2/model/*_engine.txt
 # intermediate HTML of the Word build (absolute image paths)
 paper_methodology/word_build/*_in.html
+
+# sens/ copies, run logs
+model_v2/model/run_all_*.txt
+model_v2/model/verify_model_output.txt
+model_v2/scripts/build_log.txt

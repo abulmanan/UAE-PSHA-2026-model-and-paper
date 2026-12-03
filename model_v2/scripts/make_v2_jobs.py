@@ -18,7 +18,11 @@ import math
 import os
 import re
 import shutil
+import sys
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import step3_makran_and_uae_faults_v2 as s3      # noqa: E402  (recurrence of the UAE faults)
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -109,6 +113,16 @@ cases = {'coupling_low': dict(cpl=c0 * lo8 / 8), 'coupling_high': dict(cpl=min(1
 MU, MMIN = 3.0e10, 6.5
 
 
+def uae_mfd(fid, cpl, dm):
+    """incremental Youngs-Coppersmith MFD of a UAE fault (id F_BAR_<name>_<model>)
+    for a coupling cpl, with the whole distribution shifted by dm magnitude
+    units at constant moment rate"""
+    f = s3.BARAKAT_FAULTS[fid.split('_')[2]]
+    area = s3.km_length(f['trace']) * (s3.FAULT_LSD - s3.FAULT_USD) / math.sin(math.radians(f['dip']))
+    mo = cpl * MU * area * 1e6 * f['slip'] * 1e-3
+    return s3.yc(s3.M_MIN_FAULT + dm, s3.B_FAULT, f['mmax'] + dm, mo)[0]
+
+
 
 
 for name, p in cases.items():
@@ -127,13 +141,10 @@ for name, p in cases.items():
                 # rate with the coupling, or shift the whole distribution (minimum
                 # and characteristic magnitude, Mmax = characteristic + 0.25) at
                 # constant moment rate
-                if 'cpl' not in p:
-                    for key in ('minMag', 'characteristicMag'):
-                        blk = re.sub(r'%s="([\d.]+)"' % key, lambda r: '%s="%.2f"' % (
-                            key, float(r.group(1)) + p['dm']), blk)
-                    return blk
-                return re.sub(r'totalMomentRate="([\d.e+\-]+)"', lambda r: 'totalMomentRate="%.4e"' % (
-                    float(r.group(1)) * p['cpl'] / c0), blk)
+                new, n = re.subn(r'<incrementalMFD.*?</incrementalMFD>',
+                                 lambda r: uae_mfd(fid, p.get('cpl', c0), p.get('dm', 0.)), blk, flags=re.S)
+                assert n == 1, fid
+                return new
             mf = re.search(r'aValue="([\d.\-]+)" bValue="([\d.]+)" maxMag="([\d.]+)"', blk)
             a, b, mmax = float(mf.group(1)), float(mf.group(2)), float(mf.group(3))
             if 'cpl' in p:

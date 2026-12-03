@@ -1,3 +1,101 @@
+# CURRENT MODEL: 3 December 2026 (corrected after the audit)
+
+**The results in this folder (`results/`, `results_cities/`, `results_design_values*/`,
+`model/results_design_values/`, `model/postprocess_results/`) are from the run of
+30 November and are superseded. They must be regenerated from a new run of this
+model; do not quote them.**
+
+## Why the model was rebuilt
+
+An audit on 3 December found that the engine had not computed the logic tree
+described in the paper:
+
+1. **Shared sources were dropped (the main defect).** In OpenQuake 3.26.2 a
+   source that is identical (same id, same content) in several `sourceModel`
+   files is attached to the first file only when the logic tree also has an
+   `extendModel` level (`hazardlib/source_reader.py`, `reduce_sources`). The
+   intraslab zones, the Dibba and Oman Range Frontal faults and zones Sh-01,
+   Sh-06 to Sh-10 were therefore counted in model A only, the 40 GEM/EMME
+   faults in model B only, and model D ran with zones Sh-02 to Sh-05 alone.
+   The 2475-year PGA of model D alone was 0.031 g at Al Ain against 0.179 g
+   for model A. Minimal reproduction: `engine_issue_shared_sources/`.
+   **Fix:** every source id now carries the letter of its crustal model
+   (`Sh-01_A`, `IN-01_B`, `F_ME_IR122_D`, `F_BAR_Dibba_C`) or its Makran case
+   (`MKRN_W_c005`), so nothing is shared.
+2. **Recurrence of the characteristic sources.** The XML carried
+   `YoungsCoppersmithMFD` nodes with `totalMomentRate`, which the engine
+   expands differently from the rates tabulated by the build script: the Oman
+   Range Frontal fault ran with 74.5 % of its moment rate (225 yr instead of
+   168 yr for Mw ≥ 6.5) and the M2 line fault with 117 %. **Fix:** the
+   moment-balanced rates are written as `incrementalMFD`.
+3. **Makran weights.** The western length of the M2 line fault was 461 km
+   instead of 340 km (split point appended at the wrong end), and the footprint
+   polygon used to count interface earthquakes was self-intersecting. Both are
+   fixed. The 24 September 2013 Mw 7.8 Balochistan earthquake now falls inside
+   the footprint; it is a strike-slip rupture of the Hoshab fault in the
+   overriding wedge (Avouac et al. 2014), not an interface event, and is
+   excluded explicitly (`NOT_INTERFACE` in step 3). New weights: line fault
+   0.504, area zone 0.242, 3-D interface 0.253 (before 0.447 / 0.270 / 0.283).
+   `scripts/makran_weights.csv` also gives the weights with that event counted
+   (area zone 0.60).
+4. **Catalogue.** `scripts/data/catalogue_*.csv` are now the published
+   mainshock catalogue of Sawires et al. (2019) exactly (1,381 events with
+   Mw ≥ 4.0; `scripts/make_catalogue_sawires.py`). The earlier files had lost
+   17 published mainshocks in a second declustering pass (1,364). The test
+   period now holds 59 earthquakes of Mw ≥ 5.0 (before 57).
+5. **Smoothed seismicity.** The cell rates are normalised with the truncation
+   term of the Gutenberg-Richter relation, so that models B and C carry the
+   observed rate of Mw ≥ 5.0 (before 3-11 % low, depending on the zone).
+
+New crustal weights from the test: A 0.248, B 0.243, C 0.260, D 0.249
+(`scripts/model_test_results.csv`). Fault coupling unchanged (0.659, 8 events).
+
+Unchanged on purpose: Mw 5.0-5.5 is taken as complete from 1960 (Sawires et al.
+2019 give 1945; reason in Online Resource 1); the zones keep the published
+rates, b and Mmax; ground-motion logic tree; job settings.
+
+Known and not changed: the UAE faults start at Mw 6.0 while zone Sh-09 runs to
+Mw 6.2 (small overlap, 2.5e-4 and 7.1e-4 events/yr); with `ps_grid_spacing = 25`
+the engine sets `pointsource_distance = 40 km`.
+
+## How to run (any PC with the OpenQuake engine 3.26.2)
+
+    git pull
+    cd model_v2\model
+    run_all.bat              (everything: cities, 10 grid blocks, long periods, 11 sensitivity models, deaggregation)
+    run_all.bat cities       (the 8-city run only)
+
+`run_all.bat` rebuilds the sensitivity copies (`sens\`, not kept in git), runs
+`scripts\verify_model.py` and stops if a check fails. The check confirms, among
+other things, that each of the 36 source-model paths carries exactly the sources
+of its two files (17 source groups; the defective model had 14). Progress:
+`run_all_log.txt`; calculation ids: `run_all_calcs.txt` (or `oq engine --lhc`).
+
+To rebuild the model from the data: `python scripts\build_model.py` (OpenQuake
+python; about one minute). The catalogue is rebuilt separately with
+`python scripts\make_catalogue_sawires.py <Sawires .xls>` (needs xlrd).
+
+## After the run (replace the ids by those of `run_all_calcs.txt`)
+
+    python postprocess.py <cities>
+    python make_design_values.py <cities>
+    python make_design_maps.py <grid00>,...,<grid09>
+    python model_v2\scripts\weight_sensitivity.py <cities>
+    python model_v2\scripts\rtgm_check.py <cities>
+    python model_v2\scripts\oq_verification.py <cities> <grid00>,...,<grid09>
+    python model_v2\scripts\v2_summaries.py lp <longperiod> <cities>
+    python model_v2\scripts\v2_summaries.py sens <cities> coupling_low=<id> coupling_high=<id> fault_mmax_minus=<id> fault_mmax_plus=<id> reestimated_rates=<id> elhussain_sh09=<id>
+    python model_v2\scripts\v2_summaries.py deagg <deagg>
+    python model_v2\scripts\v2_summaries.py src <cities> <no_uae_faults> <no_faults>
+    python model_v2\scripts\review2_tests.py
+    python model_v2\scripts\review2_analyses.py <cities> <deagg>
+    python model_v2\scripts\review2_runs.py <cities> <crust_cut200> <trace_ne> <trace_sw> <longperiod_rlzs>
+    python model_v2\scripts\reconcile_sawires.py <cities>
+
+The sections below describe the earlier versions and are kept for the record.
+
+---
+
 # Model v2 (2026-11-30): revision after peer review
 
 The model of the paper as revised. Same logic tree as the merged-catalogue

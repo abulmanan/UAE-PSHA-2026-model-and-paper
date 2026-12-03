@@ -17,9 +17,28 @@ chosen per logic-tree path; extendModel on top of every crustal model):
 All three use the Subduction Interface GMPEs, so the alternatives differ only
 in how the source is represented.
 
-Weights: prior x likelihood of the observed Makran catalogue (declustered,
-Mw >= 6.5, depth <= 60 km, 1920-2026, counted separately west and east of
-60.7E), Poisson. Same principle as the crustal-model weights (step 2).
+Weights: prior x likelihood of the observed Makran catalogue (mainshocks,
+Mw >= 6.5, depth <= 60 km, 1920-2019.36, inside the footprint of the interface,
+counted separately west and east of 60.7E), Poisson. Same principle as the
+crustal-model weights (step 2).
+
+Version 3 (2026-12-03), after the audit of the model:
+  - the Youngs-Coppersmith recurrence is written as an incrementalMFD with the
+    rates computed here (moment-balanced, from_total_moment_rate). Before, the
+    XML carried a YoungsCoppersmithMFD node with totalMomentRate, which the
+    engine expands differently: the Oman Range Frontal fault ran with 74.5 %
+    of its moment rate and the M2 line fault with 117 %, so the return
+    periods of the tables were not those of the calculation;
+  - the west/east split of the M2 line fault puts the split point first
+    (before, the western length was 461 km instead of 340 km);
+  - the footprint polygon of the interface is a valid ring (TOP + reversed
+    BOT). Before it was self-intersecting and hid events in its eastern part.
+    The 24 September 2013 Mw 7.8 Balochistan earthquake now falls inside the
+    footprint; it is a strike-slip event of the overriding wedge (Hoshab
+    fault), not an interface event, and is excluded by NOT_INTERFACE; the
+    weights with it counted are written as a sensitivity case;
+  - every source id is unique to its file (crustal model letter or coupling
+    case), see step2_sources_v2.py.
 
 UAE faults (Barakat Table 2): Dibba and Oman Range Frontal, added to all
 four crustal models (A-D), so that every crustal branch contains them. Traces digitised from Barakat Fig. 2c
@@ -90,8 +109,14 @@ HEAD = ('<?xml version="1.0" encoding="utf-8"?>\n'
         '<sourceModel name="{name}">\n<!-- {cmt} -->\n'
         '<sourceGroup name="{trt}" tectonicRegion="{trt}">\n')
 TAIL = '</sourceGroup>\n</sourceModel>\n</nrml>\n'
-YC = ('<YoungsCoppersmithMFD minMag="{mmin:.2f}" bValue="{b:.2f}" '
-      'characteristicMag="{mc:.2f}" totalMomentRate="{mo:.4e}" binWidth="0.1"/>')
+INC = ('<incrementalMFD minMag="{m0:.2f}" binWidth="0.1">\n'
+       '            <occurRates>{rates}</occurRates>\n'
+       '        </incrementalMFD>')
+# Mw >= 6.5 events inside the footprint of the interface that are not interface
+# earthquakes (year, month, day): 24 Sep 2013 Mw 7.7-7.8 Balochistan (Awaran),
+# strike-slip rupture of the Hoshab fault in the overriding accretionary wedge
+# (Avouac et al. 2014, Earth Planet. Sci. Lett. 391:128-134)
+NOT_INTERFACE = [(2013, 9, 24)]
 SIMPLE = '''    <simpleFaultSource id="{id}" name="{name}">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>{pos}</gml:posList></gml:LineString>
@@ -114,11 +139,19 @@ def km_length(trace):
 
 
 def yc(mmin, b, mmax, mo):
-    """Youngs-Coppersmith MFD (char box mmax-0.5..mmax) and its rates"""
+    """Youngs-Coppersmith (1985) recurrence carrying the moment rate mo
+    (characteristic box mmax-0.5..mmax), written as an incremental MFD so that
+    the engine uses exactly these rates; returns (xml, [(Mw, rate), ...])"""
     mfd = YoungsCoppersmith1985MFD.from_total_moment_rate(
         mmin, b, mmax - 0.25, mo, BIN)
-    return (YC.format(mmin=mmin, b=b, mc=mmax - 0.25, mo=mo),
-            mfd.get_annual_occurrence_rates())
+    rates = mfd.get_annual_occurrence_rates()
+    return (INC.format(m0=rates[0][0], rates=' '.join('%.6e' % r for _, r in rates)),
+            rates)
+
+
+def moment(rates):
+    """moment rate of a list of (Mw, rate) [N m / yr], log10 M0 = 1.5 Mw + 9.05"""
+    return sum(r * 10 ** (1.5 * m + 9.05) for m, r in rates)
 
 
 def rate_ge(rates, m):
@@ -126,7 +159,8 @@ def rate_ge(rates, m):
 
 
 # --------------------------------------------------------------- UAE faults
-def uae_faults_xml():
+def uae_faults_xml(letter):
+    """the two UAE faults for the crustal model `letter` (ids unique per model)"""
     out, rows = '', []
     for name, f in BARAKAT_FAULTS.items():
         area = km_length(f['trace']) * (FAULT_LSD - FAULT_USD) / math.sin(
@@ -138,9 +172,11 @@ def uae_faults_xml():
         rows.append(dict(fault=name, length_km=round(km_length(f['trace'])),
                          slip_mm_yr=f['slip'], Mmax=f['mmax'],
                          Mo_rate='%.3e' % mo,
-                         RP_M65_yr=round(1 / rate_ge(rates, 6.5))))
+                         RP_M65_yr=round(1 / rate_ge(rates, 6.5)),
+                         Mmax_bins=round(rates[-1][0] + BIN / 2, 2),
+                         Mo_model_over_target=round(moment(rates) / mo, 4)))
         out += SIMPLE.format(
-            id='F_BAR_%s' % name, name='%s (Barakat 2024)' % name,
+            id='F_BAR_%s_%s' % (name, letter), name='%s (Barakat 2024)' % name,
             pos=' '.join('%.4f %.4f' % p for p in f['trace']), dip=f['dip'],
             usd=FAULT_USD, lsd=FAULT_LSD, msr='WC1994', mfd=mfd,
             rake=f['rake'])
@@ -209,7 +245,7 @@ def makran_3d(ssm):
             top, bot, v, mmax = segs[s]
             mo = MU * (a_w if s == 'W' else a_e) * 1e6 * v * chi
             mfd, rates = yc(M_INTERFACE_MIN, B_INTERFACE, mmax, mo)
-            body += COMPLEX.format(sid='MKRN_%s' % s,
+            body += COMPLEX.format(sid='MKRN_%s_%s' % (s, cid),
                                    name='Makran 3-D interface %s' % s,
                                    top=poslist(top), bot=poslist(bot), mfd=mfd)
             r = rate_ge(rates, 6.5)
@@ -226,7 +262,7 @@ def makran_3d(ssm):
         mfd, rates = yc(M_INTERFACE_MIN, B_INTERFACE, 8.9, mo)
         write(ssm, 'makran_full_%s.xml' % cid, 'Makran 3-D full ' + cid,
               'M1 3-D interface, full-margin rupture',
-              COMPLEX.format(sid='MKRN_WE', name='Makran 3-D interface W+E',
+              COMPLEX.format(sid='MKRN_WE_%s' % cid, name='Makran 3-D interface W+E',
                              top=poslist(TOP), bot=poslist(BOT), mfd=mfd))
         r = rate_ge(rates, 6.5)
         rates_we['full_' + cid] = (r * a_w / a_full, r * a_e / a_full)
@@ -240,15 +276,18 @@ def makran_line(ssm):
     """M2. Barakat et al. (2024): line fault, 13 mm/yr, Mmax 8.55."""
     length = km_length(LINE_TRACE)
     width = (LINE_LSD - LINE_USD) / math.sin(math.radians(LINE_DIP))
-    lw = km_length([p for p in LINE_TRACE if p[0] <= LON_SPLIT] +
-                   [(LON_SPLIT, 24.42)])
+    # western part: from the split point (interpolated on the trace) westwards
+    (x0, y0), (x1, y1) = next((a, b_) for a, b_ in zip(LINE_TRACE, LINE_TRACE[1:])
+                              if a[0] >= LON_SPLIT > b_[0])
+    y_split = y0 + (y1 - y0) * (x0 - LON_SPLIT) / (x0 - x1)
+    lw = km_length([(LON_SPLIT, y_split)] + [p for p in LINE_TRACE if p[0] < LON_SPLIT])
     rows, rates_we = [], {}
     for cid, chi in COUPLING.items():
         mo = MU * length * width * 1e6 * LINE_V * chi
         mfd, rates = yc(M_INTERFACE_MIN, B_INTERFACE, LINE_MMAX, mo)
         write(ssm, 'makran_line_%s.xml' % cid, 'Makran line fault ' + cid,
               'M2 line fault as Barakat et al. (2024): 13 mm/yr, Mmax 8.55',
-              SIMPLE.format(id='MKRN_LINE', name='Makran line fault (Barakat)',
+              SIMPLE.format(id='MKRN_LINE_%s' % cid, name='Makran line fault (Barakat)',
                             pos=' '.join('%.5f %.5f' % p for p in LINE_TRACE),
                             dip=LINE_DIP, usd=LINE_USD, lsd=LINE_LSD,
                             msr='StrasserInterface', mfd=mfd, rake=90.0))
@@ -266,11 +305,12 @@ def makran_area(ssm, zones_xml):
                     open(zones_xml, encoding='utf8').read(), re.S).group(0)
     pos = re.search(r'<gml:posList>(.*?)</gml:posList>', blk, re.S).group(1)
     b, mmax = SH08['b'], SH08['mmax']
-    # v2: the activity rate of Sh-08 re-estimated from the catalogue (step 2,
-    # sm_A_zones.xml), so that the crustal part (Mw 4-6.5) and this part
-    # (Mw 6.5-8.1) form one Gutenberg-Richter distribution with one rate
+    # the published activity rate of Sh-08, as used for the crustal part of
+    # the zone in model A (sm_A_zones.xml), so that the crustal part
+    # (Mw 4-6.5) and this part (Mw 6.5-8.1) form one Gutenberg-Richter
+    # distribution with one rate
     sm_a = open(os.path.join(ssm, 'sm_A_zones.xml'), encoding='utf8').read()
-    a = float(re.search(r'<areaSource\s+id="Sh-08".*?aValue="([\d.\-]+)"', sm_a, re.S).group(1))
+    a = float(re.search(r'<areaSource\s+id="Sh-08[^"]*".*?aValue="([\d.\-]+)"', sm_a, re.S).group(1))
     xml = '''    <areaSource id="MKRN_AREA" name="Makran area zone Sh-08 (Sawires)">
         <areaGeometry>
             <gml:Polygon><gml:exterior><gml:LinearRing><gml:posList>{pos}</gml:posList></gml:LinearRing></gml:exterior></gml:Polygon>
@@ -301,10 +341,18 @@ def write(ssm, fname, name, cmt, body):
 
 def observed(catalogue):
     cat = pd.read_csv(catalogue)
-    poly = SPolygon([p[:2] for p in TOP] + [p[:2] for p in BOT])
+    # footprint of the interface: top edge, then the bottom edge reversed
+    poly = SPolygon([p[:2] for p in TOP] + [p[:2] for p in BOT[::-1]])
+    assert poly.is_valid, 'footprint polygon of the interface is not a valid ring'
     m = cat[(cat.mw >= 6.5) & (cat.depth <= 60.) & (cat.year >= T0)]
     m = m[[poly.contains(SPoint(x, y)) for x, y in zip(m.longitude, m.latitude)]]
-    return m, int((m.longitude < LON_SPLIT).sum()), int((m.longitude >= LON_SPLIT).sum())
+    crustal = pd.Series([(int(y), int(mo), int(d)) in NOT_INTERFACE
+                         for y, mo, d in zip(m.year, m.month, m.day)], index=m.index, dtype=bool)
+    exc, m = m[crustal], m[~crustal]
+
+    def count(d):
+        return int((d.longitude < LON_SPLIT).sum()), int((d.longitude >= LON_SPLIT).sum())
+    return m, count(m), exc, count(exc)
 
 
 def weights(rates_we, nw, ne):
@@ -364,8 +412,8 @@ def main(model_dir, catalogue, zones_xml):
     for f in os.listdir(ssm):
         if f.startswith('makran_'):
             os.remove(os.path.join(ssm, f))
-    xml, frows = uae_faults_xml()
     for fn in ('sm_A_zones.xml', 'sm_B_faults_smoothed.xml', 'sm_C_adaptive_smoothed.xml', 'sm_D_zones_faults.xml'):
+        xml, frows = uae_faults_xml(fn[3])           # letter of the crustal model
         add_to_crustal(os.path.join(ssm, fn), xml)
     rows, rates = makran_3d(ssm)
     r2, w2 = makran_line(ssm)
@@ -373,9 +421,12 @@ def main(model_dir, catalogue, zones_xml):
     rows += r2 + r3
     rates.update(w2)
     rates.update(w3)
-    ev, nw, ne = observed(catalogue)
+    ev, (nw, ne), exc, (xw, xe) = observed(catalogue)
     prior, post = weights(rates, nw, ne)
     w = round_weights(post)
+    # sensitivity: the events of NOT_INTERFACE counted as interface events
+    _, post_x = weights(rates, nw + xw, ne + xe)
+    w_x = round_weights(post_x)
     lt = os.path.join(model_dir, 'ssmLT.xml')
     s = open(lt, encoding='utf8').read()
     s = re.sub(r'(    <!-- Makran[^\n]*-->\n)?    <logicTreeBranchSet '
@@ -392,15 +443,19 @@ def main(model_dir, catalogue, zones_xml):
         os.path.join(out, '..', 'makran_alternatives.csv'), index=False)
     tab = pd.DataFrame({'prior': prior, 'posterior': post,
                         'weight': {k: w.get(k, 0.) for k in prior},
+                        'weight_if_2013_counted': {k: w_x.get(k, 0.) for k in prior},
                         'rate_W_M6.5': {k: rates[k][0] for k in prior},
                         'rate_E_M6.5': {k: rates[k][1] for k in prior}})
     tab['type'] = ['area' if k == 'area' else k.split('_')[0] for k in tab.index]
     tab.to_csv(os.path.join(out, '..', 'makran_weights.csv'))
     print('UAE faults:', *frows, sep='\n  ')
-    print('Makran observed Mw>=6.5 (%d-%.2f): W=%d E=%d' % (T0, T1, nw, ne))
-    print(ev[['year', 'longitude', 'latitude', 'depth', 'mw']].to_string())
+    print('Makran interface events Mw>=6.5 (%d-%.2f): W=%d E=%d' % (T0, T1, nw, ne))
+    print(ev[['year', 'month', 'day', 'longitude', 'latitude', 'depth', 'mw']].to_string())
+    print('inside the footprint but not interface events (NOT_INTERFACE): W=%d E=%d' % (xw, xe))
+    if len(exc):
+        print(exc[['year', 'month', 'day', 'longitude', 'latitude', 'depth', 'mw']].to_string())
     print(tab.round(4).to_string())
-    print(tab.groupby('type')[['prior', 'posterior']].sum().round(3))
+    print(tab.groupby('type')[['prior', 'posterior', 'weight', 'weight_if_2013_counted']].sum().round(3))
 
 
 if __name__ == '__main__':

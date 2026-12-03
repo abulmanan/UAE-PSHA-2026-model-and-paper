@@ -4,7 +4,7 @@
 <sourceModel name="A: Sawires zones">
 <!-- Sawires et al. (2019) zones with their published geometry, activity rates, b and Mmax (Sh-08 Mmax 6.5) -->
 <sourceGroup name="Active Shallow Crust" tectonicRegion="Active Shallow Crust">
-    <simpleFaultSource id="F_BAR_Dibba" name="Dibba (Barakat 2024)">
+    <simpleFaultSource id="F_BAR_Dibba_A" name="Dibba (Barakat 2024)">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.8200 26.3000 56.3800 25.7600 56.0000 25.2900 55.6700 24.6500 55.3000 24.0500</gml:posList></gml:LineString>
             <dip>90.0</dip>
@@ -13,10 +13,12 @@
         </simpleFaultGeometry>
         <magScaleRel>WC1994</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.74" totalMomentRate="3.4724e+16" binWidth="0.1"/>
+        <incrementalMFD minMag="6.05" binWidth="0.1">
+            <occurRates>1.367111e-04 1.129285e-04 9.328324e-05 7.705550e-05 6.365076e-05 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04</occurRates>
+        </incrementalMFD>
         <rake>0.0</rake>
     </simpleFaultSource>
-    <simpleFaultSource id="F_BAR_OmanRangeFrontal" name="OmanRangeFrontal (Barakat 2024)">
+    <simpleFaultSource id="F_BAR_OmanRangeFrontal_A" name="OmanRangeFrontal (Barakat 2024)">
         <simpleFaultGeometry>
             <gml:LineString><gml:posList>56.0700 25.9300 56.0100 25.3100 55.9200 24.2600 56.0800 23.6400 56.8100 22.4800</gml:posList></gml:LineString>
             <dip>90.0</dip>
@@ -25,11 +27,13 @@
         </simpleFaultGeometry>
         <magScaleRel>WC1994</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.00" bValue="0.83" characteristicMag="6.60" totalMomentRate="7.9752e+16" binWidth="0.1"/>
+        <incrementalMFD minMag="6.05" binWidth="0.1">
+            <occurRates>5.219781e-04 4.311737e-04 3.561658e-04 2.942065e-04 1.986056e-03 1.986056e-03 1.986056e-03 1.986056e-03</occurRates>
+        </incrementalMFD>
         <rake>0.0</rake>
     </simpleFaultSource>
 <areaSource
-        id="Sh-01"
+        id="Sh-01_A"
         name="Sh-01"
         tectonicRegion="Active Shallow Crust"
         >
@@ -72,7 +76,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-02"
+        id="Sh-02_A"
         name="Sh-02"
         tectonicRegion="Active Shallow Crust"
         >
@@ -115,7 +119,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-03"
+        id="Sh-03_A"
         name="Sh-03"
         tectonicRegion="Active Shallow Crust"
         >
@@ -158,7 +162,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-04"
+        id="Sh-04_A"
         name="Sh-04"
         tectonicRegion="Active Shallow Crust"
         >
@@ -201,7 +205,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-05"
+        id="Sh-05_A"
         name="Sh-05"
         tectonicRegion="Active Shallow Crust"
         >
@@ -244,7 +248,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-06"
+        id="Sh-06_A"
         name="Sh-06"
         tectonicRegion="Active Shallow Crust"
         >
@@ -287,7 +291,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-07"
+        id="Sh-07_A"
         name="Sh-07"
         tectonicRegion="Active Shallow Crust"
         >
@@ -330,7 +334,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-08"
+        id="Sh-08_A"
         name="Sh-08"
         tectonicRegion="Active Shallow Crust"
         >
@@ -373,7 +377,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-09"
+        id="Sh-09_A"
         name="Sh-09"
         tectonicRegion="Active Shallow Crust"
         >
@@ -416,7 +420,7 @@
             </hypoDepthDist>
         </areaSource>
 <areaSource
-        id="Sh-10"
+        id="Sh-10_A"
         name="Sh-10"
         tectonicRegion="Active Shallow Crust"
         >
@@ -461,7 +465,7 @@
 </sourceGroup>
 <sourceGroup name="Subduction IntraSlab" tectonicRegion="Subduction IntraSlab">
 <areaSource
-    id="IN-01"
+    id="IN-01_A"
     name="IN-01"
     tectonicRegion="Subduction IntraSlab"
     >
@@ -504,7 +508,7 @@
         </hypoDepthDist>
     </areaSource>
 <areaSource
-    id="IN-02"
+    id="IN-02_A"
     name="IN-02"
     tectonicRegion="Subduction IntraSlab"
     >

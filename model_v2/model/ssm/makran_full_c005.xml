@@ -4,14 +4,16 @@
 <sourceModel name="Makran 3-D full c005">
 <!-- M1 3-D interface, full-margin rupture -->
 <sourceGroup name="Subduction Interface" tectonicRegion="Subduction Interface">
-    <complexFaultSource id="MKRN_WE" name="Makran 3-D interface W+E">
+    <complexFaultSource id="MKRN_WE_c005" name="Makran 3-D interface W+E">
         <complexFaultGeometry>
             <faultTopEdge><gml:LineString><gml:posList>66.95000 25.90000 15.0 66.45000 24.90000 15.0 65.45000 24.40000 15.0 62.95000 24.40000 15.0 60.90884 24.42356 15.0 58.51390 24.43599 15.0 57.31258 24.58269 15.0 55.95000 26.40000 15.0</gml:posList></gml:LineString></faultTopEdge>
             <faultBottomEdge><gml:LineString><gml:posList>66.45000 27.40000 60.0 65.00000 27.04000 60.0 62.95000 26.90000 60.0 59.95000 26.90000 60.0 57.62000 27.05000 60.0 56.62000 27.35000 60.0</gml:posList></gml:LineString></faultBottomEdge>
         </complexFaultGeometry>
         <magScaleRel>StrasserInterface</magScaleRel>
         <ruptAspectRatio>2.0</ruptAspectRatio>
-        <YoungsCoppersmithMFD minMag="6.50" bValue="0.85" characteristicMag="8.65" totalMomentRate="1.1284e+19" binWidth="0.1"/>
+        <incrementalMFD minMag="6.55" binWidth="0.1">
+            <occurRates>9.399088e-04 7.728331e-04 6.354563e-04 5.224993e-04 4.296212e-04 3.532529e-04 2.904596e-04 2.388283e-04 1.963748e-04 1.614677e-04 1.327656e-04 1.091656e-04 8.976059e-05 7.380499e-05 6.068561e-05 4.989830e-05 4.102851e-05 3.373539e-05 2.773867e-05 1.777840e-04 1.777840e-04 1.777840e-04 1.777840e-04 1.777840e-04</occurRates>
+        </incrementalMFD>
         <rake>90.0</rake>
     </complexFaultSource>
 </sourceGroup>

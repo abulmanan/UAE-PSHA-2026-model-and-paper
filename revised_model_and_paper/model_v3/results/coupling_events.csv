@@ -1,0 +1,9 @@
+year,month,day,longitude,latitude,depth,mw,source,zone,in_training
+1923.0,9,22,56.63,29.51,35.0,6.8,sawires,Sh-05,True
+1934.0,2,4,51.64,30.65,35.0,6.5,sawires,Sh-04,True
+1972.0,4,10,52.98,28.38,18.9,6.7,sawires,Sh-03,True
+1977.0,3,21,56.45,27.58,19.0,6.7,sawires,Sh-03,True
+1981.0,7,28,57.944,29.976,12.5,7.2,sawires,Sh-05,True
+1990.0,11,6,55.489,28.299,15.7,6.6,sawires,Sh-04,True
+2003.0,12,26,58.267,28.953,6.0,6.6,sawires,Sh-05,True
+2010.0,12,20,59.24,28.35,14.5,6.5,sawires,Sh-05,True

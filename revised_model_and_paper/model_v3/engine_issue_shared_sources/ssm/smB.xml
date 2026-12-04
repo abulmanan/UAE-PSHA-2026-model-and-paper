@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5" xmlns:gml="http://www.opengis.net/gml">
+<sourceModel name="smB"><sourceGroup name="g" tectonicRegion="Active Shallow Crust">
+        <pointSource id="COMMON" name="COMMON" tectonicRegion="Active Shallow Crust">
+            <pointGeometry><gml:Point><gml:pos>0.0 0.2</gml:pos></gml:Point>
+                <upperSeismoDepth>0</upperSeismoDepth><lowerSeismoDepth>20</lowerSeismoDepth></pointGeometry>
+            <magScaleRel>WC1994</magScaleRel><ruptAspectRatio>1.0</ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="4.0" bValue="1.0" minMag="5.0" maxMag="7.0"/>
+            <nodalPlaneDist><nodalPlane probability="1" strike="0" dip="90" rake="0"/></nodalPlaneDist>
+            <hypoDepthDist><hypoDepth probability="1" depth="10"/></hypoDepthDist>
+        </pointSource>
+        <pointSource id="ONLY_B" name="ONLY_B" tectonicRegion="Active Shallow Crust">
+            <pointGeometry><gml:Point><gml:pos>2.0 -2.0</gml:pos></gml:Point>
+                <upperSeismoDepth>0</upperSeismoDepth><lowerSeismoDepth>20</lowerSeismoDepth></pointGeometry>
+            <magScaleRel>WC1994</magScaleRel><ruptAspectRatio>1.0</ruptAspectRatio>
+            <truncGutenbergRichterMFD aValue="1.0" bValue="1.0" minMag="5.0" maxMag="7.0"/>
+            <nodalPlaneDist><nodalPlane probability="1" strike="0" dip="90" rake="0"/></nodalPlaneDist>
+            <hypoDepthDist><hypoDepth probability="1" depth="10"/></hypoDepthDist>
+        </pointSource>
+</sourceGroup></sourceModel></nrml>

@@ -1,0 +1,4 @@
+fault,length_km,slip_mm_yr,Mmax,Mo_rate,RP_M65_yr,Mmax_bins,Mo_model_over_target
+Dibba,293,0.3,6.99,3.472e+16,502,7.0,1.0
+OmanRangeFrontal,403,0.5,6.85,7.975e+16,168,6.8,1.0
+DibbaShort,64,0.3,6.99,7.641e+15,2283,7.0,1.0

@@ -1,0 +1,108 @@
+1  source ids unique to one file (16 files)
+  ok    4195 source ids, 0 of them in more than one file
+
+2  sources attached to each logic-tree path by the engine
+  ok    72 source-model paths (4 crustal models x 9 Makran branches x 2 Dibba traces)
+  ok    all 72 paths carry exactly the sources of their three files (19 source groups)
+  ok    4320 end branches in total
+
+3  logic-tree weights
+  ok    ssmLT.xml bs_sm: 4 branches, sum 1.000000
+  ok    ssmLT.xml bs_makran: 9 branches, sum 1.000000
+  ok    ssmLT.xml bs_dibba: 2 branches, sum 1.000000
+  ok    gmmLT.xml bs_asc: 5 branches, sum 1.000000
+  ok    gmmLT.xml bs_sif: 3 branches, sum 1.000000
+  ok    gmmLT.xml bs_slab: 4 branches, sum 1.000000
+  ok    gmmLT_longperiod.xml bs_asc: 4 branches, sum 1.000000
+  ok    gmmLT_longperiod.xml bs_sif: 3 branches, sum 1.000000
+  ok    gmmLT_longperiod.xml bs_slab: 3 branches, sum 1.000000
+
+4  recurrence as read by the engine
+  ok    zone IN-01  N(Mw>=4) =  11.999 /yr, published  12.000
+  ok    zone IN-02  N(Mw>=4) =   2.490 /yr, published   2.490
+  ok    zone Sh-01  N(Mw>=4) =   2.590 /yr, published   2.590
+  ok    zone Sh-02  N(Mw>=4) =   8.827 /yr, published   8.830
+  ok    zone Sh-03  N(Mw>=4) =   8.235 /yr, published   8.241
+  ok    zone Sh-04  N(Mw>=4) =   6.941 /yr, published   6.939
+  ok    zone Sh-05  N(Mw>=4) =   3.420 /yr, published   3.420
+  ok    zone Sh-06  N(Mw>=4) =   1.169 /yr, published   1.170
+  ok    zone Sh-07  N(Mw>=4) =   1.930 /yr, published   1.930
+  ok    zone Sh-08  N(Mw>=4) =   3.103 /yr, published   3.103
+  ok    zone Sh-09  N(Mw>=4) =   0.810 /yr, published   0.810
+  ok    zone Sh-10  N(Mw>=4) =   4.820 /yr, published   4.820
+  ok    sm_B_faults_smoothed.xml: N(Mw>=5) = 4.640 /yr (smoothed cells + GEM faults), catalogue 1975-2019 inside the zones: 4.666
+  ok    sm_C_adaptive_smoothed.xml: N(Mw>=5) = 4.659 /yr (smoothed cells + GEM faults), catalogue 1975-2019 inside the zones: 4.666
+  ok    40 GEM/EMME faults: moment rate / (coupling 0.659 x mu A s) = 1.034 on average (range 0.90-1.15, 0.1 magnitude bins)
+  ok    F_BAR_OmanRangeFrontal_A   return period Mw>=6.5  168 yr (table 168), moment rate 1.000 of the target
+  ok    F_BAR_OmanRangeFrontal_B   return period Mw>=6.5  168 yr (table 168), moment rate 1.000 of the target
+  ok    F_BAR_OmanRangeFrontal_C   return period Mw>=6.5  168 yr (table 168), moment rate 1.000 of the target
+  ok    F_BAR_OmanRangeFrontal_D   return period Mw>=6.5  168 yr (table 168), moment rate 1.000 of the target
+  ok    F_BAR_Dibba_L              return period Mw>=6.5  502 yr (table 502), moment rate 1.000 of the target
+  ok    F_BAR_DibbaShort_S         return period Mw>=6.5 2283 yr (table 2283), moment rate 1.000 of the target
+  ok    makran_seg_c005.xml    W  return periods Mw>=6.5 / >=8.0:  217 /   975 yr (table 217 / 975)
+  ok    makran_seg_c005.xml    E  return periods Mw>=6.5 / >=8.0:   77 /   344 yr (table 77 / 344)
+  ok    makran_full_c005.xml   WE return periods Mw>=6.5 / >=8.0:  179 /  1040 yr (table 179 / 1040)
+  ok    makran_seg_c015.xml    W  return periods Mw>=6.5 / >=8.0:   72 /   325 yr (table 72 / 325)
+  ok    makran_seg_c015.xml    E  return periods Mw>=6.5 / >=8.0:   26 /   115 yr (table 26 / 115)
+  ok    makran_full_c015.xml   WE return periods Mw>=6.5 / >=8.0:   60 /   347 yr (table 60 / 347)
+  ok    makran_seg_c030.xml    W  return periods Mw>=6.5 / >=8.0:   36 /   162 yr (table 36 / 162)
+  ok    makran_seg_c030.xml    E  return periods Mw>=6.5 / >=8.0:   13 /    57 yr (table 13 / 57)
+  ok    makran_full_c030.xml   WE return periods Mw>=6.5 / >=8.0:   30 /   173 yr (table 30 / 173)
+  ok    makran_line_c005.xml   WE return periods Mw>=6.5 / >=8.0:  369 /  1388 yr (table 369 / 1388)
+  ok    makran_line_c015.xml   WE return periods Mw>=6.5 / >=8.0:  123 /   463 yr (table 123 / 463)
+  ok    makran_line_c030.xml   WE return periods Mw>=6.5 / >=8.0:   61 /   231 yr (table 61 / 231)
+  ok    makran_area.xml        E  return periods Mw>=6.5 / >=8.0:   27 /  2173 yr (table 27 / 2173)
+
+5  ground-motion models at the sites as the engine prepares them
+  ok    job.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 11 IMTs
+  ok    job.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 11 IMTs
+  ok    job.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 11 IMTs
+  ok    job.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 11 IMTs
+  ok    job_grid_00.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_grid_00.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 3 IMTs
+  ok    job_grid_00.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 3 IMTs
+  ok    job_grid_00.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 3 IMTs
+  ok    job_longperiod.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_longperiod.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 6 IMTs
+  ok    job_longperiod.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 6 IMTs
+  ok    job_longperiod.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 6 IMTs
+  ok    job_deagg.ini: site parameters all defined (vs30 760, z1pt0 -999, z2pt5 -999)
+  ok    job_deagg.ini: Active Shallow Crust   [ZafaraniEtAl2018]                               finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [AbrahamsonEtAl2014]                             finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = -1.2816       finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 0.0           finite for 4 IMTs
+  ok    job_deagg.ini: Active Shallow Crust   [KothaEtAl2020ESHM20] c3_epsilon = 1.2816        finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [ParkerEtAl2020SInter]                           finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [KuehnEtAl2020SInter]                            finite for 4 IMTs
+  ok    job_deagg.ini: Subduction Interface   [AbrahamsonGulerce2020SInter]                    finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [ZhaoEtAl2006SSlab]                              finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [ParkerEtAl2020SSlab]                            finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [KuehnEtAl2020SSlab]                             finite for 4 IMTs
+  ok    job_deagg.ini: Subduction IntraSlab   [AbrahamsonGulerce2020SSlab]                     finite for 4 IMTs
+
+ALL CHECKS PASSED

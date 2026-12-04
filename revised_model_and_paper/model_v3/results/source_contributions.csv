@@ -1,0 +1,385 @@
+city,imt,return_period,gm,category,fraction
+AbuDhabi,PGA,2475,0.04403,"UAE faults (Dibba, Oman Range Frontal)",0.3534
+AbuDhabi,PGA,2475,0.04403,Iranian faults (GEM/EMME),0.0583
+AbuDhabi,PGA,2475,0.04403,Crustal distributed seismicity,0.5475
+AbuDhabi,PGA,2475,0.04403,Makran interface,0.0216
+AbuDhabi,PGA,2475,0.04403,Intraslab zones,0.0194
+AbuDhabi,PGA,2475,0.04403,check: crust share minus fault shares,0.5475
+AbuDhabi,PGA,475,0.02886,"UAE faults (Dibba, Oman Range Frontal)",0.2142
+AbuDhabi,PGA,475,0.02886,Iranian faults (GEM/EMME),0.0417
+AbuDhabi,PGA,475,0.02886,Crustal distributed seismicity,0.7109
+AbuDhabi,PGA,475,0.02886,Makran interface,0.0134
+AbuDhabi,PGA,475,0.02886,Intraslab zones,0.0199
+AbuDhabi,PGA,475,0.02886,check: crust share minus fault shares,0.7109
+AbuDhabi,SA(0.2),2475,0.11865,"UAE faults (Dibba, Oman Range Frontal)",0.2777
+AbuDhabi,SA(0.2),2475,0.11865,Iranian faults (GEM/EMME),0.0493
+AbuDhabi,SA(0.2),2475,0.11865,Crustal distributed seismicity,0.6453
+AbuDhabi,SA(0.2),2475,0.11865,Makran interface,0.0101
+AbuDhabi,SA(0.2),2475,0.11865,Intraslab zones,0.0176
+AbuDhabi,SA(0.2),2475,0.11865,check: crust share minus fault shares,0.6453
+AbuDhabi,SA(0.2),475,0.07607,"UAE faults (Dibba, Oman Range Frontal)",0.1562
+AbuDhabi,SA(0.2),475,0.07607,Iranian faults (GEM/EMME),0.0317
+AbuDhabi,SA(0.2),475,0.07607,Crustal distributed seismicity,0.787
+AbuDhabi,SA(0.2),475,0.07607,Makran interface,0.0072
+AbuDhabi,SA(0.2),475,0.07607,Intraslab zones,0.0179
+AbuDhabi,SA(0.2),475,0.07607,check: crust share minus fault shares,0.787
+AbuDhabi,SA(1.0),2475,0.05,"UAE faults (Dibba, Oman Range Frontal)",0.4282
+AbuDhabi,SA(1.0),2475,0.05,Iranian faults (GEM/EMME),0.1891
+AbuDhabi,SA(1.0),2475,0.05,Crustal distributed seismicity,0.3174
+AbuDhabi,SA(1.0),2475,0.05,Makran interface,0.0612
+AbuDhabi,SA(1.0),2475,0.05,Intraslab zones,0.004
+AbuDhabi,SA(1.0),2475,0.05,check: crust share minus fault shares,0.3174
+AbuDhabi,SA(1.0),475,0.02801,"UAE faults (Dibba, Oman Range Frontal)",0.3289
+AbuDhabi,SA(1.0),475,0.02801,Iranian faults (GEM/EMME),0.1377
+AbuDhabi,SA(1.0),475,0.02801,Crustal distributed seismicity,0.4812
+AbuDhabi,SA(1.0),475,0.02801,Makran interface,0.0414
+AbuDhabi,SA(1.0),475,0.02801,Intraslab zones,0.0109
+AbuDhabi,SA(1.0),475,0.02801,check: crust share minus fault shares,0.4812
+AbuDhabi,SA(2.0),2475,0.0257,"UAE faults (Dibba, Oman Range Frontal)",0.4939
+AbuDhabi,SA(2.0),2475,0.0257,Iranian faults (GEM/EMME),0.2464
+AbuDhabi,SA(2.0),2475,0.0257,Crustal distributed seismicity,0.14
+AbuDhabi,SA(2.0),2475,0.0257,Makran interface,0.1177
+AbuDhabi,SA(2.0),2475,0.0257,Intraslab zones,0.002
+AbuDhabi,SA(2.0),2475,0.0257,check: crust share minus fault shares,0.14
+AbuDhabi,SA(2.0),475,0.01308,"UAE faults (Dibba, Oman Range Frontal)",0.4357
+AbuDhabi,SA(2.0),475,0.01308,Iranian faults (GEM/EMME),0.2056
+AbuDhabi,SA(2.0),475,0.01308,Crustal distributed seismicity,0.2663
+AbuDhabi,SA(2.0),475,0.01308,Makran interface,0.0823
+AbuDhabi,SA(2.0),475,0.01308,Intraslab zones,0.0101
+AbuDhabi,SA(2.0),475,0.01308,check: crust share minus fault shares,0.2663
+Dubai,PGA,2475,0.11003,"UAE faults (Dibba, Oman Range Frontal)",0.2082
+Dubai,PGA,2475,0.11003,Iranian faults (GEM/EMME),0.0028
+Dubai,PGA,2475,0.11003,Crustal distributed seismicity,0.7358
+Dubai,PGA,2475,0.11003,Makran interface,0.0153
+Dubai,PGA,2475,0.11003,Intraslab zones,0.0378
+Dubai,PGA,2475,0.11003,check: crust share minus fault shares,0.7358
+Dubai,PGA,475,0.06575,"UAE faults (Dibba, Oman Range Frontal)",0.2036
+Dubai,PGA,475,0.06575,Iranian faults (GEM/EMME),0.0115
+Dubai,PGA,475,0.06575,Crustal distributed seismicity,0.7269
+Dubai,PGA,475,0.06575,Makran interface,0.0136
+Dubai,PGA,475,0.06575,Intraslab zones,0.0443
+Dubai,PGA,475,0.06575,check: crust share minus fault shares,0.7269
+Dubai,SA(0.2),2475,0.2672,"UAE faults (Dibba, Oman Range Frontal)",0.21
+Dubai,SA(0.2),2475,0.2672,Iranian faults (GEM/EMME),0.0053
+Dubai,SA(0.2),2475,0.2672,Crustal distributed seismicity,0.7256
+Dubai,SA(0.2),2475,0.2672,Makran interface,0.0111
+Dubai,SA(0.2),2475,0.2672,Intraslab zones,0.0479
+Dubai,SA(0.2),2475,0.2672,check: crust share minus fault shares,0.7256
+Dubai,SA(0.2),475,0.1607,"UAE faults (Dibba, Oman Range Frontal)",0.1847
+Dubai,SA(0.2),475,0.1607,Iranian faults (GEM/EMME),0.0126
+Dubai,SA(0.2),475,0.1607,Crustal distributed seismicity,0.7439
+Dubai,SA(0.2),475,0.1607,Makran interface,0.0098
+Dubai,SA(0.2),475,0.1607,Intraslab zones,0.0489
+Dubai,SA(0.2),475,0.1607,check: crust share minus fault shares,0.7439
+Dubai,SA(1.0),2475,0.08389,"UAE faults (Dibba, Oman Range Frontal)",0.472
+Dubai,SA(1.0),2475,0.08389,Iranian faults (GEM/EMME),0.1351
+Dubai,SA(1.0),2475,0.08389,Crustal distributed seismicity,0.2904
+Dubai,SA(1.0),2475,0.08389,Makran interface,0.075
+Dubai,SA(1.0),2475,0.08389,Intraslab zones,0.0274
+Dubai,SA(1.0),2475,0.08389,check: crust share minus fault shares,0.2904
+Dubai,SA(1.0),475,0.04912,"UAE faults (Dibba, Oman Range Frontal)",0.3449
+Dubai,SA(1.0),475,0.04912,Iranian faults (GEM/EMME),0.121
+Dubai,SA(1.0),475,0.04912,Crustal distributed seismicity,0.4538
+Dubai,SA(1.0),475,0.04912,Makran interface,0.0481
+Dubai,SA(1.0),475,0.04912,Intraslab zones,0.0322
+Dubai,SA(1.0),475,0.04912,check: crust share minus fault shares,0.4538
+Dubai,SA(2.0),2475,0.04155,"UAE faults (Dibba, Oman Range Frontal)",0.5235
+Dubai,SA(2.0),2475,0.04155,Iranian faults (GEM/EMME),0.2041
+Dubai,SA(2.0),2475,0.04155,Crustal distributed seismicity,0.1299
+Dubai,SA(2.0),2475,0.04155,Makran interface,0.1252
+Dubai,SA(2.0),2475,0.04155,Intraslab zones,0.0174
+Dubai,SA(2.0),2475,0.04155,check: crust share minus fault shares,0.1299
+Dubai,SA(2.0),475,0.02246,"UAE faults (Dibba, Oman Range Frontal)",0.4133
+Dubai,SA(2.0),475,0.02246,Iranian faults (GEM/EMME),0.1996
+Dubai,SA(2.0),475,0.02246,Crustal distributed seismicity,0.2758
+Dubai,SA(2.0),475,0.02246,Makran interface,0.0851
+Dubai,SA(2.0),475,0.02246,Intraslab zones,0.0262
+Dubai,SA(2.0),475,0.02246,check: crust share minus fault shares,0.2758
+Sharjah,PGA,2475,0.1494,"UAE faults (Dibba, Oman Range Frontal)",0.112
+Sharjah,PGA,2475,0.1494,Iranian faults (GEM/EMME),0.0004
+Sharjah,PGA,2475,0.1494,Crustal distributed seismicity,0.8518
+Sharjah,PGA,2475,0.1494,Makran interface,0.0081
+Sharjah,PGA,2475,0.1494,Intraslab zones,0.0277
+Sharjah,PGA,2475,0.1494,check: crust share minus fault shares,0.8518
+Sharjah,PGA,475,0.08451,"UAE faults (Dibba, Oman Range Frontal)",0.152
+Sharjah,PGA,475,0.08451,Iranian faults (GEM/EMME),0.0051
+Sharjah,PGA,475,0.08451,Crustal distributed seismicity,0.793
+Sharjah,PGA,475,0.08451,Makran interface,0.0098
+Sharjah,PGA,475,0.08451,Intraslab zones,0.0401
+Sharjah,PGA,475,0.08451,check: crust share minus fault shares,0.793
+Sharjah,SA(0.2),2475,0.35818,"UAE faults (Dibba, Oman Range Frontal)",0.1241
+Sharjah,SA(0.2),2475,0.35818,Iranian faults (GEM/EMME),0.0009
+Sharjah,SA(0.2),2475,0.35818,Crustal distributed seismicity,0.8319
+Sharjah,SA(0.2),2475,0.35818,Makran interface,0.0062
+Sharjah,SA(0.2),2475,0.35818,Intraslab zones,0.0369
+Sharjah,SA(0.2),2475,0.35818,check: crust share minus fault shares,0.8319
+Sharjah,SA(0.2),475,0.20324,"UAE faults (Dibba, Oman Range Frontal)",0.1488
+Sharjah,SA(0.2),475,0.20324,Iranian faults (GEM/EMME),0.0066
+Sharjah,SA(0.2),475,0.20324,Crustal distributed seismicity,0.7908
+Sharjah,SA(0.2),475,0.20324,Makran interface,0.0075
+Sharjah,SA(0.2),475,0.20324,Intraslab zones,0.0463
+Sharjah,SA(0.2),475,0.20324,check: crust share minus fault shares,0.7908
+Sharjah,SA(1.0),2475,0.09461,"UAE faults (Dibba, Oman Range Frontal)",0.4424
+Sharjah,SA(1.0),2475,0.09461,Iranian faults (GEM/EMME),0.1073
+Sharjah,SA(1.0),2475,0.09461,Crustal distributed seismicity,0.3489
+Sharjah,SA(1.0),2475,0.09461,Makran interface,0.0686
+Sharjah,SA(1.0),2475,0.09461,Intraslab zones,0.0328
+Sharjah,SA(1.0),2475,0.09461,check: crust share minus fault shares,0.3489
+Sharjah,SA(1.0),475,0.055,"UAE faults (Dibba, Oman Range Frontal)",0.3345
+Sharjah,SA(1.0),475,0.055,Iranian faults (GEM/EMME),0.1077
+Sharjah,SA(1.0),475,0.055,Crustal distributed seismicity,0.4732
+Sharjah,SA(1.0),475,0.055,Makran interface,0.0465
+Sharjah,SA(1.0),475,0.055,Intraslab zones,0.0381
+Sharjah,SA(1.0),475,0.055,check: crust share minus fault shares,0.4732
+Sharjah,SA(2.0),2475,0.04558,"UAE faults (Dibba, Oman Range Frontal)",0.5209
+Sharjah,SA(2.0),2475,0.04558,Iranian faults (GEM/EMME),0.1841
+Sharjah,SA(2.0),2475,0.04558,Crustal distributed seismicity,0.1532
+Sharjah,SA(2.0),2475,0.04558,Makran interface,0.1203
+Sharjah,SA(2.0),2475,0.04558,Intraslab zones,0.0215
+Sharjah,SA(2.0),2475,0.04558,check: crust share minus fault shares,0.1532
+Sharjah,SA(2.0),475,0.02467,"UAE faults (Dibba, Oman Range Frontal)",0.4056
+Sharjah,SA(2.0),475,0.02467,Iranian faults (GEM/EMME),0.1872
+Sharjah,SA(2.0),475,0.02467,Crustal distributed seismicity,0.2931
+Sharjah,SA(2.0),475,0.02467,Makran interface,0.0831
+Sharjah,SA(2.0),475,0.02467,Intraslab zones,0.031
+Sharjah,SA(2.0),475,0.02467,check: crust share minus fault shares,0.2931
+Ajman,PGA,2475,0.17871,"UAE faults (Dibba, Oman Range Frontal)",0.0818
+Ajman,PGA,2475,0.17871,Iranian faults (GEM/EMME),0.0001
+Ajman,PGA,2475,0.17871,Crustal distributed seismicity,0.8927
+Ajman,PGA,2475,0.17871,Makran interface,0.0053
+Ajman,PGA,2475,0.17871,Intraslab zones,0.0201
+Ajman,PGA,2475,0.17871,check: crust share minus fault shares,0.8927
+Ajman,PGA,475,0.09731,"UAE faults (Dibba, Oman Range Frontal)",0.1332
+Ajman,PGA,475,0.09731,Iranian faults (GEM/EMME),0.0029
+Ajman,PGA,475,0.09731,Crustal distributed seismicity,0.8214
+Ajman,PGA,475,0.09731,Makran interface,0.0081
+Ajman,PGA,475,0.09731,Intraslab zones,0.0343
+Ajman,PGA,475,0.09731,check: crust share minus fault shares,0.8214
+Ajman,SA(0.2),2475,0.42346,"UAE faults (Dibba, Oman Range Frontal)",0.0956
+Ajman,SA(0.2),2475,0.42346,Iranian faults (GEM/EMME),0.0003
+Ajman,SA(0.2),2475,0.42346,Crustal distributed seismicity,0.8719
+Ajman,SA(0.2),2475,0.42346,Makran interface,0.0043
+Ajman,SA(0.2),2475,0.42346,Intraslab zones,0.028
+Ajman,SA(0.2),2475,0.42346,check: crust share minus fault shares,0.8719
+Ajman,SA(0.2),475,0.23111,"UAE faults (Dibba, Oman Range Frontal)",0.1371
+Ajman,SA(0.2),475,0.23111,Iranian faults (GEM/EMME),0.0041
+Ajman,SA(0.2),475,0.23111,Crustal distributed seismicity,0.8113
+Ajman,SA(0.2),475,0.23111,Makran interface,0.0065
+Ajman,SA(0.2),475,0.23111,Intraslab zones,0.0411
+Ajman,SA(0.2),475,0.23111,check: crust share minus fault shares,0.8113
+Ajman,SA(1.0),2475,0.10278,"UAE faults (Dibba, Oman Range Frontal)",0.4291
+Ajman,SA(1.0),2475,0.10278,Iranian faults (GEM/EMME),0.0872
+Ajman,SA(1.0),2475,0.10278,Crustal distributed seismicity,0.3885
+Ajman,SA(1.0),2475,0.10278,Makran interface,0.0632
+Ajman,SA(1.0),2475,0.10278,Intraslab zones,0.0319
+Ajman,SA(1.0),2475,0.10278,check: crust share minus fault shares,0.3885
+Ajman,SA(1.0),475,0.05874,"UAE faults (Dibba, Oman Range Frontal)",0.3378
+Ajman,SA(1.0),475,0.05874,Iranian faults (GEM/EMME),0.0984
+Ajman,SA(1.0),475,0.05874,Crustal distributed seismicity,0.4791
+Ajman,SA(1.0),475,0.05874,Makran interface,0.0456
+Ajman,SA(1.0),475,0.05874,Intraslab zones,0.039
+Ajman,SA(1.0),475,0.05874,check: crust share minus fault shares,0.4791
+Ajman,SA(2.0),2475,0.04829,"UAE faults (Dibba, Oman Range Frontal)",0.5242
+Ajman,SA(2.0),2475,0.04829,Iranian faults (GEM/EMME),0.1638
+Ajman,SA(2.0),2475,0.04829,Crustal distributed seismicity,0.1752
+Ajman,SA(2.0),2475,0.04829,Makran interface,0.1148
+Ajman,SA(2.0),2475,0.04829,Intraslab zones,0.022
+Ajman,SA(2.0),2475,0.04829,check: crust share minus fault shares,0.1752
+Ajman,SA(2.0),475,0.026,"UAE faults (Dibba, Oman Range Frontal)",0.4096
+Ajman,SA(2.0),475,0.026,Iranian faults (GEM/EMME),0.1768
+Ajman,SA(2.0),475,0.026,Crustal distributed seismicity,0.3001
+Ajman,SA(2.0),475,0.026,Makran interface,0.0816
+Ajman,SA(2.0),475,0.026,Intraslab zones,0.0319
+Ajman,SA(2.0),475,0.026,check: crust share minus fault shares,0.3001
+UmmAlQuwain,PGA,2475,0.23134,"UAE faults (Dibba, Oman Range Frontal)",0.0346
+UmmAlQuwain,PGA,2475,0.23134,Iranian faults (GEM/EMME),0.0
+UmmAlQuwain,PGA,2475,0.23134,Crustal distributed seismicity,0.9401
+UmmAlQuwain,PGA,2475,0.23134,Makran interface,0.0024
+UmmAlQuwain,PGA,2475,0.23134,Intraslab zones,0.0228
+UmmAlQuwain,PGA,2475,0.23134,check: crust share minus fault shares,0.9401
+UmmAlQuwain,PGA,475,0.12347,"UAE faults (Dibba, Oman Range Frontal)",0.0777
+UmmAlQuwain,PGA,475,0.12347,Iranian faults (GEM/EMME),0.0014
+UmmAlQuwain,PGA,475,0.12347,Crustal distributed seismicity,0.8775
+UmmAlQuwain,PGA,475,0.12347,Makran interface,0.005
+UmmAlQuwain,PGA,475,0.12347,Intraslab zones,0.0384
+UmmAlQuwain,PGA,475,0.12347,check: crust share minus fault shares,0.8775
+UmmAlQuwain,SA(0.2),2475,0.54181,"UAE faults (Dibba, Oman Range Frontal)",0.0454
+UmmAlQuwain,SA(0.2),2475,0.54181,Iranian faults (GEM/EMME),0.0001
+UmmAlQuwain,SA(0.2),2475,0.54181,Crustal distributed seismicity,0.9212
+UmmAlQuwain,SA(0.2),2475,0.54181,Makran interface,0.0021
+UmmAlQuwain,SA(0.2),2475,0.54181,Intraslab zones,0.0312
+UmmAlQuwain,SA(0.2),2475,0.54181,check: crust share minus fault shares,0.9212
+UmmAlQuwain,SA(0.2),475,0.28855,"UAE faults (Dibba, Oman Range Frontal)",0.0867
+UmmAlQuwain,SA(0.2),475,0.28855,Iranian faults (GEM/EMME),0.0022
+UmmAlQuwain,SA(0.2),475,0.28855,Crustal distributed seismicity,0.8606
+UmmAlQuwain,SA(0.2),475,0.28855,Makran interface,0.0043
+UmmAlQuwain,SA(0.2),475,0.28855,Intraslab zones,0.0462
+UmmAlQuwain,SA(0.2),475,0.28855,check: crust share minus fault shares,0.8606
+UmmAlQuwain,SA(1.0),2475,0.11627,"UAE faults (Dibba, Oman Range Frontal)",0.3287
+UmmAlQuwain,SA(1.0),2475,0.11627,Iranian faults (GEM/EMME),0.0738
+UmmAlQuwain,SA(1.0),2475,0.11627,Crustal distributed seismicity,0.5039
+UmmAlQuwain,SA(1.0),2475,0.11627,Makran interface,0.0522
+UmmAlQuwain,SA(1.0),2475,0.11627,Intraslab zones,0.0414
+UmmAlQuwain,SA(1.0),2475,0.11627,check: crust share minus fault shares,0.5039
+UmmAlQuwain,SA(1.0),475,0.06538,"UAE faults (Dibba, Oman Range Frontal)",0.2799
+UmmAlQuwain,SA(1.0),475,0.06538,Iranian faults (GEM/EMME),0.0932
+UmmAlQuwain,SA(1.0),475,0.06538,Crustal distributed seismicity,0.5365
+UmmAlQuwain,SA(1.0),475,0.06538,Makran interface,0.0409
+UmmAlQuwain,SA(1.0),475,0.06538,Intraslab zones,0.0495
+UmmAlQuwain,SA(1.0),475,0.06538,check: crust share minus fault shares,0.5365
+UmmAlQuwain,SA(2.0),2475,0.05216,"UAE faults (Dibba, Oman Range Frontal)",0.4535
+UmmAlQuwain,SA(2.0),2475,0.05216,Iranian faults (GEM/EMME),0.1643
+UmmAlQuwain,SA(2.0),2475,0.05216,Crustal distributed seismicity,0.2484
+UmmAlQuwain,SA(2.0),2475,0.05216,Makran interface,0.1053
+UmmAlQuwain,SA(2.0),2475,0.05216,Intraslab zones,0.0285
+UmmAlQuwain,SA(2.0),2475,0.05216,check: crust share minus fault shares,0.2484
+UmmAlQuwain,SA(2.0),475,0.02827,"UAE faults (Dibba, Oman Range Frontal)",0.3563
+UmmAlQuwain,SA(2.0),475,0.02827,Iranian faults (GEM/EMME),0.18
+UmmAlQuwain,SA(2.0),475,0.02827,Crustal distributed seismicity,0.3482
+UmmAlQuwain,SA(2.0),475,0.02827,Makran interface,0.0762
+UmmAlQuwain,SA(2.0),475,0.02827,Intraslab zones,0.0393
+UmmAlQuwain,SA(2.0),475,0.02827,check: crust share minus fault shares,0.3482
+RasAlKhaimah,PGA,2475,0.28614,"UAE faults (Dibba, Oman Range Frontal)",0.4488
+RasAlKhaimah,PGA,2475,0.28614,Iranian faults (GEM/EMME),0.0
+RasAlKhaimah,PGA,2475,0.28614,Crustal distributed seismicity,0.5143
+RasAlKhaimah,PGA,2475,0.28614,Makran interface,0.0051
+RasAlKhaimah,PGA,2475,0.28614,Intraslab zones,0.0318
+RasAlKhaimah,PGA,2475,0.28614,check: crust share minus fault shares,0.5143
+RasAlKhaimah,PGA,475,0.14499,"UAE faults (Dibba, Oman Range Frontal)",0.31
+RasAlKhaimah,PGA,475,0.14499,Iranian faults (GEM/EMME),0.0009
+RasAlKhaimah,PGA,475,0.14499,Crustal distributed seismicity,0.624
+RasAlKhaimah,PGA,475,0.14499,Makran interface,0.0094
+RasAlKhaimah,PGA,475,0.14499,Intraslab zones,0.0559
+RasAlKhaimah,PGA,475,0.14499,check: crust share minus fault shares,0.624
+RasAlKhaimah,SA(0.2),2475,0.68389,"UAE faults (Dibba, Oman Range Frontal)",0.477
+RasAlKhaimah,SA(0.2),2475,0.68389,Iranian faults (GEM/EMME),0.0
+RasAlKhaimah,SA(0.2),2475,0.68389,Crustal distributed seismicity,0.4799
+RasAlKhaimah,SA(0.2),2475,0.68389,Makran interface,0.0043
+RasAlKhaimah,SA(0.2),2475,0.68389,Intraslab zones,0.0388
+RasAlKhaimah,SA(0.2),2475,0.68389,check: crust share minus fault shares,0.4799
+RasAlKhaimah,SA(0.2),475,0.33869,"UAE faults (Dibba, Oman Range Frontal)",0.3223
+RasAlKhaimah,SA(0.2),475,0.33869,Iranian faults (GEM/EMME),0.0014
+RasAlKhaimah,SA(0.2),475,0.33869,Crustal distributed seismicity,0.6038
+RasAlKhaimah,SA(0.2),475,0.33869,Makran interface,0.0082
+RasAlKhaimah,SA(0.2),475,0.33869,Intraslab zones,0.0643
+RasAlKhaimah,SA(0.2),475,0.33869,check: crust share minus fault shares,0.6038
+RasAlKhaimah,SA(1.0),2475,0.1677,"UAE faults (Dibba, Oman Range Frontal)",0.701
+RasAlKhaimah,SA(1.0),2475,0.1677,Iranian faults (GEM/EMME),0.0201
+RasAlKhaimah,SA(1.0),2475,0.1677,Crustal distributed seismicity,0.2112
+RasAlKhaimah,SA(1.0),2475,0.1677,Makran interface,0.0387
+RasAlKhaimah,SA(1.0),2475,0.1677,Intraslab zones,0.0289
+RasAlKhaimah,SA(1.0),2475,0.1677,check: crust share minus fault shares,0.2112
+RasAlKhaimah,SA(1.0),475,0.0806,"UAE faults (Dibba, Oman Range Frontal)",0.462
+RasAlKhaimah,SA(1.0),475,0.0806,Iranian faults (GEM/EMME),0.0661
+RasAlKhaimah,SA(1.0),475,0.0806,Crustal distributed seismicity,0.3707
+RasAlKhaimah,SA(1.0),475,0.0806,Makran interface,0.0464
+RasAlKhaimah,SA(1.0),475,0.0806,Intraslab zones,0.0549
+RasAlKhaimah,SA(1.0),475,0.0806,check: crust share minus fault shares,0.3707
+RasAlKhaimah,SA(2.0),2475,0.07475,"UAE faults (Dibba, Oman Range Frontal)",0.749
+RasAlKhaimah,SA(2.0),2475,0.07475,Iranian faults (GEM/EMME),0.0578
+RasAlKhaimah,SA(2.0),2475,0.07475,Crustal distributed seismicity,0.1002
+RasAlKhaimah,SA(2.0),2475,0.07475,Makran interface,0.073
+RasAlKhaimah,SA(2.0),2475,0.07475,Intraslab zones,0.0201
+RasAlKhaimah,SA(2.0),2475,0.07475,check: crust share minus fault shares,0.1002
+RasAlKhaimah,SA(2.0),475,0.03501,"UAE faults (Dibba, Oman Range Frontal)",0.5036
+RasAlKhaimah,SA(2.0),475,0.03501,Iranian faults (GEM/EMME),0.1336
+RasAlKhaimah,SA(2.0),475,0.03501,Crustal distributed seismicity,0.2429
+RasAlKhaimah,SA(2.0),475,0.03501,Makran interface,0.0782
+RasAlKhaimah,SA(2.0),475,0.03501,Intraslab zones,0.0418
+RasAlKhaimah,SA(2.0),475,0.03501,check: crust share minus fault shares,0.2429
+Fujairah,PGA,2475,0.22822,"UAE faults (Dibba, Oman Range Frontal)",0.1777
+Fujairah,PGA,2475,0.22822,Iranian faults (GEM/EMME),0.0
+Fujairah,PGA,2475,0.22822,Crustal distributed seismicity,0.7742
+Fujairah,PGA,2475,0.22822,Makran interface,0.0367
+Fujairah,PGA,2475,0.22822,Intraslab zones,0.0113
+Fujairah,PGA,2475,0.22822,check: crust share minus fault shares,0.7742
+Fujairah,PGA,475,0.11809,"UAE faults (Dibba, Oman Range Frontal)",0.2473
+Fujairah,PGA,475,0.11809,Iranian faults (GEM/EMME),0.0001
+Fujairah,PGA,475,0.11809,Crustal distributed seismicity,0.7044
+Fujairah,PGA,475,0.11809,Makran interface,0.0344
+Fujairah,PGA,475,0.11809,Intraslab zones,0.0138
+Fujairah,PGA,475,0.11809,check: crust share minus fault shares,0.7044
+Fujairah,SA(0.2),2475,0.52914,"UAE faults (Dibba, Oman Range Frontal)",0.2208
+Fujairah,SA(0.2),2475,0.52914,Iranian faults (GEM/EMME),0.0
+Fujairah,SA(0.2),2475,0.52914,Crustal distributed seismicity,0.729
+Fujairah,SA(0.2),2475,0.52914,Makran interface,0.0337
+Fujairah,SA(0.2),2475,0.52914,Intraslab zones,0.0165
+Fujairah,SA(0.2),2475,0.52914,check: crust share minus fault shares,0.729
+Fujairah,SA(0.2),475,0.27217,"UAE faults (Dibba, Oman Range Frontal)",0.277
+Fujairah,SA(0.2),475,0.27217,Iranian faults (GEM/EMME),0.0002
+Fujairah,SA(0.2),475,0.27217,Crustal distributed seismicity,0.6734
+Fujairah,SA(0.2),475,0.27217,Makran interface,0.0312
+Fujairah,SA(0.2),475,0.27217,Intraslab zones,0.0182
+Fujairah,SA(0.2),475,0.27217,check: crust share minus fault shares,0.6734
+Fujairah,SA(1.0),2475,0.1322,"UAE faults (Dibba, Oman Range Frontal)",0.5506
+Fujairah,SA(1.0),2475,0.1322,Iranian faults (GEM/EMME),0.0124
+Fujairah,SA(1.0),2475,0.1322,Crustal distributed seismicity,0.267
+Fujairah,SA(1.0),2475,0.1322,Makran interface,0.1382
+Fujairah,SA(1.0),2475,0.1322,Intraslab zones,0.0317
+Fujairah,SA(1.0),2475,0.1322,check: crust share minus fault shares,0.267
+Fujairah,SA(1.0),475,0.06645,"UAE faults (Dibba, Oman Range Frontal)",0.5181
+Fujairah,SA(1.0),475,0.06645,Iranian faults (GEM/EMME),0.0353
+Fujairah,SA(1.0),475,0.06645,Crustal distributed seismicity,0.3133
+Fujairah,SA(1.0),475,0.06645,Makran interface,0.1002
+Fujairah,SA(1.0),475,0.06645,Intraslab zones,0.0331
+Fujairah,SA(1.0),475,0.06645,check: crust share minus fault shares,0.3133
+Fujairah,SA(2.0),2475,0.06145,"UAE faults (Dibba, Oman Range Frontal)",0.6381
+Fujairah,SA(2.0),2475,0.06145,Iranian faults (GEM/EMME),0.0335
+Fujairah,SA(2.0),2475,0.06145,Crustal distributed seismicity,0.1029
+Fujairah,SA(2.0),2475,0.06145,Makran interface,0.1945
+Fujairah,SA(2.0),2475,0.06145,Intraslab zones,0.031
+Fujairah,SA(2.0),2475,0.06145,check: crust share minus fault shares,0.1029
+Fujairah,SA(2.0),475,0.02954,"UAE faults (Dibba, Oman Range Frontal)",0.5785
+Fujairah,SA(2.0),475,0.02954,Iranian faults (GEM/EMME),0.0732
+Fujairah,SA(2.0),475,0.02954,Crustal distributed seismicity,0.1733
+Fujairah,SA(2.0),475,0.02954,Makran interface,0.1408
+Fujairah,SA(2.0),475,0.02954,Intraslab zones,0.0341
+Fujairah,SA(2.0),475,0.02954,check: crust share minus fault shares,0.1733
+AlAin,PGA,2475,0.2267,"UAE faults (Dibba, Oman Range Frontal)",0.6467
+AlAin,PGA,2475,0.2267,Iranian faults (GEM/EMME),0.0
+AlAin,PGA,2475,0.2267,Crustal distributed seismicity,0.3517
+AlAin,PGA,2475,0.2267,Makran interface,0.0014
+AlAin,PGA,2475,0.2267,Intraslab zones,0.0002
+AlAin,PGA,2475,0.2267,check: crust share minus fault shares,0.3517
+AlAin,PGA,475,0.1036,"UAE faults (Dibba, Oman Range Frontal)",0.5812
+AlAin,PGA,475,0.1036,Iranian faults (GEM/EMME),0.0
+AlAin,PGA,475,0.1036,Crustal distributed seismicity,0.4121
+AlAin,PGA,475,0.1036,Makran interface,0.0056
+AlAin,PGA,475,0.1036,Intraslab zones,0.001
+AlAin,PGA,475,0.1036,check: crust share minus fault shares,0.4121
+AlAin,SA(0.2),2475,0.54332,"UAE faults (Dibba, Oman Range Frontal)",0.684
+AlAin,SA(0.2),2475,0.54332,Iranian faults (GEM/EMME),0.0
+AlAin,SA(0.2),2475,0.54332,Crustal distributed seismicity,0.3145
+AlAin,SA(0.2),2475,0.54332,Makran interface,0.001
+AlAin,SA(0.2),2475,0.54332,Intraslab zones,0.0005
+AlAin,SA(0.2),2475,0.54332,check: crust share minus fault shares,0.3145
+AlAin,SA(0.2),475,0.24073,"UAE faults (Dibba, Oman Range Frontal)",0.6042
+AlAin,SA(0.2),475,0.24073,Iranian faults (GEM/EMME),0.0
+AlAin,SA(0.2),475,0.24073,Crustal distributed seismicity,0.3895
+AlAin,SA(0.2),475,0.24073,Makran interface,0.0047
+AlAin,SA(0.2),475,0.24073,Intraslab zones,0.0016
+AlAin,SA(0.2),475,0.24073,check: crust share minus fault shares,0.3895
+AlAin,SA(1.0),2475,0.14834,"UAE faults (Dibba, Oman Range Frontal)",0.8872
+AlAin,SA(1.0),2475,0.14834,Iranian faults (GEM/EMME),0.0005
+AlAin,SA(1.0),2475,0.14834,Crustal distributed seismicity,0.0913
+AlAin,SA(1.0),2475,0.14834,Makran interface,0.0194
+AlAin,SA(1.0),2475,0.14834,Intraslab zones,0.0016
+AlAin,SA(1.0),2475,0.14834,check: crust share minus fault shares,0.0913
+AlAin,SA(1.0),475,0.06213,"UAE faults (Dibba, Oman Range Frontal)",0.8128
+AlAin,SA(1.0),475,0.06213,Iranian faults (GEM/EMME),0.0053
+AlAin,SA(1.0),475,0.06213,Crustal distributed seismicity,0.1385
+AlAin,SA(1.0),475,0.06213,Makran interface,0.0387
+AlAin,SA(1.0),475,0.06213,Intraslab zones,0.0047
+AlAin,SA(1.0),475,0.06213,check: crust share minus fault shares,0.1385
+AlAin,SA(2.0),2475,0.06786,"UAE faults (Dibba, Oman Range Frontal)",0.9184
+AlAin,SA(2.0),2475,0.06786,Iranian faults (GEM/EMME),0.0021
+AlAin,SA(2.0),2475,0.06786,Crustal distributed seismicity,0.0343
+AlAin,SA(2.0),2475,0.06786,Makran interface,0.0428
+AlAin,SA(2.0),2475,0.06786,Intraslab zones,0.0024
+AlAin,SA(2.0),2475,0.06786,check: crust share minus fault shares,0.0343
+AlAin,SA(2.0),475,0.02792,"UAE faults (Dibba, Oman Range Frontal)",0.8462
+AlAin,SA(2.0),475,0.02792,Iranian faults (GEM/EMME),0.0108
+AlAin,SA(2.0),475,0.02792,Crustal distributed seismicity,0.0666
+AlAin,SA(2.0),475,0.02792,Makran interface,0.0704
+AlAin,SA(2.0),475,0.02792,Intraslab zones,0.0061
+AlAin,SA(2.0),475,0.02792,check: crust share minus fault shares,0.0666

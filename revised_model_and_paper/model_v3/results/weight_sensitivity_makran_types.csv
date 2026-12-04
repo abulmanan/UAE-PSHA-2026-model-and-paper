@@ -1,0 +1,9 @@
+case,w_3d,w_line,w_area
+C0 test-based v2 | M0 test-based (published priors),0.284,0.484,0.232
+C1 v1 weights (overlapping tests) | M0 test-based (published priors),0.284,0.484,0.232
+C2 equal | M0 test-based (published priors),0.284,0.484,0.232
+C0 test-based v2 | M1 equal priors,0.53,0.404,0.066
+C0 test-based v2 | M2 uniform coupling prior,0.291,0.476,0.233
+C0 test-based v2 | M3 segmentation prior 0.5/0.5,0.3,0.473,0.227
+C0 test-based v2 | M4 1945 event excluded,0.216,0.744,0.04
+C0 test-based v2 | M5 priors only,0.291,0.355,0.355

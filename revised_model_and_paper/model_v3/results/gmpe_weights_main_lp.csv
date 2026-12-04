@@ -1,0 +1,13 @@
+trt,gmpe,main,long period
+Active Shallow Crust,ZafaraniEtAl2018,0.33,
+Active Shallow Crust,AbrahamsonEtAl2014,0.33,0.4925
+Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = -1.2816,0.068,0.1015
+Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 0.0,0.204,0.3045
+Active Shallow Crust,[KothaEtAl2020ESHM20] c3_epsilon = 1.2816,0.068,0.1015
+Subduction Interface,ParkerEtAl2020SInter,0.34,0.34
+Subduction Interface,KuehnEtAl2020SInter,0.33,0.33
+Subduction Interface,AbrahamsonGulerce2020SInter,0.33,0.33
+Subduction IntraSlab,ZhaoEtAl2006SSlab,0.25,
+Subduction IntraSlab,ParkerEtAl2020SSlab,0.25,0.3333
+Subduction IntraSlab,KuehnEtAl2020SSlab,0.25,0.3333
+Subduction IntraSlab,AbrahamsonGulerce2020SSlab,0.25,0.3334

@@ -1,0 +1,27 @@
+UAE faults:
+  {'fault': 'Dibba', 'length_km': 293, 'slip_mm_yr': 0.3, 'Mmax': 6.99, 'Mo_rate': '3.472e+16', 'RP_M65_yr': 502, 'Mmax_bins': 7.0, 'Mo_model_over_target': np.float64(1.0)}
+  {'fault': 'OmanRangeFrontal', 'length_km': 403, 'slip_mm_yr': 0.5, 'Mmax': 6.85, 'Mo_rate': '7.975e+16', 'RP_M65_yr': 168, 'Mmax_bins': 6.8, 'Mo_model_over_target': np.float64(1.0)}
+  {'fault': 'DibbaShort', 'length_km': 64, 'slip_mm_yr': 0.3, 'Mmax': 6.99, 'Mo_rate': '7.641e+15', 'RP_M65_yr': 2283, 'Mmax_bins': 7.0, 'Mo_model_over_target': np.float64(1.0)}
+Makran interface events Mw>=6.5 (1920-2019.36): W=0 E=1
+       year  month  day  longitude  latitude  depth   mw
+135  1945.0     11   27      63.47     25.02   15.0  8.1
+inside the footprint but not interface events (NOT_INTERFACE): W=0 E=1
+        year  month  day  longitude  latitude  depth   mw
+1172  2013.0      9   24     65.532    26.911   15.5  7.8
+            prior  posterior  weight  weight_if_2013_counted  rate_W_M6.5  rate_E_M6.5  type
+seg_c005   0.0600     0.1019  0.1019                  0.0885       0.0046       0.0131   seg
+full_c005  0.0400     0.0631  0.0631                  0.0153       0.0019       0.0037  full
+line_c005  0.1000     0.0988  0.0988                  0.0113       0.0010       0.0017  line
+seg_c015   0.0800     0.0122  0.0122                  0.0317       0.0138       0.0392   seg
+full_c015  0.0533     0.0832  0.0832                  0.0606       0.0058       0.0110  full
+line_c015  0.1333     0.2306  0.2306                  0.0790       0.0030       0.0052  line
+seg_c030   0.0600     0.0001  0.0000                  0.0000       0.0276       0.0784   seg
+full_c030  0.0400     0.0236  0.0236                  0.0344       0.0116       0.0219  full
+line_c030  0.1000     0.1542  0.1542                  0.1057       0.0059       0.0103  line
+area       0.3333     0.2322  0.2324                  0.5735       0.0000       0.0372  area
+      prior  posterior  weight  weight_if_2013_counted
+type                                                  
+area  0.333      0.232   0.232                   0.574
+full  0.133      0.170   0.170                   0.110
+line  0.333      0.484   0.484                   0.196
+seg   0.200      0.114   0.114                   0.120

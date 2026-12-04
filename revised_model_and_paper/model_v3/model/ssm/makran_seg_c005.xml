@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5"
+      xmlns:gml="http://www.opengis.net/gml">
+<sourceModel name="Makran 3-D segmented c005">
+<!-- M1 3-D interface, segments W/E -->
+<sourceGroup name="Subduction Interface" tectonicRegion="Subduction Interface">
+    <complexFaultSource id="MKRN_W_c005" name="Makran 3-D interface W">
+        <complexFaultGeometry>
+            <faultTopEdge><gml:LineString><gml:posList>60.70000 24.42464 15.0 58.51390 24.43599 15.0 57.31258 24.58269 15.0</gml:posList></gml:LineString></faultTopEdge>
+            <faultBottomEdge><gml:LineString><gml:posList>60.70000 26.90000 60.0 59.95000 26.90000 60.0 57.62000 27.05000 60.0</gml:posList></gml:LineString></faultBottomEdge>
+        </complexFaultGeometry>
+        <magScaleRel>StrasserInterface</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <incrementalMFD minMag="6.55" binWidth="0.1">
+            <occurRates>5.585691e-04 4.592793e-04 3.776391e-04 3.105109e-04 2.553153e-04 2.099312e-04 1.726144e-04 1.419309e-04 1.167016e-04 9.595705e-05 7.889998e-05 6.487493e-05 5.334293e-05 3.418881e-04 3.418881e-04 3.418881e-04 3.418881e-04 3.418881e-04</occurRates>
+        </incrementalMFD>
+        <rake>90.0</rake>
+    </complexFaultSource>
+    <complexFaultSource id="MKRN_E_c005" name="Makran 3-D interface E">
+        <complexFaultGeometry>
+            <faultTopEdge><gml:LineString><gml:posList>66.95000 25.90000 15.0 66.45000 24.90000 15.0 65.45000 24.40000 15.0 62.95000 24.40000 15.0 60.90884 24.42356 15.0 60.70000 24.42464 15.0</gml:posList></gml:LineString></faultTopEdge>
+            <faultBottomEdge><gml:LineString><gml:posList>66.45000 27.40000 60.0 65.00000 27.04000 60.0 62.95000 26.90000 60.0 60.70000 26.90000 60.0</gml:posList></gml:LineString></faultBottomEdge>
+        </complexFaultGeometry>
+        <magScaleRel>StrasserInterface</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <incrementalMFD minMag="6.55" binWidth="0.1">
+            <occurRates>1.584078e-03 1.302497e-03 1.070968e-03 8.805958e-04 7.240634e-04 5.953558e-04 4.895270e-04 4.025099e-04 3.309608e-04 2.721301e-04 2.237570e-04 1.839825e-04 1.512783e-04 9.695800e-04 9.695800e-04 9.695800e-04 9.695800e-04 9.695800e-04</occurRates>
+        </incrementalMFD>
+        <rake>90.0</rake>
+    </complexFaultSource>
+</sourceGroup>
+</sourceModel>
+</nrml>

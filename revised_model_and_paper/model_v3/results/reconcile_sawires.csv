@@ -1,0 +1,9 @@
+city,0 This study,1 Sawires source weights,2 Makran as area zone,3 Sawires ground-motion weights,Sawires et al. (2020)
+AbuDhabi,0.0288,0.0289,0.0288,0.0341,0.05
+Dubai,0.0657,0.0661,0.0658,0.0722,0.09
+Sharjah,0.0845,0.0846,0.0843,0.0911,0.1
+Ajman,0.0972,0.0969,0.0966,0.1041,0.11
+UmmAlQuwain,0.1233,0.1234,0.1232,0.1308,0.12
+RasAlKhaimah,0.145,0.1413,0.1407,0.1481,0.13
+Fujairah,0.118,0.1151,0.1134,0.1219,0.13
+AlAin,0.1035,0.1087,0.1084,0.1157,0.07

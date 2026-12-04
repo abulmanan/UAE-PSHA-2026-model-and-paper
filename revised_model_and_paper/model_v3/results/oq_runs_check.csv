@@ -1,0 +1,12 @@
+calc,description,sites,vs30,n_groups,n_sources,n_rlzs,path,same_smlt,same_gmlt
+181,"UAE-PSHA-2026 model v3 of 4 Dec 2026 (interface trimmed, Dib",8,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+182,UAE rock grid chunk 00 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+183,UAE rock grid chunk 01 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+184,UAE rock grid chunk 02 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+185,UAE rock grid chunk 03 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+186,UAE rock grid chunk 04 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+187,UAE rock grid chunk 05 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+188,UAE rock grid chunk 06 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+189,UAE rock grid chunk 07 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+190,UAE rock grid chunk 08 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True
+191,UAE rock grid chunk 09 (v2),281,"(760.0, 760.0)",19,10649,4320,classical_disagg,True,True

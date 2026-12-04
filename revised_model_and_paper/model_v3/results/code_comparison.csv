@@ -1,0 +1,9 @@
+city,SA(0.2) mean: return period of code value (yr),SA(0.2) quantile-0.16: return period of code value (yr),SA(0.2) quantile-0.5: return period of code value (yr),SA(0.2) quantile-0.84: return period of code value (yr),SA(1.0) mean: return period of code value (yr),SA(1.0) quantile-0.16: return period of code value (yr),SA(1.0) quantile-0.5: return period of code value (yr),SA(1.0) quantile-0.84: return period of code value (yr)
+AbuDhabi,29303787,12709988,83886086,4812885,217503,44140849,1088879,82734
+Dubai,23261,66373,18622,16061,17268,71912,36530,7648
+Sharjah,5850,12730,5797,4078,9840,23124,16752,4968
+Ajman,3228,6437,3450,2211,6814,13885,9698,3738
+UmmAlQuwain,1590,2150,1604,1240,4326,8577,5286,2569
+RasAlKhaimah,952,1411,1002,689,1577,2113,1593,1238
+Fujairah,1716,2629,1836,1266,2800,4339,3110,1947
+AlAin,1685,2201,1679,1319,2130,2663,2234,1738

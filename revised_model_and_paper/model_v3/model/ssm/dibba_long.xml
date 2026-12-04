@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5"
+      xmlns:gml="http://www.opengis.net/gml">
+<sourceModel name="Dibba fault, dibba_long">
+<!-- Dibba fault of Barakat et al. (2024): digitised trace -->
+<sourceGroup name="Active Shallow Crust" tectonicRegion="Active Shallow Crust">
+    <simpleFaultSource id="F_BAR_Dibba_L" name="Dibba (Barakat 2024)">
+        <simpleFaultGeometry>
+            <gml:LineString><gml:posList>56.8200 26.3000 56.3800 25.7600 56.0000 25.2900 55.6700 24.6500 55.3000 24.0500</gml:posList></gml:LineString>
+            <dip>90.0</dip>
+            <upperSeismoDepth>0.0</upperSeismoDepth>
+            <lowerSeismoDepth>20.0</lowerSeismoDepth>
+        </simpleFaultGeometry>
+        <magScaleRel>WC1994</magScaleRel>
+        <ruptAspectRatio>2.0</ruptAspectRatio>
+        <incrementalMFD minMag="6.05" binWidth="0.1">
+            <occurRates>1.367111e-04 1.129285e-04 9.328324e-05 7.705550e-05 6.365076e-05 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04 3.980548e-04</occurRates>
+        </incrementalMFD>
+        <rake>0.0</rake>
+    </simpleFaultSource>
+</sourceGroup>
+</sourceModel>
+</nrml>

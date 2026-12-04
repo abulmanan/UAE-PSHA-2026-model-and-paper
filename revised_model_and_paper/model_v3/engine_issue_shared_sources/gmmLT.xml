@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5"><logicTree logicTreeID="g">
+<logicTreeBranchSet uncertaintyType="gmpeModel" branchSetID="b" applyToTectonicRegionType="Active Shallow Crust">
+<logicTreeBranch branchID="g1"><uncertaintyModel>BooreAtkinson2008</uncertaintyModel><uncertaintyWeight>1.0</uncertaintyWeight></logicTreeBranch>
+</logicTreeBranchSet></logicTree></nrml>

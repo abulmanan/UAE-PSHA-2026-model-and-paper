@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.5">
+<logicTree logicTreeID="ssmLT_UAE_hybrid_tested">
+    <!-- Competing crustal source models. Weights are NOT expert judgement:
+         they come from CSEP-style likelihood tests against the catalogue
+         (see model_test_results.csv, step2_sources.py) -->
+    <logicTreeBranchSet uncertaintyType="sourceModel" branchSetID="bs_sm">
+            <logicTreeBranch branchID="A_zones">
+                <uncertaintyModel>ssm/sm_A_zones.xml</uncertaintyModel>
+                <uncertaintyWeight>0.248</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="B_faults_smoothed">
+                <uncertaintyModel>ssm/sm_B_faults_smoothed.xml</uncertaintyModel>
+                <uncertaintyWeight>0.243</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="C_adaptive">
+                <uncertaintyModel>ssm/sm_C_adaptive_smoothed.xml</uncertaintyModel>
+                <uncertaintyWeight>0.26</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="D_zones_faults">
+                <uncertaintyModel>ssm/sm_D_zones_faults.xml</uncertaintyModel>
+                <uncertaintyWeight>0.249</uncertaintyWeight>
+            </logicTreeBranch>
+    </logicTreeBranchSet>
+    <!-- Makran: 3-D interface / line fault (Barakat) / area zone (Sawires). Weights = prior x likelihood of the observed Makran Mw>=6.5 catalogue (step3) -->
+    <logicTreeBranchSet uncertaintyType="extendModel" branchSetID="bs_makran">
+            <logicTreeBranch branchID="mk_seg_c005">
+                <uncertaintyModel>ssm/makran_seg_c005.xml</uncertaintyModel>
+                <uncertaintyWeight>0.1019</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_full_c005">
+                <uncertaintyModel>ssm/makran_full_c005.xml</uncertaintyModel>
+                <uncertaintyWeight>0.0631</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_line_c005">
+                <uncertaintyModel>ssm/makran_line_c005.xml</uncertaintyModel>
+                <uncertaintyWeight>0.0988</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_seg_c015">
+                <uncertaintyModel>ssm/makran_seg_c015.xml</uncertaintyModel>
+                <uncertaintyWeight>0.0122</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_full_c015">
+                <uncertaintyModel>ssm/makran_full_c015.xml</uncertaintyModel>
+                <uncertaintyWeight>0.0832</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_line_c015">
+                <uncertaintyModel>ssm/makran_line_c015.xml</uncertaintyModel>
+                <uncertaintyWeight>0.2306</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_full_c030">
+                <uncertaintyModel>ssm/makran_full_c030.xml</uncertaintyModel>
+                <uncertaintyWeight>0.0236</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_line_c030">
+                <uncertaintyModel>ssm/makran_line_c030.xml</uncertaintyModel>
+                <uncertaintyWeight>0.1542</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="mk_area">
+                <uncertaintyModel>ssm/makran_area.xml</uncertaintyModel>
+                <uncertaintyWeight>0.2324</uncertaintyWeight>
+            </logicTreeBranch>
+    </logicTreeBranchSet>
+    <!-- Dibba fault: digitised trace of 293 km, or its central part only (64 km). Equal weights (judgement) -->
+    <logicTreeBranchSet uncertaintyType="extendModel" branchSetID="bs_dibba">
+            <logicTreeBranch branchID="dibba_long">
+                <uncertaintyModel>ssm/dibba_long.xml</uncertaintyModel>
+                <uncertaintyWeight>0.5</uncertaintyWeight>
+            </logicTreeBranch>
+            <logicTreeBranch branchID="dibba_short">
+                <uncertaintyModel>ssm/dibba_short.xml</uncertaintyModel>
+                <uncertaintyWeight>0.5</uncertaintyWeight>
+            </logicTreeBranch>
+    </logicTreeBranchSet>
+</logicTree>
+</nrml>
